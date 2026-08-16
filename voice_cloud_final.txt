@@ -1,0 +1,11 @@
+Bhaibhai, sun, maine web search karke aur test karke sab confirm kar liya.
+
+Tera Browser Use API key kaam kar raha hai. Maine cloud mode chalu kiya aur LinkedIn usme khul gaya. Ye free hai - free sessions milte hain, koi credit card nahi.
+
+Ek cheez samajh le - free tier mein residential proxies nahi hote. Matlab LinkedIn aur Google phir bhi reCAPTCHA dikha sakte hain kyunki woh naye browser ko nahi pehchante. Isliye pehli baar jab tu login karega, reCAPTCHA ek baar solve karna padega. Ye koi bhi system nahi rok sakta, kyunki Google ka anti-bot system hi aisa hai.
+
+Ab kya hoga asli mein - main cloud browser mein LinkedIn, Instagram, X sab khol sakta hoon. Tera login main automate karne ki koshish karunga. Jab tak reCAPTCHA na aaye, sab main kar dunga. Agar reCAPTCHA aayega, to tu ek baar usse solve karega, aur main session save kar dunga. Uske baad sab automatic chalega.
+
+Toh final state hai - cloud mode on hai, key kaam karta hai, LinkedIn load ho raha hai. Tu kaho to main abhi LinkedIn ka login flow automate try karta hoon, aur dekhte hain kya hota hai.
+
+Bas itna hi. System tayar hai, cloud active hai, aur main tujhe live update deta rahunga.

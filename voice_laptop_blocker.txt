@@ -1,0 +1,7 @@
+Bhai, sun. Maine abhi check kiya — tera VPS dashboard abhi bhi purane default profile pe atka hua hai. Isliye 9119 port band hai aur tunnel 530 error de raha. 
+
+Ab baat ye hai: tera laptop app session token isliye maang raha hai kyunki backend sahi se respond hi nahi kar raha. Jab backend theek se chalega, app khud Sign in button dikhayega aur token field gayab ho jayega. Main tujhe session token nahi dunga kyunki basic-auth mein uski zaroorat hi nahi hoti.
+
+Jo karna baaki hai — sirf ek kaam: dashboard ko swarm profile pe start karna hai taaki basic auth gate on ho jaye. Maine wahi script chalayi thi par tune block kar di. 
+
+Tu bol — main terminal se wahi karun? Ya tu khud laptop pe kuch try karna chahta hai? Ek baar dashboard swarm pe chala, phir tu laptop mein Remote URL daal ke Save and reconnect kar, Sign in aayega, admin password daal, ho gaya connect. Simple.

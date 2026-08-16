@@ -1,0 +1,12 @@
+Bhaina, aapne pucha mein kya karunga pura details mein. To suno - aapko sirf do cheezein karni hai, baaki sab main ya GitHub automatic kar dega.
+
+PEHLI CHEEZ - Cloudflare Token (ye zaruri hai). Kyun? Humare paas jo purana token hai wo sirf DNS dekh sakta hai, Transform Rules edit nahi kar sakta. Isliye security headers lagane mein 403 error aa raha tha. Aapko naya token banana padega.
+Kaise banaye: Cloudflare.com pe login karo. Right top corner mein My Profile jao, wahan API Tokens section hai. Create Token click karo, phir Create Custom Token. Name rakho QuickKitAI-Transform. Permissions mein do cheezein add karo - pehla Zone Transform Rules Edit, aur doosra Zone Zone Read. Phir Zone Resources mein quickkitai.com select karo. Create Token dabao, jo token aayega wo copy karke mujhe Telegram pe bhej do. Bas itna karo - phir main ek command chalata hoon aur 10 second mein 6 security headers live ho jayengi.
+
+DUSRI CHEEZ - CRM Direct Key (ye optional hai). Humara proxy already kaam kar raha hai, to aap chaaho to ye skip kar sakte ho. Agar direct API chahiye to crm.quickkitai.com pe jao, admin login karo, Settings mein API section se new key banao aur mujhe do. Warna proxy chalta rahega, koi problem nahi.
+
+TEESRI - GitHub Actions. Isme aapka koi kaam nahi. Bas code push karo, GitHub free runners khud Playwright, k6, ZAP, Lighthouse, sab chalayenge. Report wahin aa jayegi.
+
+CHAUTHI - Local Playwright. Ye bhi skip karo, kyunki VPS slow hai aur GitHub Actions free mein Chrome download kar leta hai.
+
+To bhai, summary - aapko sirf Cloudflare token banana hai aur mujhe bhejna hai. Baaki 10 second ka kaam hai mera. CRM optional hai, baaki automatic. Token do, main headers lagata hoon!

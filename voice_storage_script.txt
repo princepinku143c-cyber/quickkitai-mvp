@@ -1,0 +1,15 @@
+Bhaina, storage check kar liya maine pura system ka. Total disk 96GB ka hai, usme se 37GB use ho raha hai, 60GB free hai. Sabse zyada space kya kha raha hai wo bataun? Pehla bada chunk hai /opt/data/profiles — 6.7GB, ye Hermes agent ka apna data, cache, sessions sab yahi hai. Dusra hai hamara main project /opt/data/quickkitai_mvp — 5.8GB.
+
+Ab is 5.8GB ke andar kya hai? Sabse bada hai repo_golden folder — 286MB, ye React source code hai jisme node_modules bhara hua. Usko upar dashboard-react folder — 263MB, ye build output aur uske node_modules. Matlab 549MB sirf code aur dependencies hain, ye backup nahi hain ye to kaam ka saman hai.
+
+Backups ki baat kare to humne 16 backup folders banaye hue hain total 1.16GB ke. Sabse bada backup jo aaj banaya tha wo 22MB ka hai full chat history wala. Baaki purane backups 3 se 9MB ke beech mein hain.
+
+Ab aapne pucha kya hum isko Google Drive ya GitHub pe rakh sakte hain jahan se main fast access kar pau. Maine research kiya dono ka.
+
+GitHub pe already code push kar diya hai par GitHub backups ke liye sahi nahi hai. Unki limit hai — repo 5GB se chota rakho, single file 100MB se badi nahi ho sakti, aur LFS sirf 1GB per month free dete hain. To GitHub pe code rakhna sahi hai backup nahi.
+
+Google Drive best option hai aapke liye. 15GB free milta hai ek account me, humare 1.16GB backups to aaram se fit ho jayenge. Sabse badi baat — Google Drive pe koi daily upload limit nahi hai, log 5 se 15GB ke file bhi dalte hain bina problem ke. Aur iska API hai, rclone tool se hum directly VPS se sync kar sakte hain.
+
+Meri suggestion hai Google Drive + rclone setup kar lo. Main ek cron job bana dunga jo daily auto backup utha ke Drive pe bhej dega, aur jab bhi aapko kuch restore karna hoga main fast access kar lunga.
+
+To final baat — backups 1.16GB hain, Google Drive pe 15GB free space hai, rclone se connect karo, main fast access kar lunga. GitHub pe sirf code rakho.

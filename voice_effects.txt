@@ -1,0 +1,21 @@
+Bhaibhai, sab voice mein sun le.
+
+PEHLA - AGAR MAIN INSTALL KARTA TO KYA SHUTDOWN HOTA:
+Sirf ye Hermes chat 1 se 2 minute ke liye down hoti, kyunki container restart hota. QuickKitAI ka dashboard, agent manager, tunnel - sab host pe chalte hain, wo nahi band hote. Tera data bhi safe hai, kyunki HERMES_HOME /opt/data mein persist hota hai. Matlab agar main karta bhi, toh sirf ye chat thodi der gayab, baaki sab live.
+
+DOOSRA - NAYE FEATURES LIVE EXAMPLE KE SATH:
+Real time voice - ab bolte bolte rukta hai jab tu beech mein bole. Example - tu bolega status bata, wo bolne lagega, tu bolega ruk dashboard ka status, turant sunta hai.
+Wake words - "Hey Hermes" bol ke bina keyboard ke kaam karo, audio machine se bahar nahi jaata.
+Voice har platform pe - WhatsApp pe voice note bhejo, transcribe aur reply.
+Grounded citations - har claim source se verify, citation actual page se. Example - research karo toh har point pe source link aur fact check.
+Outbound webhooks - task complete toh teri dashboard pe webhook auto post, polling nahi.
+Agent to agent - dusre A2A agents se baat karta hai.
+CLI power commands - exclamation mark se direct shell, init se agents file auto, diff, context, focus, aur import agent se claude code migrate.
+Redirects - agent galat raaste pe, correction type karo turant fix, stop nahi.
+Self healing tools - truncate output file mein, patch detect, write verify, aur iteration limit 90 se 500.
+Desktop app - artifacts live preview, plugin sdk.
+
+TEESRA - TU INSTALL KAREGA TOH:
+Docker pull karo latest image, phir docker compose pull aur up. Chat 1 se 2 minute disconnect hogi, wait karna, data safe.
+
+Jab tu kar le mujhe bata, main verify karunga ki naya version live hai ya nahi.

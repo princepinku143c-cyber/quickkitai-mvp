@@ -1,0 +1,25 @@
+Bhaibhai, Pollinations + screenshot kaam kaise karta hai - clear samjhao.
+
+POLLINATIONS KYA HAI:
+Ek FREE AI image generation service (no API key). Tumhara Google account nahi chahiye. Bas internet chahiye.
+
+SYSTEM MEIN KAISE CHAL RAHA:
+1. YouTube agent ko prompt milta hai (e.g. "sunset with logo")
+2. Agent URL banata hai: https://image.pollinations.ai/prompt/<prompt text>
+3. curl se wo URL download karta hai -> local file ban jata (e.g. /tmp/youtube_001.png)
+4. Ffmpeg se us image par caption likhta hai + video banata (local, free)
+5. YouTube pe DALTA NAHI (key nahi hai) - sirf local ban jata
+
+MATLB:
+- Tumhare Google account ki ZARURAT NAHI
+- Agent KISI BHI TEXT SE IMAGE BANA SAKTA (tumne likha ya auto)
+- Screenshot jo dikh raha tha = wo BROWSER TOOL ka output hai (maine webpage screenshot liya verify karne ke liye) - wo alag cheez, YouTube se relate nahi. Screenshot = proof ke liye, tumhe dikhane ke liye.
+
+COST/CHARGES:
+- Pollinations FREE hai (no credit, no card)
+- Ffmpeg FREE hai (local install)
+- Screenshot bhi FREE (browser tool)
+- MATLAB: isme koi extra charge NAHI. Sirf server chala raha (jo pehle se hai)
+- AGENT KO LIMIT HAI: Pollinations per IP rate limit ~20 images/min. 10-min loop me 1 image = safe.
+
+VOICE MEIN AUR DETAIL.

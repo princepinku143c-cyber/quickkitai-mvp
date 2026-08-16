@@ -1,0 +1,19 @@
+Bhaibhai, Telegram demo kaise work karega wo live walkthrough deta hoon.
+
+Soch tu ne allowlist lock laga diya, ab demo dekhna chahta hai kaise chalta hai.
+
+STEP 1 - Bot setup: Hermes gateway mein Telegram bot token hota hai (tera API key). Main config mein TELEGRAM_ALLOWED_USERS mein tera ID daal dunga. Ab bot sirf tera message sunta hai.
+
+STEP 2 - Tu message karta hai: "agent lagao YouTube script likhne ke liye". Bot tujhe reply deta hai "okay 1 agent spawn kiya". Background mein agent kaam shuru.
+
+STEP 3 - Agent kaam karta hai: YouTube agent script banata hai, file mein save karta hai. Tuze beech mein "status bata" bolna toh bot bolega "70 percent done".
+
+STEP 4 - Done: Agent ne script banayi, bot tujhe bolega "YouTube script ready, file yahan hai" aur audio bhejta hai.
+
+STEP 5 - Client ko alag dena: agar client ko apna bot chahiye, main uske liye alag bot banata hoon ya same bot mein ek topic. Client sirf apna dashboard dekhta hai, tera control room nahi.
+
+Demo live kaise dekh sakta hai? Main abhi tera allowlist lock laga deta hoon tera ID dalke. Phir tu isi chat se kuch bhi bol, main response dunga - yehi demo hai. Client ke liye alag bot baad mein jab handover time aayega.
+
+Simple hai - tu bol, main kar, bot reply. Aur koi doosra message na kare toh ignore, kyunki lock hai.
+
+Bol de main allowlist lagau abhi?

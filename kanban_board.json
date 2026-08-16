@@ -1,0 +1,27 @@
+{
+  "tasks": {
+    "T1": {
+      "title": "Honcho setup",
+      "agent": "dev_agent",
+      "status": "in_progress",
+      "created": "2026-08-07T07:00:54.123731",
+      "checkpoint": null,
+      "review_needed": false
+    },
+    "T2": {
+      "title": "AEO deploy",
+      "agent": "seo_agent",
+      "status": "todo",
+      "created": "2026-08-07T07:00:54.154314",
+      "checkpoint": null,
+      "review_needed": false
+    }
+  },
+  "history": [
+    {
+      "task": "T1",
+      "status": "in_progress",
+      "time": "2026-08-07T07:00:54.186316"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Bhaibhai, ab main tujhe final clear batata hoon. Maine khud check kiya - real browser chalta hai. LinkedIn ka page dikh raha hai, connected status aa raha hai. Ye photo nahi hai, asli interactive browser hai.
+
+Tera link hai dashboard.quickkitai.com/vnc. Isme slash mat bhoolna.
+
+Ab tu kya karega, step by step sun:
+
+Pehla - link kholo apne phone mein. LinkedIn ka desktop page dikhega. Upar ek patli black bar hai jisme likha hai connected. Ye matlab tera browser mere Chrome se jud gaya hai.
+
+Doosra - tu screen pe tap karega. Jaise "Continue with Google" wala button dikh raha hai na, uspe tap karo. Ye real click hai, asli browser mein click hoga.
+
+Teesra - Google ka page khulega. Wahan username wale box pe tap karo. Phir tera phone ka apna keyboard khulega. Usme apna gmail type karo. Password wale box pe tap karo, password type karo. Bilkul waisa jaise tu apne phone pe normal browser mein type karta hai.
+
+Chautha - Allow button pe tap karo. Login ho jayega.
+
+Paanchwa - LinkedIn ke andar jao, bol mujhe save. Main session bacha lunga. Agli baar seedha login rahega.
+
+Ek baat - ye system asli Chrome jaisa hai, isme tu apne phone ke keyboard se type kar sakta hai. Koi alag box nahi, koi command nahi. Bas screen pe tap karo, type karo - bilkul normal browser jaisa.
+
+Instagram, YouTube, Twitter sab same tarike se. Search bar pe tap karo, type karo, login karo.
+
+Ab bata maine khud test kiya hai. Tu bas link khol aur try kar.

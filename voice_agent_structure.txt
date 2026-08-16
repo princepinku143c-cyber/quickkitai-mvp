@@ -1,0 +1,34 @@
+Bhaibhai, agent add karne ka poora structure samjho, ekdum clear:
+
+AGENT ADD KARNE PAR KYA HOTA HAI:
+
+SABSE PEHLE - tumse kya puchega?
+Answer: KUCH NAHI. Bas 1 line prompt likhna hai. Jaise "LinkedIn DM automation for sales". Template optional hai, wo bhi nahi chahiye. Bas 1 line.
+
+FIR JO AUTO HO JAYEGA (tumse kuch nahi puchega):
+
+Step 1: Prompt parse hota hai - agent ka name, type, module automatically detect ho jata hai.
+
+Step 2: Us agent ki file khud ban jati hai - agents folder mein <name>_agent.py. Code auto generate.
+
+Step 3: Agent manager mein register ho jata hai - matlab usko Start/Stop button mil jata hai dashboard par.
+
+Step 4: Sabse important - AUTO-SKILL MATCHER chalta hai. Ye 100% brain use karta hai + web research karta hai, aur decide karta hai ki is agent ko kaunse skills chahiye. LinkedIn agent ko khud hi mil jata hai: memory, planning, email, research, lead scoring, CRM sync. Tumse nahi pucha.
+
+Step 5: Biodata auto populate ho jati hai - skills, 6 MCP connections, video model (agar video agent hai), auto-scaled badge.
+
+Step 6: Memory health track start ho jata hai - us agent ka retention % live memory page par dikhne lagta hai.
+
+Step 7: Dashboard mein show ho jata hai - agents list, detail panel, memory page, sab mein.
+
+JO TUMHE BAAD MEIN MANUAL DALNA (jarurat ho to):
+1. API Key - Settings mein dalna agar external service chahiye (YouTube, Runway)
+2. Video Model - dropdown se select karna, default free hai
+3. Start/Stop - button se on/off
+
+RETURN KYA MILEGA:
+success true, agent id, name, status created, skills list (auto), auto_scaled true.
+
+MATLB: 1 line likho, baaki 7 steps automatic. Kuch nahi puchega. Professional platforms jaise hi hai.
+
+Abhi factory mein 2 prompts se agent banta hai - ya to 1 line prompt, ya template. Dono mein kuch nahi puchega.

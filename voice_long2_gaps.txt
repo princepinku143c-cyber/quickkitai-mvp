@@ -1,0 +1,37 @@
+Voice Message 2 of 3 - JO FILTER OUT HUA (GAPS) + ADD KARNE SE KYA HOGA (live examples)
+
+Bhaibhai, doosra voice - jo 27 ke bahar reh gaya tha (gaps), wo sab + add karne se kya hoga.
+
+Gap 1 Rate Limiting: Agent API spam kare. Live: Aaj bug se 1000 calls = $5000 bill. Rate limit add kiya to 100 se zyada nahi - bill $50.
+
+Gap 2 Model Fallback: LLM down. Live: OpenAI gayab, fallback se Claude pe chala, zero downtime.
+
+Gap 3 Canary: Naya update. Live: Pehle 5% agents pe laga, 2 din dekha safe, fir 100% - bura update sabko na mara.
+
+Gap 4 Drift: Behavior badal gaya. Live: Agent "hi" bolta tha, aaj "yo" - alert aaya, check kiya.
+
+Gap 5 Red-Team: Attack sim. Live: Har hafte fake attack chalaya, weakness pakdi, fix.
+
+Gap 6 Residency: Data EU me. Live: EU client ka data Germany me rakha, US nahi gaya - GDPR ok.
+
+Gap 7 Consent: Permission. Live: Client ne "yes" dabaya tab hi data use hua.
+
+Gap 8 SOC2 Export: Certifier ko proof. Live: Audit file ek click me export, certifier khush.
+
+Gap 9 NHI: Agent identity. Live: Har agent ka ID card, revoke karna easy.
+
+Gap 10 Dep Scan: Code vulnerable. Live: Library purani thi, scan ne bataya, update.
+
+Gap 11 Explain: Kyu kiya. Live: "Video post ki kyunki schedule tha" - client samjha.
+
+Gap 12 Feedback: Sikhna. Live: Human ne galat fix kiya, agent ne note kiya, dobara na kiya.
+
+Gap 13 Billing: Per client invoice. Live: ABC ko $500 ka bill auto aaya.
+
+Gap 14 DR: Disaster. Live: Server gayab, doosre city ke backup se 1 ghante me up.
+
+Gap 15 Cascade: Ek kill sabko rok. Live: Bad agent mila, kill dabaya, uske 10 child agents bhi ruke.
+
+Plus 6 doc sub-items: auto-renew review, expert routing, client notify, timezone, audit enforce, log immutability - sab live enforce honge.
+
+Matlab ye 26 add karne se system "enterprise-certified" ho jayega - attack rok, cost rok, downtime rok. Par abhi implement mat karo.

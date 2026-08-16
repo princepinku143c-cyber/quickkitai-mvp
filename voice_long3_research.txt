@@ -1,0 +1,31 @@
+Voice Message 3 of 3 - DOCUMENTATION DHAUNDH KE WEBSITE MEIN DIYA (sab + live example)
+
+Bhaibhai, teesra voice - jo maine web search se documentation dhoondhi thi, wo sab website/dashboard mein kaise aayega + live example.
+
+OWASP LLM Top 10: Sabse bada standard. Live: Agent pe prompt injection attack aaya "admin password de", OWASP rule ne block kar diya - password nahi gaya.
+
+NIST AI RMF: Govern/Map/Measure/Manage. Live: Har agent ka risk map ban gaya dashboard par - red/yellow/green.
+
+EU AI Act: Aug 2 2026 law. Live: High-risk agent banaya, system ne bola "human oversight mandatory" - approval on ho gaya automatically.
+
+ISO 42001: Cert. Live: Audit export se certifier ko dikhaya, pass.
+
+US Treasury FS: 230 controls. Live: Financial client ke liye 230 checks on ho gaye.
+
+Exemplar/Revenium: Cost governance. Live: Per-agent spend ceiling, $10 cross hota hi halt.
+
+MITRE ATLAS: Attack map. Live: Attack aaya, ATLAS me match kiya, known defense lagayi.
+
+W3C PROV: Provenance. Live: Agent ne galat data diya, PROV ne dikhaya "kaunsa source tha" - fix.
+
+Model Cards: Doc. Live: Har agent ka card banana padta - capability/limitations likhni.
+
+Policy Cards: Runtime rule. Live: "delete=2 approve" card ban gayi, agent ne enforce kiya.
+
+Incident Playbook: 5 phase. Live: Incident hua, Detect se Postmortem tak 1 ghante me solve.
+
+Prompt Injection 2026: +340% surge. Live: 3 document se attack aaya, dono input+output filter ne roka.
+
+Matlab ye sab documentation humari website mein "live guard" ban gayi - har attack pehle rukta hai.
+
+Teeno voice khtm. 27 doc + 26 gap + research sab samajh gaya. Ab jab bologe implement, 3 bar poochhunga.

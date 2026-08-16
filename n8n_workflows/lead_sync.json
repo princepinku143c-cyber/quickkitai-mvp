@@ -1,0 +1,62 @@
+{
+  "name": "QuickKitAI — Lead Sync (Webhook → CRM → Agent)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "onReceived"
+      },
+      "name": "Webhook (New Lead)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "qkai-new-lead"
+    },
+    {
+      "parameters": {
+        "url": "https://crm.quickkitai.com/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.CRM_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: 'mutation($i:CompanyCreateInput!){createCompany(input:$i){id name}}', variables: { i: { name: $json.name, domainName: $json.domain } } }) }}",
+        "options": {}
+      },
+      "name": "Create in Twenty CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://172.17.0.1:9001/exec",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ command: 'echo LEAD_RECEIVED ' + $json.name }) }}",
+        "options": {}
+      },
+      "name": "Notify Agent Manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [750, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (New Lead)": {
+      "main": [[{ "node": "Create in Twenty CRM", "type": "main", "index": 0 }]]
+    },
+    "Create in Twenty CRM": {
+      "main": [[{ "node": "Notify Agent Manager", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

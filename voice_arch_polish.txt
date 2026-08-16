@@ -1,0 +1,40 @@
+Bhaibhai, dono kaam clear kar diya.
+
+PART 1: MULTI-VPS + MULTI-ACCOUNT (research, abhi MAT nahi - 10 din baad)
+Multi-VPS kaise:
+- Is machine 1 VPS hai (Gateway). Scale ke liye N VPS banayenge.
+- Har VPS: Docker + PM2 + Cloudflare tunnel (template tayar hai client_vps_setup.sh)
+- Gateway pe dashboard, Agents VPS pe agent manager, Data VPS pe DB, INT pe CRM/n8n
+- Traefik/Cloudflare Load Balancer client_id se route karega
+- Monitoring: Uptime Kuma pehle se chal raha (:3001)
+
+Multi-Account (har client apna ID/pass):
+HO PAYEGA - 70% foundation tayar hai:
+- client_scope already hai (P3.3)
+- JWT isolation hai
+- NHI per-agent ID (Gap#9)
+- Multi-tenant billing (Gap#13)
+- Data residency (Gap#6)
+- Consent record (Gap#7)
+Baki 30% (10 din baad karna):
+- Auth table (users: client_id, password_hash)
+- /api/auth/client_login -> JWT scoped client_id
+- Har API client_id se filter
+- Frontend "Client 1" dropdown -> real login
+- Agreement sign pehli login pe (consent_record se)
+
+Feasible: YES. Plan doc ban gaya (multi_account_plan.md), memory §22 save.
+
+PART 2: CLIENT POLISH (abhi kiya)
+- Onboarding page banayi (3 step: name -> agreement read -> sign)
+- Agreement sign backend se wire ho gaya (consent_record)
+- Browser me verify hua (page render ho raha)
+- Push ho gaya (75a3be1)
+
+ABB STATUS:
+- 27/27 safety rules
+- 14/14 gaps
+- Client Onboarding page
+- Multi-account plan ready (10 din baad)
+
+Agla: 10 din baad multi-account implement. Abhi aur kuch?

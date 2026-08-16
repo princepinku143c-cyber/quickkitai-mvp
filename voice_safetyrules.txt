@@ -1,0 +1,30 @@
+Bhaibhai, sab rules ek jagah consolidate kar diya - har client ko dikhega. Suno:
+
+SAFETY RULES PAGE BANI:
+Nayi "Safety Rules" page dashboard mein. Har client login karke dekh sakta hai - 27 rules sab likhi hain.
+
+KYA HAI ISME:
+- 27 doc sections (1 se 27) - har ek ka title + kya karta hai + status
+- 25 enforced (green check), 2 partial (yellow)
+- 3 pending (P3 wale: policy store, cron audit, VPS isolation)
+- 15 enterprise gaps (rate limit, fallback, canary etc - alag roadmap)
+
+CLIENTS KO KYU DIKHANA:
+Transparency. Client ko pata chalega "mera agent illegal nahi karega, cost limit hai, approval chahiye". Koi agent bypass nahi kar sakta enforced rule.
+
+BACKEND:
+/api/safety/rules - saara data wahan se aata hai. Single source of truth = agents/safety_rules.py
+
+27 SECTIONS COVERAGE (final):
+Enforced: 1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27 = 25
+Partial: 4 (VPS isolation), 26 (client modules) = 2
+Pending P3: policy store, cron audit, VPS isolation
+
+VOICE KE SAATH JO TUNE BHEJA THA (P1 summary):
+Wo sab confirmed - Audit 8 logs, Approval gate block+pass, Kill+Rotate. Sab live hai.
+
+AB STATUS:
+Rules page live + pushed (2b84f5c).
+P3 bolna to policy store/cron/vps start (3x approval).
+
+Har client ko safety dikh raha - ye tera "sabko pata chale" wala goal complete.

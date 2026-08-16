@@ -1,0 +1,16 @@
+Bhai, sun. Pehle maine kya bola tha aur ab kya ho gaya — dono bata raha hoon.
+
+PEHLE JO MAINE BOLE THA:
+Maine kaha tha ki sab tools install kar dunga — GBrain, Remotion, Bitwarden, Tailscale, Obsidian, Honcho — sab kuch ek saath. Aur ek scalable skill banayunga jaise Tonbi apna slash command use karta hai. Aur Desktop Tunnel ko bhi finish kar dunga taaki tera laptop VPS se connect ho jaye.
+
+AB JO HO CHUKA HAI (REALITY):
+Tool install mein se sirf Remotion aur Bitwarden install hue hain. GBrain PyPI pe hi nahi mila, isliye maine uski jagah ek lightweight client_vaults system bana diya — JSON file jo client ki memory rakhti hai. Tailscale container mein kernel nahi de raha isliye use nahi kar paye, Cloudflare tunnel hi sahi hai. Obsidian bhi GUI-only hai, headless mein nahi chalega, toh markdown vault use kar rahe. Honcho bhi same — use nahi kiya abhi.
+
+Skill ban gayi hai — quickkitai-agency-toolkit — scalable pattern, har client ke liye reuse.
+
+Desktop Tunnel adhura hai. Kyun? Kyunki main abhi jo gateway chal raha hoon uske andar se apna dashboard process restart nahi kar sakta — guard circular death rokta hai. Ye safety feature hai, meri galti nahi. Tu manually VPS pe 5 line command chalayega, 30 second ka kaam, phir tunnel live ho jayega.
+
+VS dono ka farak:
+Pehle maine bola sab automatic ho jayega. Ab tujhe ek chhoti si command khud chalani padegi tunnel ke liye. Baaki sab — skill, client vaults, Remotion, Bitwarden, playbook files — ready hai.
+
+Tu chahta hai main VPS pe command chalane ka try karun alag tareeke se, ya tu khud SSH karke chalayega? Bol de.

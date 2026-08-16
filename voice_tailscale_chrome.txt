@@ -1,0 +1,19 @@
+Bhai, sun. Tonbi ka favorite video ka link aur Chrome control ka poora scene bata raha hoon.
+
+TONBI KA FAV VIDEO:
+"Access Your Hermes Agent From Anywhere (Tailscale + Termius + tmux)"
+Link: youtube.com/watch?v=KASkBTo3hI4
+Isme wo Tailscale use karta hai — private WireGuard mesh, koi public port nahi, sabse safe. Saath mein Termius phone se SSH aur tmux se persistent session. Unka favorite Tailscale hi hai.
+
+CHROME CONTROL - KYA HO SAKTA:
+Do tareeke hain. Pehla — Hermes Desktop remote backend. Hum jo setup kar rahe hain wo VPS ke Chrome ko control karega. Matlab tu laptop se VPS pe jo Chrome chal raha hai use chalayega, apna laptop ka nahi. VPS pe headless Chrome humne CDP script se banana hai, wo already ready hai.
+
+Doosra — Computer-Use Module. GitHub pe proposal hai COMPUTER_USE_ENABLED=true set karne ka. Isse Hermes ko tera actual desktop screen dikhta hai, mouse keyboard control karta hai, noVNC se tu dekh bhi sakta hai. Ye tere laptop ka asli Chrome control karega jab tu allow kare. Hamare paas noVNC VNC setup already hai /vnc pe.
+
+BEST APPROACH HAMARE LIYE:
+Agar tujhe VPS control karna hai laptop se — hamara Cloudflare tunnel best hai, already configured.
+Agar sabse safe chahiye — Tailscale par hamare container mein kernel nahi de raha.
+Agar tere laptop ka Chrome control chahiye — Computer-Use module ya noVNC.
+Humara current setup Cloudflare plus noVNC plus CDP best combo hai.
+
+Bhai, bol — tu Tailscale try karega ya hamara Cloudflare finish karun? Ya Computer-Use module setup karun?

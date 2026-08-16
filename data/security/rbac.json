@@ -1,0 +1,82 @@
+{
+  "roles": {
+    "admin": {
+      "permissions": [
+        "*:*"
+      ],
+      "description": "Full system access"
+    },
+    "operator": {
+      "permissions": [
+        "agent:run",
+        "agent:view",
+        "approve:*",
+        "reject:*",
+        "log:view",
+        "plan:create",
+        "plan:view",
+        "memory:read",
+        "monitor:view"
+      ],
+      "description": "Can run agents and approve requests"
+    },
+    "agent_sales": {
+      "permissions": [
+        "lead:read",
+        "lead:write",
+        "lead:contact",
+        "email:send",
+        "note:write",
+        "memory:read",
+        "memory:write"
+      ],
+      "description": "Sales agent permissions"
+    },
+    "agent_intel": {
+      "permissions": [
+        "deal:read",
+        "deal:analyze",
+        "lead:read",
+        "report:generate",
+        "memory:read",
+        "memory:write"
+      ],
+      "description": "Intel agent permissions"
+    },
+    "agent_ops": {
+      "permissions": [
+        "followup:read",
+        "followup:write",
+        "task:read",
+        "task:write",
+        "calendar:write",
+        "reminder:send",
+        "memory:read",
+        "memory:write"
+      ],
+      "description": "Ops agent permissions"
+    },
+    "agent_planner": {
+      "permissions": [
+        "plan:create",
+        "plan:view",
+        "plan:cancel",
+        "task:assign",
+        "memory:read",
+        "memory:write"
+      ],
+      "description": "Planner agent permissions"
+    },
+    "viewer": {
+      "permissions": [
+        "*:read",
+        "*:view",
+        "log:view",
+        "monitor:view"
+      ],
+      "description": "Read-only access"
+    }
+  },
+  "assignments": {},
+  "updated_at": "2026-08-01T05:19:20.334287+00:00"
+}

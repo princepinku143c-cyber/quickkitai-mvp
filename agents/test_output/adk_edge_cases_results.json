@@ -1,0 +1,423 @@
+{
+  "total": 83,
+  "passed": 83,
+  "failed": 0,
+  "failures": [],
+  "all_tests": [
+    {
+      "name": "A1  happy path (valid dict, valid fields)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A2  empty context dict",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A3  context=None",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A4  context=str (non-dict)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A5  context=list (non-dict)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A6  form_data missing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A7  form_data=None",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A8  form_data=list (non-dict, caught by isinstance)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A9  company_name=None",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A10 company_name=int (non-string)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A11 company_name=list (non-string)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A12 services_needed missing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A13 services_needed=None",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A14 services_needed=str (non-list)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A15 services_needed=int (wrapped to [str(int)])",
+      "passed": true,
+      "detail": "got ['42']"
+    },
+    {
+      "name": "A16 services_needed=[]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A17 services_needed with mixed types",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B1  happy path",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B2  empty context",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B3  context=None",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B4  client_id missing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B5  client_id=None",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B6  client_id=int (non-string)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B7  client_id=list",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B8  period_days missing (default 30)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B9  period_days=None (default 30)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B10 period_days=str-convertible (int('15') \u2192 15)",
+      "passed": true,
+      "detail": "got 15"
+    },
+    {
+      "name": "B11 period_days=unparseable (default 30)",
+      "passed": true,
+      "detail": "got 30"
+    },
+    {
+      "name": "B12 period_days=float (not int)",
+      "passed": true,
+      "detail": "got 30"
+    },
+    {
+      "name": "B13 period_days=list (unparseable, default 30)",
+      "passed": true,
+      "detail": "got 30"
+    },
+    {
+      "name": "B14 period_days=0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B15 period_days=-1 (edge: negative)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C1  happy path",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C2  empty context (defaults to ['ai agents'])",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C3  context=None (defaults)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C4  keywords missing (defaults)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C5  keywords=None (defaults)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C6  keywords=str (wrapped into list)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C7  keywords=int (wrapped)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C8  keywords=[]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "C9  keywords with mixed types",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D1  happy path",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D2  empty context (default query+platforms)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D3  context=None (defaults)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D4  query missing (default 'AI agents')",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D5  query=None (default 'AI agents')",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D6  query=int (converted to str)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D7  query=list",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D8  platforms missing (defaults)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D9  platforms=None (defaults)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D10 platforms=str (wrapped into list)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D11 platforms=int (wrapped to [int])",
+      "passed": true,
+      "detail": "got [7]"
+    },
+    {
+      "name": "D12 platforms=[]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D13 platforms with mixed items",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E1  broken API URL (llm_call catches)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E2  bad API key (llm_call catches)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E3  llm_call(int)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E4  llm_call(None)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E5  llm_call('')",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E6  _normalize_context(None)",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "name": "E6b _normalize_context(str)",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "name": "E6c _normalize_context(int)",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "name": "E6d _normalize_context(list)",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "name": "E6e _normalize_context(valid dict)",
+      "passed": true,
+      "detail": "{'key': 'val'}"
+    },
+    {
+      "name": "F1  enormous company_name (100k chars)",
+      "passed": true,
+      "detail": "company len=100000"
+    },
+    {
+      "name": "F2  nested dict as company_name",
+      "passed": true,
+      "detail": "converted to str: {'nested': {'deep': 'value'}}"
+    },
+    {
+      "name": "F3  instantiation without args",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F4  client_onboarding \u2014 name attr",
+      "passed": true,
+      "detail": "got 'client_onboarding'"
+    },
+    {
+      "name": "F4b client_onboarding \u2014 description attr",
+      "passed": true,
+      "detail": "AI-powered client onboarding - intake, CRM, contra"
+    },
+    {
+      "name": "F4c client_onboarding \u2014 version attr",
+      "passed": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "F4  reporting \u2014 name attr",
+      "passed": true,
+      "detail": "got 'reporting'"
+    },
+    {
+      "name": "F4b reporting \u2014 description attr",
+      "passed": true,
+      "detail": "AI-powered reporting across all agent data sources"
+    },
+    {
+      "name": "F4c reporting \u2014 version attr",
+      "passed": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "F4  google_search_console \u2014 name attr",
+      "passed": true,
+      "detail": "got 'google_search_console'"
+    },
+    {
+      "name": "F4b google_search_console \u2014 description attr",
+      "passed": true,
+      "detail": "Google Search Console integration - keywords, rank"
+    },
+    {
+      "name": "F4c google_search_console \u2014 version attr",
+      "passed": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "F4  ai_overview \u2014 name attr",
+      "passed": true,
+      "detail": "got 'ai_overview'"
+    },
+    {
+      "name": "F4b ai_overview \u2014 description attr",
+      "passed": true,
+      "detail": "Track brand visibility in ChatGPT, Gemini, Perplex"
+    },
+    {
+      "name": "F4c ai_overview \u2014 version attr",
+      "passed": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "F5  ClientOnboardingSkill.execute is async",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F5  ReportingSkill.execute is async",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F5  GoogleSearchConsoleSkill.execute is async",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F5  AIOverviewSkill.execute is async",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

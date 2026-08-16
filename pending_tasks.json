@@ -1,0 +1,52 @@
+{
+  "mission": "QuickKitAI AI Agent Safety & Governance",
+  "status": "PENDING (research + policy compiled v2, NOT implemented)",
+  "version": "3.0 - COMPLETE all 27 doc sections",
+  "created": "2026-08-01",
+  "classification": "CONFIDENTIAL / PERSONAL / HIGH-STAKES (user: 'bada tax')",
+  "pdf_deliverable": "QuickKitAI_Agent_Safety_Governance.pdf (complete 27 sections + research)",
+  "structure": [
+    "PART 1: User Concerns (risk/illegal/loss/mistake) -> mapped controls",
+    "PART 2: Technical Safety (prompt injection, PII, access, HITL tiers)",
+    "PART 3: Incident Response Playbook (5 phases, P0-P3, evidence)",
+    "PART 4: Accountability (model/data/system/policy cards, W3C PROV, audit, GDPR/PCI/HIPAA)",
+    "PART 5: QuickKitAI status (built vs pending P1/P2/P3)",
+    "Appendix: 14 references"
+  ],
+  "web_research_frameworks": [
+    "OWASP LLM Top 10 / Agentic Security 2.01",
+    "NIST AI RMF",
+    "EU AI Act (high-risk Aug 2 2026)",
+    "ISO 42001",
+    "US Treasury FS AI RMF (230 controls)",
+    "Exemplar / Revenium governance",
+    "MITRE ATLAS",
+    "W3C PROV provenance",
+    "Model/Data/System/Policy Cards",
+    "Prompt Injection Defense 2026 (+340% surge)"
+  ],
+  "user_rules": {
+    "no_silent_implementation": true,
+    "website_untouched": true,
+    "approval_required": "3x confirm before any live implementation",
+    "scope": "research + PDF + memory + pending task only"
+  },
+  "pending_implementation_layers": {
+    "P1_immediate": [
+      "Approval gate",
+      "Emergency Kill+Rotate",
+      "Audit log panel"
+    ],
+    "P2_medium": [
+      "Cost budget + circuit breaker",
+      "Scope field at create",
+      "Content safety scan"
+    ],
+    "P3_full": [
+      "Policy store /api/policy",
+      "Monthly cron audit -> Telegram",
+      "Per-client VPS isolation"
+    ]
+  },
+  "coverage": "Full verbatim doc (27 secs) + enterprise research mapped"
+}

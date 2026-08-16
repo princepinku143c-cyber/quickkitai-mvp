@@ -1,0 +1,9 @@
+Bhai, teeno cheezein clear kar deta hoon, voice mein.
+
+Pehli baat - Hermes ka version ab v0.20.0 ho gaya hai, matlab tera docker pull kaam kar gaya. Naya version live hai, gateway bhi naye version pe chal raha hai. Full upgrade ho gaya.
+
+Dusri baat - 3 type ka message Telegram chat mein bhej sakta hai, bilkul. Pehla, text message - simple likh ke bhej de. Dusra, voice message - bol ke bhej de, main sun lunga. Teesra, image ya file - screenshot ya document bhej de, main dekh lunga. Teeno type ka message main samajh sakta hoon, koi dikkat nahi.
+
+Teesri baat - 3 agents ek saath kaise chalate hain. Tu bas ek message mein likhe, jaise - sales ko email likhne bol, marketing ko post likhne bol, support ko faq likhne bol. Main teeno agents ko parallel chala dunga, ek saath. Jaisi maine abhi dikhaya - teeno ne apna kaam kiya aur result yahin aaya. Beech mein tu kuch bhi bol sakta hai, main turant sun lunga aur uspe kaam karunga. Ye wala system already working hai, abhi test kar ke dikhaya.
+
+Toh ab tu bas bol - teeno agents ko kya kaam dena hai, ya koi aur kaam hai? Main kar deta hoon.

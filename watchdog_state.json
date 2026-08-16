@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-07-31T00:07:38.379027+00:00",
+  "finished_at": "2026-07-31T00:07:38.869348+00:00",
+  "cloudflared_tunnel": "ok",
+  "dashboard": "ok",
+  "services": {
+    "postgres": "ok",
+    "redis": "ok",
+    "n8n": "ok",
+    "qdrant": "ok",
+    "twenty": "ok",
+    "twenty-db": "ok"
+  },
+  "restart_ok": true,
+  "actions": []
+}

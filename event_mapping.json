@@ -1,0 +1,52 @@
+{
+  "event_mapping": {
+    "lead.created": {
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "description": "New lead created — trigger sales agent for outreach",
+      "priority": "high"
+    },
+    "lead.updated": {
+      "agent": "sales",
+      "task_type": "lead_update",
+      "description": "Lead updated — sync to kanban",
+      "priority": "normal"
+    },
+    "deal.stage.updated": {
+      "agent": "intel",
+      "task_type": "deal_analysis",
+      "description": "Deal stage changed — trigger intel agent for analysis",
+      "priority": "high"
+    },
+    "deal.created": {
+      "agent": "sales",
+      "task_type": "deal_tracking",
+      "description": "New deal created — add to pipeline",
+      "priority": "high"
+    },
+    "followup.due": {
+      "agent": "ops",
+      "task_type": "followup_task",
+      "description": "Follow-up due — trigger ops agent for scheduling",
+      "priority": "urgent"
+    },
+    "contact.created": {
+      "agent": "lead_intake",
+      "task_type": "contact_intake",
+      "description": "New contact created — route to lead intake",
+      "priority": "normal"
+    },
+    "contact.updated": {
+      "agent": "crm_sync",
+      "task_type": "contact_sync",
+      "description": "Contact updated — sync across systems",
+      "priority": "low"
+    },
+    "opportunity.updated": {
+      "agent": "analytics",
+      "task_type": "opportunity_analysis",
+      "description": "Opportunity updated — feed to analytics",
+      "priority": "normal"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+Bhaibhai, maine web search karke sara scenario check kar liya. Ab tujhe pura samjha deta hoon, ek dum simple aur clear.
+
+Tu jo chahta hai - tu khud Chrome mein jake login karega, main nahi karunga. Tu bata ke bas link kholega, Chrome dikhega, tu apna ID password dalega, login karega, search karega - sab kuch. Maine verify kiya ye perfect chalta hai.
+
+Tera link hai - dashboard.quickkitai.com/live. Isme slash hona zaroori hai - live ke baad slash.
+
+Ye click karte hi kya hoga, step by step sun:
+
+Step 1 - Link kholo. Ek screen dikhegi jisme LinkedIn ka page hai. Neeche ek white box hai jisme likha hai "Command". Wahan tu likh sakta hai.
+
+Step 2 - Tu command box mein likh "open instagram.com" aur Enter dabao. Instagram ka page khul jayega screen mein.
+
+Step 3 - Ab tu Instagram mein login karna hai. Screen pe dikh raha hai, tu apna ID dalega aur password dalega. Ye main nahi karunga, tu khud karega apne phone se. Bas screen pe tap karo jahan type karna hai, aur apna keyboard se type karo.
+
+Step 4 - Login ho gaya. Phir tu bol mujhe "save". Main tera session cookie save kar dunga. Matlab agli baar Ctrl kabhi login nahi karna padega, direct logged in rahega.
+
+Step 5 - Aise hi tu youtube, twitter, guru - jo chahiye sab khol sakta hai. Bas "open youtube.com" likh aur Enter.
+
+Ek baat - tap bhi kaam karta hai. Agar tu screen pe click karega to real click hota hai. Aur command bhi kaam karti hai. Dono control tere paas.
+
+Aur jo main ne research kiya - login session save karne ka best tareeka hai cookies aur storage state. Matlab tera login asli Chrome jaisa save rahega. Agli baar direct chalega.
+
+Cost zero. Koi billing nahi. Simple aur working.
+
+Ab try kar - link kholo dashboard.quickkitai.com/live slash ke saath. Bata kya dikha.

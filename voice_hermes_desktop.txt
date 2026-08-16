@@ -1,0 +1,19 @@
+Bhaibhai, sun - main tujhe voice mein sab samjha deta hoon, Hermes desktop laptop pe install karne ke baad kya hoga, kya aasan, kya dikkat, aur VPS ke saath kaise connect.
+
+Sabse pehla - Hermes desktop kya hai. Ye ek Electron app hai jo tere laptop pe install hota hai. Jab tu isko kholta hai, to tuje ek GUI milta hai - matlab ek window jisme main chat kar sakta hoon, terminal access hai, copy-paste kaam karta hai, aur full control hai.
+
+Ab live example sun. Tere laptop pe Hermes desktop khola. Tu mujhe bhejta hai "LinkedIn pe post kar". Main usi desktop app ke andar terminal kholta hoon, LinkedIn khulta hai, tu login hai to main post kar deta hoon. Tuje lagta hai main tere laptop pe chal raha hoon, par sach mein mera data aur skills VPS pe hai. 
+
+Ab VPS connect kaise hoga. Hermes mein pairing hoti hai - ek code milta hai, laptop pe approve karte ho, dono jude jaate hain. Storage VPS pe rehta hai, matlab koi data laptop pe nahi, sab safe VPS pe.
+
+Ab kya aasan hoga. Ek - copy-paste native kaam karega, koi workaround nahi. Do - terminal full access, main koi bhi command chala sakta. Teen - MCP setup hoga, main Chrome control kar sakta. Char - storage VPS pe, tu laptop delete kar de to bhi data safe.
+
+Ab kya dikkat hoga. Ek - pehli baar install mein thoda time lagega, Electron app build hota hai. Do - Windows pe kuch dependencies chahiye. Teen - pairing ek baar karni hogi. Char - reCAPTCHA phir bhi tu solve karega jab social login karega, kyunki Google ka system.
+
+Ab links. Hermes ka docs hai hermes-agent dot nousresearch dot com. Aur desktop command hai hermes desktop. Pairing hai hermes pairing. Main tuje exact setup guide bana kar de dunga.
+
+Kya main sab achhe se kar paunga - haan bhai. Main Hermes hi hoon, iska desktop mera hi app hai. Main setup, troubleshooting, MCP, Chrome control sab kar paunga. Aur fixes bhi - agar koi dikkat aaye to main usko theek karunga.
+
+Toh final - Hermes desktop laptop pe install karo, VPS se pairing karo, aur main sab karunga - terminal, Chrome, YouTube, X, sab. Storage VPS pe safe. Copy-paste aasaan. Full control.
+
+Bhai, yehi hai. Tu bata - main setup guide bana du ya pehle CDP tunnel test karein?

@@ -1,0 +1,9 @@
+Bhaibhai, check kar liya, sun.
+
+Pehle website ka web search kiya. Ek baat clear hui - tera quickkitai.com branded search mein number 1 hai, matlab jab koi "QuickKit AI" search kare toh top pe hai. Par generic search jaise "best AI agent platform" mein abhi top 5 mein nahi hai - wahan arahi.ai, Vybe, n8n jaise competitors rank kar rahe. Iska matlab SEO ka next kaam ye hai - generic keywords pe bhi number 1 lane ke liye blogs aur backlinks chahiye. Wo P2 P5 mein already plan hai.
+
+Ab YouTube API key ki baat - tune jo key di thi wo maine vault mein save kar diya, aur verify bhi kiya - valid hai, YouTube Data API kaam kar raha hai. Agent mein bhi wire kar diya. Par ek baat samajh le - ye API key se sirf read kar sakte hain (video dekhna, analytics). Asli upload ke liye OAuth token chahiye, wo alag hota hai. Toh agar tu real video upload chahta hai dashboard se, toh OAuth token bhi dena padega. API key se automation start ho jayega par upload pending rahega jab tak OAuth nahi aata.
+
+Sab GitHub pe push kar diya.
+
+Bol aage kya - OAuth token de ya generic SEO pe kaam karun?

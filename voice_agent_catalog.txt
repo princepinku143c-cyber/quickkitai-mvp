@@ -1,0 +1,60 @@
+Bhaina, suno QuickKitAI ke saare agents ka A-Z breakdown. Main abhi real system se pull kiya hai, 27 agents running hain.
+
+SAARE 27 AGENTS (A-Z):
+1. advanced_memory - memory system (episodic/semantic/procedural)
+2. aeo - Answer Engine Optimization (AI search ranking)
+3. agent_memory - key-value memory with TTL
+4. analytics - metrics collection
+5. content - blog, social media, landing pages
+6. conversion - conversion funnel analytics
+7. crm - Twenty CRM integration
+8. crm_sync - two-way CRM sync
+9. geo - geo-intelligence, local SEO
+10. gsc - Google Search Console keywords
+11. intel - deal analysis, risk detection
+12. lead_intake - lead capture
+13. learning_system - RL learning engine
+14. marketing - campaign management
+15. onboarding - client onboarding
+16. ops - follow-up, reminders, escalation
+17. planner - task planning, strategy
+18. reporting - multi-source reporting
+19. research - web research, company intel
+20. sales - LEAD OUTREACH, DEAL TRACKING, EMAIL GEN
+21. security - RBAC, rate limiting, audit
+22. self_healing - health monitoring, recovery
+23. seo - SEO analysis, keyword research
+24. support - support tickets
+25. task - advanced task queue
+26. twenty_client - Twenty CRM API client
+27. universal_sales - Instagram, YouTube, LinkedIn, Gmail multi-platform
+
+SALES AGENT DEEP DETAIL:
+- File: agents/sales_agent.py
+- Class: SalesAgent(BaseAgent, SkillMixin)
+- Status: RUNNING
+- Role: hermes
+- Granted scopes: docker_exec
+- Skills attached: email_generation
+- Workflow: 1. Fetch new lead from Twenty CRM → 2. Research lead (name+company) → 3. Generate personalized email → 4. Score lead → 5. Log activity to CRM timeline
+- Capabilities: lead outreach, deal tracking, email generation, CRM sync
+- Telegram: not attached yet (can attach)
+- CRM: Twenty CRM integrated
+
+MERI SUGGESTION - aage kaunse agents banayein (sales-kit business ke liye):
+1. linkedin_outreach_agent - LinkedIn DM automation (abhi nahi hai)
+2. instagram_dm_agent - Instagram DMs (universal_sales mein partial hai, dedicated chahiye)
+3. cold_email_agent - bulk cold email campaigns
+4. proposal_generator - automatic proposal PDF generation
+5. pricing_agent - dynamic pricing optimization (tum pricing change karne wale ho, ye help karega)
+6. competitor_intel_agent - competitor tracking
+7. appointment_setter - calendar booking automation
+8. invoice_agent - billing/invoice automation
+9. review_manager - Google/Yelp review management
+10. video_script_agent - video content for sales
+
+HAR CLICK PE SYNC: Dashboard real-time WebSocket se connected hai, har action (task enqueue, agent create, workflow execute) turant sync ho jata hai. 0 errors.
+
+Meri top recommendation: linkedin_outreach + pricing_agent + proposal_generator pehle banao - ye sales kit ke liye sabse zyada ROI dega.
+
+Baki pricing/content changes tum baad mein kar lena, main ready hoon jab bologe.

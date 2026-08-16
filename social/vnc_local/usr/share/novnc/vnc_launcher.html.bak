@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QuickKitAI Live Browser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body { margin:0; padding:0; height:100%; width:100%; background:#000; overflow:hidden; }
+    #screen { position:fixed; top:0; left:0; width:100vw; height:100vh; }
+    #screen canvas { width:100% !important; height:100% !important; }
+    .bar { position:fixed; top:0; left:0; right:0; z-index:10; background:rgba(20,20,20,.85);
+           color:#fff; font:12px sans-serif; padding:4px 8px; display:flex; gap:8px; align-items:center; }
+    .bar a { color:#7fb2ff; }
+    #status { color:#9f9; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <b>QuickKitAI Live Browser</b>
+    <span id="status">connecting…</span>
+    <a href="#" onclick="location.reload()">↻ Retry</a>
+  </div>
+  <div id="screen"></div>
+
+  <script type="module">
+    import RFB from '/vnc/core/rfb.js';
+    const statusEl = document.getElementById('status');
+    const WS_PATH = '/vnc-ws/websockify';
+    const url = (window.location.protocol === 'https:' ? 'wss' : 'ws') + '://'
+                + window.location.hostname
+                + (window.location.port ? ':' + window.location.port : '')
+                + WS_PATH;
+    const rfb = new RFB(document.getElementById('screen'), url);
+    rfb.viewOnly = false;
+    rfb.scaleViewport = true;   // auto-fit 1280x800 into any window
+    rfb.resizeSession = false;  // keep server size fixed (prevents black areas)
+    rfb.showDotCursor = true;
+    rfb.clipViewport = false;
+    rfb.addEventListener('connect', () => { statusEl.textContent = '● connected'; statusEl.style.color='#9f9'; });
+    rfb.addEventListener('disconnect', (e) => {
+      statusEl.textContent = '✖ disconnected: ' + (e.detail && e.detail.clean ? 'closed' : 'error');
+      statusEl.style.color = '#f99';
+    });
+    rfb.addEventListener('credentialsrequired', () => { statusEl.textContent = 'no auth needed'; });
+    rfb.addEventListener('desktopname', (e) => { statusEl.textContent = '● ' + (e.detail.name || 'connected'); });
+    rfb.addEventListener('securityfailure', (e) => {
+      statusEl.textContent = '✖ security: ' + (e.detail.reason || 'unknown');
+    });
+  </script>
+</body>
+</html>

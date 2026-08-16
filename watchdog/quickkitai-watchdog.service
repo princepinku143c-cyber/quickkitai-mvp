@@ -1,0 +1,15 @@
+[Unit]
+Description=QuickKitAI Stability Watchdog
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/data/quickkitai_mvp
+ExecStart=/usr/bin/python3 /opt/data/quickkitai_mvp/watchdog/health_watchdog.py
+Restart=always
+RestartSec=30
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

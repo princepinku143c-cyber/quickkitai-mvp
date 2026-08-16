@@ -1,0 +1,17 @@
+QuickKitAI Architecture Video + Docs Ready
+=========================================
+Video: /opt/data/quickkitai_mvp/architecture_video.mp4 (28s, voice explainer)
+Permanent Doc: /opt/data/quickkitai_mvp/vault/ARCHITECTURE_SPEC.md (locked spec)
+HTML version: /opt/data/quickkitai_mvp/architecture_video.html
+
+What's covered:
+1. Swarm Coordinator (main orchestrator)
+2. 10 Profile Agents (sales, marketing, lead_intake, crm_sync, analytics, intel, ops, support, core, swarm)
+3. Code-Level Agents (sales_agent, intel_agent, seo_agent, geo_agent, planner_agent, ops_agent + event_bus + task_queue)
+4. Smart Skills (8 reusable skills in smart_skills.py)
+5. Execution (n8n, Twenty CRM, Qdrant)
+6. Reset-Safe (vault, 6h backup, model-switch safe, auto-heal)
+7. Goal Orchestration (how ONE goal becomes full autonomous execution)
+
+Voice: Edge Hindi (hi-IN-MadhurNeural)
+Generated: 2026-07-27

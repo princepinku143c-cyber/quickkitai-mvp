@@ -1,0 +1,15 @@
+Bhaibhai, teen parallel agents active kar diye, achhe se test karke.
+
+Kaunse teen - sales, marketing aur support. Teeno already system mein the, maine unhe active kiya aur verify kiya.
+
+Sales agent ko task diya - welcome email likho client ke liye. Task queued ho gaya.
+Marketing agent ko task diya - LinkedIn post likho AI agents pe. Task queued.
+Support agent ko task diya - FAQ likho password reset ke liye. Task queued.
+
+Teeno agents ki status check ki - sab running, health true. Marketing ko stop aur start karke bhi test kiya - round trip sahi chal raha.
+
+Dashboard bhi dikha raha hai - 32 agents live hain, sales marketing support teeno running.
+
+Ab tu chahe toh dashboard pe jaake Agents page se in teeno ko chala sakta hai - card pe click karke detail dekho, start stop buttons hain, task create kar sakta hai. Ya mujhe bol do koi kaam, main in teeno ko assign kar dunga.
+
+Push bhi kar diya. Bol aage kya karna hai.

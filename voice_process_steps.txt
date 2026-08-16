@@ -1,0 +1,26 @@
+Bhaibhai, last tak ka poora process sun le, ek dum simple.
+
+Abhi jo hamara script chal raha hai, wo LinkedIn login page khol kar "Continue with Google" button daba chuka hai. Ab Google ka page khula hua wait kar raha hai.
+
+Ab aage kya hoga, step by step:
+
+STEP 1: Main jo abhi kar chuka hoon - LinkedIn ne Google button daba diya. Google ka login page screen pe aaya.
+
+STEP 2: Ab tujhe wo Google page pe apna gmail dalna hai. Agar tera phone mein Google pehle se login hai, toh bas apna email select karna hai, password nahi dalna padta. Agar naya hai toh password dalna padega - par wo TU apne phone se dalega, main nahi dekhta.
+
+STEP 3: Google puchega "Allow karu LinkedIn ko?" - tu Allow ya Continue dabayega.
+
+STEP 4: Google automatically tujhe wapas LinkedIn pe le ayega, aur tera LinkedIn login ho jayega.
+
+STEP 5: Jaise hi login ho jayega, mera script ek file bana dega - usme tera session save ho jayega. Isko kehte hain cookie. Is file ke bina tujhe bar-bar password dalne ki zarurat nahi padegi.
+
+STEP 6: Agli baar jab tu bolega "LinkedIn pe post karo", toh main wo cookie file use kar lunga, direct login ho jayega, post chala dunga. Tujhe kuch nahi karna.
+
+Abhi TERA kaam kya hai? 
+Jo maine screenshot bheja tha - linkedin_google_step.png - usme Google ka page hai. Tu wahan apna gmail dal de, aur Allow kar de. Jaise hi ho jayega, main automatically cookie save kar lunga aur tujhe bolunga "done".
+
+Agar tu phone se aaram se karna chahta hai, toh LinkedIn app khol, settings mein "Sign in with Google" select kar - wo bhi ho jayega, par cookie mere script wale browser mein banegi tabhi kaam ayega.
+
+Toh sabse best - jo screenshot maine bheja, ussi Google page pe tu login kar de. 30 second ka kaam hai.
+
+Samjha? Kar de login, main wait kar raha hoon.

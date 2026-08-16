@@ -1,0 +1,24 @@
+Bhaibhai, aaj se ek professional testing skill bana diya. Ab jab bologe "test kar" to 5 round full A-to-Z test karunga.
+
+MUJHE KYA DENA PADEGA:
+- Dashboard URL (hai)
+- Login (memory mein)
+- Test scope (default sab pages)
+- YouTube key (pending - to video upload skip)
+Aur kuch nahi. Abhi sab mere paas hai.
+
+AAJ KA FULL TEST (live example se):
+1. Skill banaya: quickkitai-full-test
+2. 5 round interaction test (har round 13 test):
+   - Factory create, Task, Permission, CRM deal, Content scan (spam block + clean pass), Cost, Rate, Agent start/stop, Kill+Rotate, Workflows, Agent health
+   - RESULT: 65/65 PASS (5/5 rounds GREEN)
+3. Browser 17 pages sweep:
+   - Overview, Chat, Analytics, Agents, Permissions, Tasks, CRM, Workflows, Workflow Builder, System, Memory, Audit, Safety, Onboarding, Factory, Messaging, Settings
+   - RESULT: 17/17 load, 0 console error, 0 JS error, 0 XHR fail
+4. Bug fix: content scan 'spam' block nahi kar raha tha - fix kiya
+
+REPORT FORMAT (aage se):
+Har round ka alag block + final verdict + screenshots + voice.
+
+Backup + push (6b5cc80).
+Ab professional level testing ready. Bol "test kar" = 5 round full chalega.

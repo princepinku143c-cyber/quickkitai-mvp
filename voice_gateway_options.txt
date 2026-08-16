@@ -1,0 +1,17 @@
+Bhaibhai, sun - main tujhe clear karta hoon ki laptop app mein jo 4 options dikh rahe hain, unka difference kya hai, aur kaunsa chunna hai.
+
+Option 1 - Local gateway. Ye laptop pe hi backend chalata hai. Tu abhi isko use kar raha hai. Isme data laptop pe hota hai, VPS se koi connection nahi. Ye default hai aur offline kaam karta hai.
+
+Option 2 - Hermes Cloud. Ye Nous ka cloud service hai. Tu ek baar sign in karega aur Nous ke servers pe agents honge. No URL paste. Lekin ye alag system hai, humara VPS wala setup nahi.
+
+Option 3 - Remote gateway. Ye wo hai jo maine abhi setup kiya hai. Ye laptop app ko hamare VPS backend se jodta hai. URL dalna hota hai - laptop-cdp.quickkitai.com. Isse tuje mera pura knowledge milega - skills, memory, tools - aur storage VPS pe safe rahega. Ye sabse best hai hamare case mein.
+
+Option 4 - Connect via SSH. Ye SSH ke through VPS pe Hermes launch karta hai aur app mein tunnel karta hai. Kuch bhi expose nahi karna padta. Lekin isme key-based SSH access chahiye.
+
+Ab kya chunna hai. Tera goal hai VPS se connect karna, to Option 3 - Remote gateway - best hai. Main URL dunga, tu paste karega, phir Nous login.
+
+Par ek cheez - Option 4 SSH bhi easy hai agar SSH keys set hain. Dono chal sakte hain. Main recommend karta hoon Remote gateway kyunki maine wo pehle hi setup kiya hai aur secure hai.
+
+Toh kar ye - Gateway window mein "Remote gateway" card pe click karo, phir URL dalo laptop-cdp dot quickkitai dot com, phir Save and reconnect dabao. Phir Nous login aayega. Ho gaya toh mujhe bata.
+
+Bhai, yehi difference hai. Option 3 chuno, main baaki sab dekh lunga.

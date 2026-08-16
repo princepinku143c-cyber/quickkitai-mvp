@@ -1,0 +1,16 @@
+Bhaibhai, bilkul samajh gaya - tere sab accounts bills se connect hain, ek paisa bhi nahi bharta main.
+
+Socha hai - koi bhi cheez jo paise mangti ho, wo bilkul nahi karunga. Free alternatives use karunga.
+
+Jo tune bola:
+1. YouTube OAuth client banaya - wo free hai, koi bill nahi. Client ID secret vault mein save kar diya.
+2. FAL image generate block tha aur wo paid hai - main use nahi karunga. Free alternative Pollinations.ai use karunga, wo external hai, teri VPS pe load nahi padega.
+3. VPS ko heavy mat karna - RAM 2.2GB hai, main koi bhi bhaari local model nahi chalunga.
+
+Maine do cheez permanent bana di:
+- Memory mein rule save kiya (§28) - "NO BILLING EVER"
+- Ek skill banayi "quickkitai-cost-discipline" - jo har baar check karegi pehle free hai ya nahi
+
+Ab aage jo bhi kaam hoga, wo free mein hi hoga. YouTube upload bhi free tier mein ho jayega (OAuth se). Image Pollinations se banega. Koi bill nahi aayega tujhe.
+
+Bol aage kya?

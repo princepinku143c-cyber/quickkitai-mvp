@@ -1,0 +1,15 @@
+Bhaibhai, do cheezein clear kar raha hoon - spawn kaise chalega aur kya sab kam isi chat se hoga.
+
+SPAWN KAISE CHALEGA:
+Tu chat mein bolta hai "do agent lagake dashboard refind kar aur mera kaam kar". Main delegate_task se 2 agents background mein spawn kar deta hoon. Dono alag terminal alag context mein parallel chalu hote hain. Jab dono kaam khatam karte hain, main unka result consolidate karke teri chat mein bhej deta hoon - report, screenshots, voice.
+
+KYA CHAT SE SAB KAM HOGA? HAAN.
+Yehi Telegram gateway hai, swarm main agent yahi hai. Ek task dega toh doosra bhi same chat mein kaam karega - dono parallel background, main dono ka output laata hoon. Dono alag chat mein nahi dikhayenge, main hi ek interface hoon. Beech mein message dega toh OUT-OF-BAND mark hoga, main agents ko redirect kar dunga. Tu alag se kahin login nahi karega.
+
+PURA SYSTEM:
+Gateway Telegram se swarm, swarm agents spawn karta. 27 business agents live hain - sales marketing crm security youtube. Agent manager port 8087 pe chalta hai. Dashboard 17 pages ka React frontend hai, backend FastAPI 8803. CRM Twenty hai, n8n 4 workflows, database Postgres Qdrant Redis. Sab Cloudflare tunnel se dashboard.quickkitai.com pe live hai.
+
+OFFICIAL DOC:
+Upar file attach kiya MULTI_AGENT_OFFICIAL_DOC.md. Padh le, sab hai - architecture, partition, communication, commands.
+
+Bol de Agent 2 ko pehla kaam kya dun, main spawn kar dunga.

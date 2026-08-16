@@ -1,0 +1,19 @@
+Bhai, sun. Memory powers comparison A to Z deta hoon.
+
+TONBI KA STACK:
+Uske paas 3 memory layers hain. Pehla Hermes native MEMORY.md USER.md jo har turn mein load hota hai. Doosra Honcho - jo tujhko aur relationship yaad rakhta hai. Teesra GBrain - markdown source of truth plus Postgres pgvector semantic search. Upar se Obsidian vault warm tier. Matlab uski memory 3 levels hoti hai - hot, warm, cold.
+
+HAMARA STACK:
+Hermes native MEMORY.md USER.md hai (ye inherited hai). Client_vaults JSON hai GBrain ki jagah - lightweight, free, manual. Session search FTS5 hai. VPS Chrome lock hai. Skill banayi. Bas 1 tier hot memory.
+
+KAUNSA POWERFUL:
+Technically Tonbi zyada powerful hai - semantic search (pgvector), relationship memory (Honcho), scalability (thousands of files). Par humara practical hai - free mein, instant latency, zero setup. Postgres ko hosting chahiye paise lagte, humara JSON free.
+
+VERDICT:
+Tonbi = technically powerful. Humara = practical + free. Best of both chahiye toh Honcho + Obsidian add karo - tab Tonbi ke barabar ho jayega par free mein.
+
+GAPS: Honcho nahi, Obsidian nahi, pgvector nahi. Baaki sab cover.
+
+FILE SAVE: memory_powers_comparison.md
+
+Bhai, Honcho + Obsidian install karun full parity ke liye?

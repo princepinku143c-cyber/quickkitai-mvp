@@ -1,0 +1,13 @@
+Voice Message 2 of 3.
+
+Topic: PDF edit karne se kya hoga - live example.
+
+Tumhari PDF mein likha hai "delete ya publish bina approval ke nahi". Aaj ye sirf likha hua rule hai - koi enforce nahi karta. Agent ya admin chahe to direct delete kar dega.
+
+Agar PDF ke rules ko dashboard mein live code banaye (wo 27 features), to rule ENFORCE hoga. Example:
+
+PDF line: "delete = double approval". Dashboard me delete button banaya jo 2 admin ki approval ke bina greyed-out rehta hai. Ek admin click kare to "waiting for second approval" - doosra admin approve kare tabhi delete hoga. Bypass impossible.
+
+Doosra example: PDF me "token kabhi frontend me nahi". Code banaya to Secrets Vault sirf backend me, frontend fetch bhi karne ki try kare to 403 error.
+
+Matlab: PDF doc hai, code usko zinda kar deta hai - koi rule tod nahi sakta.

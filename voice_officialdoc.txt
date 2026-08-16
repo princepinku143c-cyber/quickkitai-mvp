@@ -1,0 +1,16 @@
+Bhaibhai, tera official doc ban gaya aur push kar diya. Sab confusion clear karta hoon.
+
+PARTITION:
+Multiple agents setup mein partition HOTA HAI. Main file-scope partition set karta hoon - Agent 1 sirf frontend src edit karega, Agent 2 backend agents docs pe. Dono kabhi same file pe nahi likhenge, isliye 0 conflict.
+
+AGENTS AAPAS MEIN BAAT KAREIN?
+Direct nahi karte. Delegated agents isolated hain, ek doosre ka chat nahi dekhte. Par PARENT (main swarm) unko sync kar deta hai. Tu bolta hai toh main Agent 1 ka result Agent 2 ko bata dunga. Kanban board wala full system alag hai, heavy setup - normal 2 agent ke liye parent coordination enough hai.
+
+MID SESSION MESSAGE:
+Galat interpret nahi hoga. System tera beech-wala message OUT-OF-BAND mark karta hai, matlab tera direct order. Har message tera hi hai.
+
+OFFICIAL DOC:
+Website se nahi, system ke andar hi real doc banaya hai - MULTI_AGENT_OFFICIAL_DOC.md. Push kar diya. Padh le, har cheez hai: architecture, partition, communication, commands, 24x7 vs slot.
+
+NEXT:
+Agent 2 ko pehla kaam bata de, main spawn kar dunga.

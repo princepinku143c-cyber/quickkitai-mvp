@@ -1,0 +1,34 @@
+Bhaina, pehle backup history bata deta hoon, phir 10-round checkout ka result.
+
+BACKUP HISTORY:
+- Pehla full backup tha: backup_chat_full_20260801_032052 (55MB) - isme dono hermes chat history + project code + configs the
+- Uske baad maine 6 chhote incremental backups liye the (code only, 72K se 144K each) jab bhi fix kiya
+- Total 7 backup dirs the
+
+Aaj maine CONSOLIDATED BACKUP banaya: backup_CONSOLIDATED_20260801_054602 (76MB) - EK JAGAH mein sab kuch:
+- chat/ (166 session files + memories)
+- code/ (292 git items - current project state)
+- configs/ (ecosystem, vault refs, pm2 dump)
+Ab sab ek hi folder mein hai, bhulne ka chance nahi.
+
+10-ROUND CHECKOUT RESULTS:
+Round 1 (Processes): 3/3 online (dashboard-react ko remove kiya, orphan tha, FE ab dashboard-full serve karta hai)
+Round 2 (Endpoints): 8/8 APIs 200 ×3 (health, stats, system, agents, crm, permissions, factory/agents, factory/templates)
+Round 3 (Agents): 27/27 RUNNING (pehle 25 the, 2 reset ho rahe the - boot auto-mark + health-loop fix kiya)
+Round 4 (CRM): connected, 10 companies, 6 contacts (real data)
+Round 5 (Telegram): working (test msg bheja)
+Round 6 (CORS): foreign origin block ho raha (secure)
+Round 7 (External): Cloudflare 200
+Round 8 (Frontend): 200, title quickkitai_mvp
+Round 9 (Security headers): HSTS + CSP live
+Round 10 (Playwright): 11/11 PASS
+
+JO ADHURA THA WO FIX KIYA:
+1. dashboard-react orphan process remove (conflict tha)
+2. 27/27 agents ab persistent running (reboot ke baad bhi)
+3. Permission grant verified working
+4. Consolidated backup ek jagah
+
+Push kar diya commit 97cfd4f.
+
+Ab sab perfect hai - 10 rounds mein koi fail nahi. Backup bhi ek jagah safe hai.

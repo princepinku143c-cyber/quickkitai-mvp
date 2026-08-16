@@ -1,0 +1,13 @@
+Bhaibhai, sun main tujhe sab kuch test karke batata hoon. API key tune diya, maine set kiya, fir try kiya. Aur Nous bhi check kiya.
+
+Jo hua wo ye hai. API key milne ke baad maine Browser Use cloud mode chalane ki koshish ki. Par error aaya - insufficient funds, matlab usme paisa chahiye. Ye cloud service payment maang rahi hai. Humari rule hai koi billing nahi, sab free. Toh cloud wala abhi use nahi kar sakte kyunki wo paid hai.
+
+Nous Portal maine check kiya - wo logged in hai. Par Nous Portal LLM models ke liye hai, browser automation ke liye nahi. Matlab Nous hamara chat aur AI models chalata hai, wo browser nahi.
+
+Toh sabse best jo free hai wo local system hai. Ye chal raha hai, aur isko humara koi fund nahi chahiye. Tu login karta hai, main session save karta hai. Ye hi sahi hai.
+
+Ab tere sawal ka jawab - changes karne se kya achha aur kya dikkat. Agar hum cloud browser use karte to main poora login automate kar deta, aur captchabhi solve ho sakta. Lekin wo paid hai aur tujhe paisa dena padega. Dikkat ye hai.
+
+Local system mein tu khud login karta hai. Dikkat ye hai ki reCAPTCHA tu khud solve karna padta hai ek baar. Par achha ye hai ki free hai, safe hai, aur tera data tere paas rehta hai.
+
+Maine local mode pe wapas kar diya hai kyunki wo free aur safe hai. Nous logged in rehne do, wo hamare model ke liye kaam karta. Toh final system - local browser, tu login, main save. Yehi best hai tere liye.

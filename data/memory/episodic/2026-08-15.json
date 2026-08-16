@@ -1,0 +1,16 @@
+[
+  {
+    "id": "b86d27e2-5f7",
+    "type": "episodic",
+    "content": {
+      "event_type": "memory_smoke",
+      "timestamp": "2026-08-15T11:58:07.609301+00:00",
+      "ok": true
+    },
+    "importance": 0.3,
+    "created_at": "2026-08-15T11:58:07.609305+00:00",
+    "last_accessed": "2026-08-15T11:58:07.609305+00:00",
+    "access_count": 0,
+    "tags": []
+  }
+]

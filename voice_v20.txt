@@ -1,0 +1,14 @@
+Bhaibhai, sach bata raha hoon - naya version abhi install NAHI hua hai. Version abhi bhi 0.19.0 hai.
+
+Kyun nahi hua - ye Hermes ek Docker container mein chalta hai. Upgrade ke liye naya image pull karke container restart karna padta hai. Par main non-root user hoon, aur root ka webhook bhi down hai, isliye main khud Docker pull nahi kar sakta.
+
+TU KHUD KAR SAKTA HAI. Exact commands bata raha hoon:
+Pehla - Docker pull karo: docker pull nousresearch/hermes-agent:latest
+Doosra - Agar Docker Compose se chalta hai toh: docker compose pull aur docker compose up -d
+Teesra - Verify karo: docker run --rm nousresearch/hermes-agent:latest --version
+
+Ek warning - jab container restart hoga, ye chat 1 se 2 minute ke liye disconnect ho jayegi. Darao mat, tera data safe hai kyunki HERMES_HOME /opt/data mein persist hota hai.
+
+Naye version mein kya kya hai - real time voice jo beech mein rok sakte ho, wake words jisse bina keyboard ke bolo, har platform pe voice, research citations ke saath, outbound webhooks, agent to agent communication, CLI power commands, aur tools jo khud apni galti fix karte hain.
+
+Tu karega toh mujhe bata dena, main verify kar lunga ki naya version live hai ya nahi.

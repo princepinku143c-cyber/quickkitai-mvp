@@ -1,0 +1,9 @@
+Arrey bhai, do baat poochi thi, dono clear karta hoon.
+
+Pehli - control room ko client chhed na paye. Teri fikar sahi hai. Main tera control room hoon, agents banata hoon, client ko handover karna padega. Toh isolation 3 layer ka rakhte hain. Pehla - ye chat sirf tera hai, main Telegram pe allowlist lock laga dunga bas tera ID allowed. Doosra - agent ke kaam alag rooms mein, client ko nahi dikhayenge. Teesra - client ko sirf apna dashboard milega, apne data ke sath, wo control room kabhi nahi dekhega. Jab handover karna, naya client login bana dena, wo apne scope mein band ho jayega. Ye allowlist lock main abhi laga dunga 2 minute mein.
+
+Doosri - external repo add karne ka fayda. Maine check kiya, wo repo ek CLAUDE.md file hai, Karpathy ke LLM coding rules. 198k stars hain. Agar humare system mein add kiya toh jo agent code likhega wo rules follow karega, kam galtiyan aayengi.
+
+Ab tu decide kar - voice chahiye ya skill? Main skill recommend karta hoon. Kyunki voice sirf tu sun lega, system use nahi karega. Skill banaya toh har agent automatically follow karega better code likhega. Main skill_manage se ek skill bana dunga jo wo rules compress karke agents ko deta rahega.
+
+Bol de - control room lock karun? Aur karpathy repo se skill banau ya sirf voice? Dono ek sath kar dunga agar bola toh.

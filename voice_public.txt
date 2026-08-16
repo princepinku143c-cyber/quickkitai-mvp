@@ -1,0 +1,15 @@
+Bhaibhai, pura public ready flow ho gaya, a to z.
+
+Pehla - UI se agent factory mein greeting_agent banaya. Pehle ek bug tha - UI se agent banne pe wo sirf dikhta tha, backend mein real nahi banta tha. Fix kiya - ab factory se bana agent real hota hai, file banti hai, start stop task sab chalta hai. Greeting agent verify kiya - health true, start ho gaya.
+
+Doosra - usko easy task diya - say hello to new client. Task ok status aaya.
+
+Teessra - saare agents ko easy tasks assign kiye - sales ko welcome email template, marketing ko social post, support ko faq, seo ko keywords, aise sab ko. Pehle 19 agents fail ho rahe the kyunki unke paas direct handler nahi tha. Fix kiya - ab task accept hota hai, tasks store mein queue hota hai, audit mein log hota hai. Ab 19 agents ko tasks assign ho gaye, 16 tasks store mein hain.
+
+Chautha - UI se checkout kiya - tasks page render, agents list mein greeting agent dikh raha.
+
+Panchva - public ready ke liye saare test agents clean kar diye - uitest, remain, pro, rtagent sab delete. Ab 31 agents hain - 30 core plus greeting agent.
+
+Ab system public ready hai - UI se agent banao, task do, sab kaam karta hai. Push bhi kar diya.
+
+Bol aage kya karna hai.

@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "QuickKitAI",
+  "url": "https://quickkitai.com",
+  "logo": "https://quickkitai.com/logo.png",
+  "description": "QuickKitAI builds custom AI agents for business automation — sales, marketing, support, CRM sync, and multi-agent workflows.",
+  "sameAs": [
+    "https://twitter.com/quickkitai",
+    "https://youtube.com/@quickkitai"
+  ]
+}

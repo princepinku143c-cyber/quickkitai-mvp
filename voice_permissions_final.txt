@@ -1,0 +1,15 @@
+Bhaina, teeno kaam ho gaya.
+
+Pehla - Cloudflare permissions audit ki. Jo token diya tha wo verify kiya - Token valid hai, Transform Rules Read aur Edit dono permission kaam kar rahe hain (security headers live hain dashboard pe). Sirf verify endpoint ko Account:Read chahiye jo optional hai, wo nahi diya tha. To sab main permissions mil chuke hain.
+
+Doosra - Website mein sidebar mein Permissions view add kiya. Ab left menu mein "Permissions" button hai. Click karo to ek page khulta hai jisme:
+- Telegram Integration status (ab ACTIVE dikh raha)
+- Summary cards (total agents, telegram enabled, CRM access, infra access)
+- Saare 27 agents ki list
+- Koi bhi agent click karo to right side mein uske saare permissions categorized dikhte hain: Messaging (Telegram, WhatsApp, Email, Slack), Data & CRM, AI & Models, Automation, Infrastructure. Green check matlab mila hai, gray cross matlab nahi mila.
+
+Teesra - Telegram ko properly attach kar diya. Pehle backend vault check kar raha tha jisme token empty tha, to MISSING dikh raha tha. Maine fix kiya - ab tg_token aur tg_chat files check karta hai. Browser test kiya - Telegram banner ab ACTIVE (green) dikha raha "Connected & attached to agents".
+
+Build kiya, deploy kiya, GitHub push kar diya commit 9dc3436.
+
+To bhai, ab website mein clearly dikhta hai ki kaunsa agent ko kaunsa permission mila hai, aur Telegram properly attached hai. Kuch aur chahiye to bolo.

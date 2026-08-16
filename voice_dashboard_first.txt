@@ -1,0 +1,7 @@
+Bhaina, samajh gaya. Ab se permanent rule: jo bhi QuickKitAI ka kaam hoga, pehle dashboard (:8803) se karunga. Agent manage, permission, CRM, system status, factory - sab dashboard API se. Agar kuch dashboard se na ho paye to pehle bataunga kyu nahi ho raha, phir fix karke wapas dashboard se try karunga.
+
+Root level kaam (docker, systemd) sirf root webhook se karunga. Live status hamesha dashboard se verify karunga. Secrets chupayenge (redact). Plan pehle bataunga, sochke industrial level ka kaam karunga.
+
+Abhi maine check kiya - dashboard mein 50+ endpoints hain. Agents, permissions, CRM, factory, messaging, terminal exec - sab dashboard se control ho sakta hai. Matlab almost sab kuch dashboard-first ho sakta hai.
+
+Aage se har command dashboard se chalaunga. Ready hoon - aap bolo kya karna hai.

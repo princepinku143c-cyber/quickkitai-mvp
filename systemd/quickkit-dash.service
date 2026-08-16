@@ -1,0 +1,18 @@
+[Unit]
+Description=QuickKitAI Dashboard + Cloudflare Named Tunnel
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=hermes
+Environment=PATH=/usr/local/bin:/opt/data/bin:/usr/bin:/bin
+WorkingDirectory=/opt/data/quickkitai_mvp
+
+# Start dashboard + cloudflared tunnel (named, cert-based)
+ExecStartPre=/bin/sleep 3
+ExecStart=/bin/bash -c 'cd /opt/data/quickkitai_mvp && python3 dashboard_control.py & export PATH=/opt/data/bin:$PATH && cloudflared tunnel --config /opt/data/quickkitai_mvp/cloudflared/config.yml run quickkitai-dash'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

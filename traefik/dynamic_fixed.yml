@@ -1,0 +1,75 @@
+http:
+  routers:
+    dashboard:
+      rule: "Host(`app.quickkitai.com`) && PathPrefix(`/dashboard`)"
+      service: dashboard-svc
+      entrypoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+    agent-manager:
+      rule: "Host(`app.quickkitai.com`) && PathPrefix(`/agents`)"
+      service: agent-svc
+      entrypoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+    grafana:
+      rule: "Host(`app.quickkitai.com`) && PathPrefix(`/grafana`)"
+      service: grafana-svc
+      entrypoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+    n8n:
+      rule: "Host(`app.quickkitai.com`) && PathPrefix(`/n8n`)"
+      service: n8n-svc
+      entrypoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+    lead-pipeline:
+      rule: "Host(`app.quickkitai.com`) && PathPrefix(`/pipeline`)"
+      service: pipeline-svc
+      entrypoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+    rank-tracker:
+      rule: "Host(`app.quickkitai.com`) && PathPrefix(`/rank`)"
+      service: rank-svc
+      entrypoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    dashboard-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8083"
+    agent-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8087"
+    grafana-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:3030"
+    n8n-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:5678"
+    pipeline-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8088"
+    rank-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8089"

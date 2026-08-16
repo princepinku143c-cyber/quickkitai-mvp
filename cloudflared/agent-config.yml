@@ -1,0 +1,16 @@
+tunnel: 0a98696a-86d2-435b-9426-90777917e227
+credentials-file: /opt/data/profiles/swarm/home/.cloudflared/0a98696a-86d2-435b-9426-90777917e227.json
+originRequest:
+  noTLSVerify: true
+  connectTimeout: 30s
+ingress:
+  - hostname: dashboard.quickkitai.com
+    path: /vnc
+    service: http://127.0.0.1:6081
+    originRequest:
+      noTLSVerify: true
+  - hostname: dashboard.quickkitai.com
+    service: http://127.0.0.1:8802
+    originRequest:
+      noTLSVerify: true
+  - service: http_status:404

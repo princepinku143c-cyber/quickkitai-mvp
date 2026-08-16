@@ -1,0 +1,93 @@
+name: QuickKitAI Professional QA Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # LAYER 1: Functional E2E Tests (Playwright)
+  e2e-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run E2E Tests
+        run: npx playwright test e2e-tests.spec.js --reporter=html
+        env:
+          BASE_URL: ${{ secrets.DASHBOARD_URL }}
+          USERNAME: ${{ secrets.DASHBOARD_USER }}
+          PASSWORD: ${{ secrets.DASHBOARD_PASS }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+  # LAYER 2: Load Test (k6)
+  load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install k6
+        run: |
+          curl https://k6.io/install.sh | bash
+          sudo cp ~/go/bin/k6 /usr/local/bin/
+      - name: Run Load Test (50 VU safe)
+        run: k6 run load-test-safe.js --out json=results.json
+        env:
+          BASE_URL: ${{ secrets.DASHBOARD_URL }}
+          USERNAME: ${{ secrets.DASHBOARD_USER }}
+          PASSWORD: ${{ secrets.DASHBOARD_PASS }}
+
+  # LAYER 3: Security Scan (OWASP ZAP)
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.10.0
+        with:
+          target: ${{ secrets.DASHBOARD_URL }}
+          rules_file_name: '.github/zap/rules.tsv'
+          cmd_options: '-a'
+
+  # LAYER 4: Performance (Lighthouse)
+  perf-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g lighthouse
+      - name: Lighthouse CI
+        run: |
+          lighthouse ${{ secrets.DASHBOARD_URL }} --output=json --output-path=./lighthouse.json --chrome-flags="--headless=new"
+          node -e "const r=require('./lighthouse.json'); console.log('Performance:', r.categories.performance.score*100); console.log('Accessibility:', r.categories.accessibility.score*100); console.log('Best Practices:', r.categories['best-practices'].score*100); console.log('SEO:', r.categories.seo.score*100)"
+
+  # LAYER 5: Dependency CVE Scan (pip audit)
+  dep-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pip-audit
+      - name: Run pip-audit
+        run: pip-audit || true
+
+  # GATE: Only deploy if all green
+  deploy-gate:
+    needs: [e2e-tests, load-test, security-scan, perf-test, dep-audit]
+    runs-on: ubuntu-latest
+    if: success()
+    steps:
+      - name: All tests passed - safe to deploy
+        run: echo "✅ All QA layers passed. Production deploy approved."

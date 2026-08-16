@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuickKitAI Multi-Agent Architecture</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0e27; font-family:'Segoe UI',sans-serif; overflow:hidden; color:#fff; }
+  .slide { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; transition:opacity 1s; }
+  .slide.active { opacity:1; }
+  h1 { font-size:48px; color:#00d4ff; text-shadow:0 0 20px #00d4ff; margin-bottom:20px; }
+  h2 { font-size:32px; color:#ff6b9d; margin-bottom:30px; }
+  .box { background:linear-gradient(135deg,#1a2151,#2a3a7a); border:2px solid #00d4ff; border-radius:15px; padding:20px 40px; margin:10px; font-size:22px; box-shadow:0 0 20px rgba(0,212,255,.4); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+  .row { display:flex; flex-wrap:wrap; justify-content:center; max-width:900px; }
+  .agent { background:#1a2151; border:1px solid #ff6b9d; border-radius:10px; padding:12px 18px; margin:8px; font-size:16px; animation:float 3s infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .arrow { font-size:40px; color:#00d4ff; margin:15px; animation:slide 1.5s infinite; }
+  @keyframes slide { 0%{transform:translateX(-10px);opacity:.5;} 50%{transform:translateX(10px);opacity:1;} }
+  .skill { background:#0f3460; border:1px solid #4ecca3; border-radius:8px; padding:10px 16px; margin:6px; font-size:14px; color:#4ecca3; }
+  .flow-line { position:absolute; top:50%; left:0; width:100%; height:3px; background:linear-gradient(90deg,transparent,#00d4ff,transparent); animation:move 2s infinite; }
+  @keyframes move { 0%{transform:translateX(-100%);} 100%{transform:translateX(100%);} }
+  .footer { position:absolute; bottom:20px; font-size:14px; color:#666; }
+</style>
+</head>
+<body>
+  <div class="flow-line"></div>
+
+  <div class="slide active" id="s1">
+    <h1>QuickKitAI</h1>
+    <h2>Multi-Agent System</h2>
+    <div class="box">One Goal → Fully Autonomous Execution</div>
+  </div>
+
+  <div class="slide" id="s2">
+    <h2>👑 Swarm Coordinator (Main)</h2>
+    <div class="box">Listens to you • Makes plan • Routes tasks</div>
+  </div>
+
+  <div class="slide" id="s3">
+    <h2>10 Profile Agents</h2>
+    <div class="row">
+      <div class="agent">🎯 Sales</div><div class="agent">📢 Marketing</div>
+      <div class="agent">📥 Lead Intake</div><div class="agent">🔄 CRM Sync</div>
+      <div class="agent">📊 Analytics</div><div class="agent">🧠 Intel</div>
+      <div class="agent">⚙️ Ops</div><div class="agent">🛟 Support</div>
+      <div class="agent">💡 Core</div><div class="agent">🐝 Swarm</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4">
+    <h2>Code-Level Agents</h2>
+    <div class="row">
+      <div class="agent">Sales Agent</div><div class="agent">Intel Agent</div>
+      <div class="agent">SEO Agent</div><div class="agent">GEO Agent</div>
+      <div class="agent">Planner Agent</div><div class="agent">Ops Agent</div>
+    </div>
+    <div class="arrow">↓ Event Bus + Task Queue ↓</div>
+  </div>
+
+  <div class="slide" id="s5">
+    <h2>🧩 Smart Skills</h2>
+    <div class="row">
+      <div class="skill">Research</div><div class="skill">Email Gen</div>
+      <div class="skill">SEO</div><div class="skill">GEO</div>
+      <div class="skill">Data Analysis</div><div class="skill">Lead Score</div>
+      <div class="skill">Content</div><div class="skill">Report</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s6">
+    <h2>⚡ Execution</h2>
+    <div class="row">
+      <div class="box">n8n Workflows</div>
+      <div class="box">Twenty CRM</div>
+      <div class="box">Qdrant Memory</div>
+    </div>
+    <div class="arrow">↓ Result to You ↓</div>
+  </div>
+
+  <div class="slide" id="s7">
+    <h2>🔒 Reset-Safe</h2>
+    <div class="row">
+      <div class="skill">Encrypted Vault</div><div class="skill">6h Backup</div>
+      <div class="skill">Model-Switch Safe</div><div class="skill">Auto-Heal</div>
+    </div>
+    <div class="box" style="margin-top:30px;">QuickKitAI = Build + Run + Heal, ALL AUTONOMOUS</div>
+  </div>
+
+  <div class="footer">QuickKitAI Architecture Explainer • Voice: Edge Madhur</div>
+
+<script>
+  let cur=0; const slides=document.querySelectorAll('.slide');
+  setInterval(()=>{ slides[cur].classList.remove('active'); cur=(cur+1)%slides.length; slides[cur].classList.add('active'); }, 4000);
+</script>
+</body>
+</html>

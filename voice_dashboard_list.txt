@@ -1,0 +1,53 @@
+Bhaibhai, dono kaam ho gaye. Suno:
+
+1. PDF TITLE UPDATE:
+"Project Off: Hermes Documentation - All Implementation from Prince Pinku" naam se ek part ban gaya. PDF regenerate ki, title verify kiya - Prince Pinku name aa raha.
+
+2. DASHBOARD IMPLEMENTATION LIST:
+Tumne jo 27 sections diye the, unme se har ek ko dashboard mein kya add karna hai - wo list banayi. 5 groups mein:
+
+GROUP A - Auth & Access (doc 4,14,23,24):
+1. 2FA toggle
+2. Role management (admin/client)
+3. Workspace isolation (per-client)
+4. Secrets Vault UI (token frontend me nahi)
+5. Plugin Manager (allowlist only)
+
+GROUP B - Workflow & Approval (doc 3,6,9,16):
+6. Workflow builder me goal/deadline/approval fields
+7. Approval Queue (publish/delete/send/etc)
+8. Double-Approval Gate (destructive)
+9. Change Management Flow (plan-approve-apply-rollback)
+
+GROUP C - Safety & Monitor (doc 2,5,15,17,18):
+10. Content Safety Scanner (hate/fraud block)
+11. Allowed/Forbidden Task Config
+12. Cost Monitor + Budget (auto-stop)
+13. Emergency Stop Button
+14. Incident Log
+
+GROUP D - Compliance & Audit (doc 7,11,12,20,22):
+15. Quality Review Gate
+16. Communication Guard (draft/suggest only)
+17. Legal Safety Flag
+18. Client Onboarding SOP Form
+19. Client Agreement Text
+20. Monthly Audit Checklist
+21. Audit Logs Viewer
+
+GROUP E - Recovery & Policy (doc 8,19,23,25):
+22. Backup/Restore Module
+23. Recovery Wizard
+24. Policy Center
+25. Notifications
+26. Client History
+27. Golden Rules Enforcer (10 hard rules)
+
+TOTAL: 27 new features - har doc section ka 1 dashboard feature.
+
+JO PEHLE SE BANI HAI:
+Start/Stop, MCP status, Memory %, API Keys, Auto-skills - ye doc ke kuch parts cover kar rahe hain.
+
+STATUS: List only. Kuch implement nahi kiya, 3x approval rule same hai.
+
+List file bhej raha hoon + PDF.

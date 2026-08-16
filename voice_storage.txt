@@ -1,0 +1,13 @@
+Arrey bhai, sahi sawal pucha. Voice recordings khud delete hoti hain ya rehti hain, wo check kiya maine.
+
+Sach batau - KHUD DELETE NAHI HOTI. Na jo main banata hoon voice files, na Hermes ki purani session audio. Sab rehti hain disk pe.
+
+Ab space ki baat - maine measure kiya. Jo main banata hoon voice_*.ogg files, wo 113 hain par total sirf 628KB - chhoti hain, zyada nahi khati. Par Hermes ka audio_cache 216MB ka hai - wo purani session audio wahan jama hoti hai, ye sabse zyada space khati hai.
+
+Toh haan, storage khati hai, especially wo 216MB wala folder.
+
+Delete kar sakte hain kya kuch din baad? Haan bilkul. Ye sirf audio files hain, system chalne ke liye zaruri nahi. Risk nahi hai.
+
+Mera suggest - main ek auto cleanup script banau jo 7 din purani voice files delete kar de, aur audio_cache weekly clear kar de. Important docs ko nahi chhuega. Ya fir zip archive mein rakh ke delete karu taaki baad mein sunna ho toh mile.
+
+Bol de - abhi 216MB clear karu, ya script banau, ya zip rakh ke delete karu?

@@ -1,0 +1,11 @@
+# Twenty CRM configuration.
+# Credentials are supplied at runtime; never commit API keys or webhook secrets.
+instance_url: "https://crm.quickkitai.com"
+api_key: ""
+workspace_id: ""
+
+webhook:
+  id: ""
+  url: ""
+  secret: ""
+  tunnel_url: ""

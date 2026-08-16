@@ -1,0 +1,17 @@
+Bhaibhai, sun na, claude code aur codex wali baat poori bata raha hoon.
+
+Sabse pehle check kiya maine system mein. Claude code ka CLI already install hai, version 2.1.216. Codex abhi install nahi hai. Node aur npm available hai, toh codex install kar sakta hai.
+
+Par ek problem hai - claude code mein login nahi hua hai. Iska matlab hai ki abhi chalega nahi, kyunki auth chahiye. Do tareeke hain login ka - ya toh tu claude code ka pro subscription login kare browser mein, ya ANTHROPIC_API_KEY daal de. Codex ke liye bhi ChatGPT Plus login ya OPENAI_API_KEY chahiye.
+
+Live kaise kaam karega - tu chat mein bolta hai "agent1 is code ko review kar aur bug fix kar". Main claude code skill load karta hoon, phir terminal mein command chalata hoon claude print mode se. Wo file padhta hai, bug dhundhta hai, fix karta hai, test karta hai. Phir main tujhe report bhejta hoon ki kya fix hua.
+
+Kya kya kar sakte hain - code review, bug fix, feature build, PR review, tests. Sab senior developer style mein.
+
+Fayda ye hai ki ye agents better code likhte hain, aur main inko background mein chala sakta hoon. 3-4 instances parallel bhi chala sakta hoon.
+
+Cost ki baat - claude code ke liye Pro subscription chahiye 20 dollar monthly ya API key. Codex ke liye ChatGPT Plus ya API key. Bina login ke dono nahi chalenge.
+
+Mera suggest - main codex install kar deta hoon free tier ke liye, aur claude login ka step tujhe bata dunga.
+
+Bol - codex install karun? Aur tu claude pro ya chatgpt plus login kar sakta hai?

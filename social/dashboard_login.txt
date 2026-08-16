@@ -1,0 +1,4 @@
+Hermes Desktop VPS login:
+URL: https://laptop-cdp.quickkitai.com
+Username: admin
+Password: rk-9f4aec15430cfed2

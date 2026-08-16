@@ -1,0 +1,11 @@
+Arrey bhai, sun na. Tu pucha tha 2 agent kaise kam karenge, aur plan notes banane bole the. Dono ho gaya.
+
+Pehle 2 agent wali baat — simple hai. Tu chat mein bolta hai "do agent lagake dashboard saaf kar aur mera kaam kar". Main dono ko background mein ek sath chalu kar dunga. Ek agent sirf frontend scan karega, UI ke bugs fix karega. Doosra tera jo bola woh kaam karega — backend ya docs pe. Dono alag file pe kaam karenge isliye aapas mein takkar nahi aayegi. Tu beech mein bol diya toh main dono ko redirect kar dunga, kuch galat nahi samjhenge. Output teri isi chat mein aayega.
+
+Ab plan notes ki baat. Ek file banayi hai QUICKKITAI_BUSINESS_PLAN.md, usme sab likh diya — jo ho gaya wo, jo 10 din baad karna hai wo, aur tera pricing plan bhi.
+
+Pricing sun — do plan rakhe hain. Plan 1: client ka KVM 4 vps, humari price 49,999 mein maintenance aur api key. Isme 5-6 agents chalenge ek sath. Plan 2: KVM 8 vps, humari price 89,999. Isme 10 se 15 agents chalenge sab sub-agents ke sath. KVM 8 mein hum 10k ki api key khud dete hain — 5k llm ki, 5k dusri. Jo extra aayega client dega.
+
+Aur har client ko 30 minute ka full demo denge unka setup ke sath. Website pe bhi sab mention karenge, USDT payment bhi. UI change karne se pehle tujhe puchunga, permission milegi tabhi lock karke change karunga.
+
+File push kar di github pe. Tu padh le.

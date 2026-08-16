@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+.venv-*
+env/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+dashboard-react-deploy/
+repo_golden/dist/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+credentials.json
+vault/
+
+# Backups
+backup_*/
+*.backup
+
+# PM2
+.pm2/
+
+# Cloudflare
+.cloudflared/
+
+# Data files (large)
+data/*.db
+data/*.json
+
+# Cache
+*.cache
+.cache/

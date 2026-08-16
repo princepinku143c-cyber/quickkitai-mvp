@@ -1,0 +1,17 @@
+
+╔══════════════════════════════════════════╗
+║      QuickKitAI ↔ Twenty CRM Sync       ║
+║      Report — 2026-07-19 03:14 UTC        ║
+╚══════════════════════════════════════════╝
+
+QuickKitAI (SQLite):
+  • Leads:        3
+  • Open Deals:   7
+  • Open Follow-ups: 7
+
+Twenty CRM:
+  • Companies:    8
+  • People:       8
+  • Opportunities: 14
+
+Sync Status: ✅ Synced

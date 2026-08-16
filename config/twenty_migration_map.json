@@ -1,0 +1,176 @@
+{
+  "migration_timestamp": "2026-07-19T00:00:00+00:00",
+  "companies": {
+    "QuickKit Labs": "5355a719-8fed-4719-9376-14e055a2e987",
+    "QA Labs": "6a9090c1-3798-4a06-9909-b79be9ea2b63",
+    "Lockless Labs": "325576a5-bf0e-49ef-80d9-9f56e667dd0c"
+  },
+  "people": {
+    "aman@example.com": "ebcc90fc-3831-42e8-875f-ac2324b7f53a",
+    "timeline-test@example.com": "48c47d41-440c-40b8-8308-bd4148f728c7",
+    "memory-fix@example.com": "a6546fd4-2064-444e-97ec-ad6d48975235"
+  },
+  "opportunities": {
+    "lead_1_deal_1": "0385c81f-bcc7-4795-af7e-0da4fa2e6698",
+    "lead_1_deal_2": "4f10c41b-bc53-4bb3-8ecb-cbff1055b925",
+    "lead_1_deal_3": "aeeeee54-a988-4cdb-a28e-0f0c95d0d4e8",
+    "lead_2_deal_4": "c6cb8ecb-1bb8-48c5-94a9-178270f48316",
+    "lead_1_deal_5": "7bffdce0-790d-45eb-882a-06fce65e26f7",
+    "lead_1_deal_6": "101bcf6e-3251-4b5c-8a2f-add6cc6fca77",
+    "lead_1_deal_7": "32dbf58e-0bef-4f4b-bb46-47f1297c7c64"
+  },
+  "timeline_activities": [
+    {
+      "activity_id": 1,
+      "twenty_id": "d71192eb-aa3d-4a60-ac65-2c92cd6d4998"
+    },
+    {
+      "activity_id": 2,
+      "twenty_id": "c25467d7-dbe6-4217-8c1e-eb4fe8b2036e"
+    },
+    {
+      "activity_id": 3,
+      "twenty_id": "bf569414-dbcd-4fe4-9184-e3ab3323f8d2"
+    },
+    {
+      "activity_id": 4,
+      "twenty_id": "fe8dad58-f675-4646-a68b-8a6dcbd37a1d"
+    },
+    {
+      "activity_id": 5,
+      "twenty_id": "f9f8a447-41b0-43ac-9fae-edac2291a8ff"
+    },
+    {
+      "activity_id": 6,
+      "twenty_id": "537930dd-f539-4c27-a24d-08d4cc905110"
+    },
+    {
+      "activity_id": 7,
+      "twenty_id": "214c0880-e45c-4aaf-8e59-2e9ee0d97bf1"
+    },
+    {
+      "activity_id": 8,
+      "twenty_id": "faec469a-53d5-4767-afe4-c9dc4ca07ed4"
+    },
+    {
+      "activity_id": 9,
+      "twenty_id": "2a10ceb0-a475-40b9-bd35-f35f775fd7cd"
+    },
+    {
+      "activity_id": 10,
+      "twenty_id": "8ae0d104-4f31-4ccc-8335-1f924d9ad592"
+    },
+    {
+      "activity_id": 11,
+      "twenty_id": "d8babaa0-7eb3-4637-bf09-0698f2b6b65e"
+    },
+    {
+      "activity_id": 12,
+      "twenty_id": "91894848-702e-4e12-b821-48ae590a496a"
+    },
+    {
+      "activity_id": 13,
+      "twenty_id": "3fea2e73-e01e-450b-aa41-8bfb7ab662b1"
+    },
+    {
+      "activity_id": 14,
+      "twenty_id": "4120a337-868b-42ae-9030-f42c189b0822"
+    },
+    {
+      "activity_id": 15,
+      "twenty_id": "90e51974-67a9-41bb-ae88-9a1a84d29a95"
+    },
+    {
+      "activity_id": 16,
+      "twenty_id": "912dd15e-f714-4cbe-b788-d23785a9e851"
+    },
+    {
+      "activity_id": 17,
+      "twenty_id": "3988b7aa-3609-4a28-bdc9-9715982a0107"
+    },
+    {
+      "activity_id": 18,
+      "twenty_id": "266f3584-f456-4e92-b558-30ada0fbfebc"
+    },
+    {
+      "activity_id": 19,
+      "twenty_id": "7bdc0256-5adc-419a-80b3-caa81df102c9"
+    },
+    {
+      "activity_id": 20,
+      "twenty_id": "ff4058d0-46ee-4031-883e-7fd1939d4726"
+    },
+    {
+      "activity_id": 21,
+      "twenty_id": "6166f426-1a05-4d6c-a883-1b0f655372bb"
+    },
+    {
+      "activity_id": 22,
+      "twenty_id": "e05e984f-7a62-42a7-a4a1-0fdbcbdbcd17"
+    },
+    {
+      "activity_id": 23,
+      "twenty_id": "4c7c4f03-0988-449d-825d-bf4c1f7da67a"
+    },
+    {
+      "activity_id": 24,
+      "twenty_id": "10324bb6-f8b0-4965-8898-d73dad465748"
+    },
+    {
+      "activity_id": 25,
+      "twenty_id": "7d7fa109-d822-483e-a6ce-16e9fa21171d"
+    },
+    {
+      "activity_id": 26,
+      "twenty_id": "041f97d0-4589-41eb-81b5-ba469a15727d"
+    },
+    {
+      "activity_id": 27,
+      "twenty_id": "cd704580-062a-4b90-89ac-27e3d2f94f0b"
+    },
+    {
+      "activity_id": 28,
+      "twenty_id": "23f5c75b-cc85-49e7-bf2b-2f5518e30850"
+    },
+    {
+      "activity_id": 29,
+      "twenty_id": "a04eba9e-2474-4b68-b240-83eb9df99647"
+    },
+    {
+      "activity_id": 30,
+      "twenty_id": "230ac645-a4fd-4213-a7c7-12baf855ce1c"
+    },
+    {
+      "activity_id": 31,
+      "twenty_id": "f692147e-0c7f-4282-af0a-21ccf1aaf819"
+    },
+    {
+      "activity_id": 32,
+      "twenty_id": "f691e127-c5f3-4f68-a33e-4f73b2d646c6"
+    },
+    {
+      "activity_id": 33,
+      "twenty_id": "66fac944-cbca-45b6-b9b2-f94807942b2c"
+    },
+    {
+      "activity_id": 34,
+      "twenty_id": "77b888ac-5e48-463f-a3cf-8b340e04949c"
+    },
+    {
+      "activity_id": 35,
+      "twenty_id": "648e9b12-d929-426f-b84f-8627338b4b20"
+    },
+    {
+      "activity_id": 36,
+      "twenty_id": "6db578df-0f94-482f-be6e-1f7f82be4d86"
+    },
+    {
+      "activity_id": 37,
+      "twenty_id": "30b111bf-06ba-40e9-959d-1b97f9993864"
+    },
+    {
+      "activity_id": 38,
+      "twenty_id": "9e3e5ab6-1fce-4403-b9e4-100a805e1198"
+    }
+  ]
+}

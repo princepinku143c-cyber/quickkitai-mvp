@@ -1,0 +1,19 @@
+Arrey bhai, kal se aaj tak jo jo baat hui sab ek sath bata raha hoon.
+
+Kal se aaj tak hamne kya kiya:
+Pehla - agent add karne ka structure samjhaya, factory se agent banaya auto-skills ke sath.
+Doosra - 5 round full test kiya, 65 test pass, 17 pages 0 error.
+Teesra - Agent Skills page banayi, 19 skills catalog, add remove live.
+Chautha - professional visual audit kiya, koi missing image nahi.
+Panchva - 2 agent parallel setup samjhaya, partition se conflict zero.
+Chhava - official doc banaya multi-agent ka.
+Saatva - business plan notes banaye, pricing KVM4 49k, KVM8 89k.
+Aathva - 4-5 agent wala confusion clear kiya, data mix nahi hoga.
+Navva - control room isolation bataya, client chhed nahi payega.
+Dasva - karpathy repo ko skill bana diya, tts 1.10x support diya.
+
+Ab Google ADK ki baat. Maine check kiya, system mein abhi Google ADK wala skill nahi hai. Agar tu use karna chahta hai toh manually add karna padega, automatic nahi aayega. Par Hermes mein 129 skills already installed hain - autonomous-agents, quickkitai, devops, sab. Ye auto-load hote hain jab tera task match karega.
+
+Multiple skills ek time per kaise manage? Simple hai - jab tu bolta hai "test kar", toh relevant skills khud load ho jati hain. Jaise testing bolna toh quickkitai-full-test load ho gaya. 3-4 skills ek sath bhi ho sakti hain, Hermes context mein daal deta hai. Tujhe manually on-off karne ki zarurat nahi. Bas bolna clear, system samajh jayega kaun si skill lagani hai.
+
+Maine karpathy skill add kar diya taaki code clean rahe. Google ADK chahiye toh bol, main install kar dunga.

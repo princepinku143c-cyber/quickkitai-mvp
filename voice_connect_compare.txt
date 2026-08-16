@@ -1,0 +1,11 @@
+Bhai, sun. Tera question tha — hamara laptop VPS connect kya hua, video kya bol raha tha, aur best approach kaun sa.
+
+Pehle hamara kya hua: Cloudflare tunnel config ban gaya laptop-cdp.quickkitai.com wala, basic auth login ready hai admin password ke saath, laptop pe Hermes Desktop install bhi ho gaya Nous login ke saath. Bas ek cheez adhuri hai — VPS pe dashboard ko swarm profile pe start karna. Wo main gateway ke andar se nahi kar sakta, guard rok raha. Isliye abhi app session token maang raha kyunki backend respond nahi kar raha. Tu VPS pe 5 line command chalayega, ho jayega connect.
+
+Ab video kya bol raha tha: Tonbi ne 3 tareeke dikhaye hain. Ek Tailscale plus Termius plus tmux — private network, public exposure zero. Doosra SSH tunnel — ssh -L command se laptop pe localhost map ho jata. Teesra HTTPS exposed dashboard with basic auth jab webhooks chahiye. Tonbi ka favorite Tailscale hai, sabse safe.
+
+Hamari connection kaise hogi: laptop Hermes Desktop mein Settings Gateway Remote gateway, URL daal dega laptop-cdp.quickkitai.com, token khali chhod, Save and reconnect, Sign in, admin password, connected.
+
+Best approach kaun sa: unka Tailscale sabse safe par hamare container mein kernel nahi de raha. SSH tunnel bhi sahi par laptop open rakhna padega. Hamara Cloudflare tunnel already configured hai, free hai, basic auth se locked hai. Toh hamare liye Cloudflare hi best pragmatic winner hai. Agar tu sabse safe chahta hai toh SSH key setup kar, app mein Connect via SSH card hai wahi sabse clean.
+
+Bhai, bol — main SSH key method setup karun ya Cloudflare finish karun? Tu VPS pe command chala de main verify kar lunga.

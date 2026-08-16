@@ -1,0 +1,23 @@
+Bhaibhai, do cheezein clear kar raha hoon - pehla wo "Active agents 0" wala doubt, doosra 2 agent setup aur commands.
+
+PEHLA - "Active agents 0" kya hai:
+Screenshot mein /agents command ne jo dikhaya - Active agents 0 matlab Hermes framework ke internal sub-agents hain, jo 0 hain. Running background processes 1 matlab webhook server jo dashboard chalata hai. Ye dono QuickKitAI ke 27 business agents se alag hain. Teri business dashboard ke 27 agents live hain (pehle verify kiya tha), sirf Hermes ke child agents 0 hain. Koi problem nahi. Galat mat samajhna.
+
+DOOSRA - 2 AGENT SETUP:
+Main delegate_task se 2 leaf agents spawn karunga background mein.
+Agent 1 - Dashboard Auditor: website scan karega, UI bugs fix karega, console errors check, loading optimize, professional polish. Sirf frontend src file edit karega.
+Agent 2 - Tera kaam: jo tu bolega docs ya feature ya SEO. Backend ya agents ya md file pe karega.
+Partition isliye - conflict na ho.
+
+CHAT COMMANDS:
+Complex command dene ki zarurat nahi.
+Setup start: "do agent lagake dashboard 24x7 refind kar aur doosra mera [kaam] kare"
+Agent 1 ko: "agent1: sidebar spacing fix kar"
+Agent 2 ko: "agent2: multi-account doc likh"
+Rokna: "donon agent rukwa de"
+Har message OUT-OF-BAND treat hoga, galat interpret nahi hoga.
+
+24x7 VS TIME SLOT:
+Sach batao - 24x7 background agents safely nahi chala sakta, CPU RAM full ho jayega, conflict risk, control kam. Tera socha sahi hai - Agent 1 ko fixed time slot de de (2 ghante dashboard refine, phir report). Main time-bound run karwaunga.
+
+ABHI KYA KARUN? Agent 2 ko pehla kaam kya dun? Ya pehle sirf Agent 1 dashboard refine test karu?

@@ -1,0 +1,19 @@
+Bhaibhai, sun main tujhe voice mein sab samjha deta hoon, ek dum clear.
+
+Jo problem aa rahi hai wo reCAPTCHA hai - wo "I'm not a robot" wala check. Ye Google ka system hai jo bots ko rokne ke liye banaya gaya hai. Main isko automatically bypass nahi kar sakta, kyunki Google ko hi pata hota hai kaun insaan hai kaun bot. Ye intentionally hard banaya hai.
+
+Ib main tujhe asli baat bata deta hoon.
+
+Pehla, jo tu abhi phone pe dekh raha hai - wo desktop browser ka chhota screen hai. Isliye mice cursor dikh raha hai, touch nahi. Phone pe ye mushkil hai kyunki reCAPTCHA ka box bahut chhota hai aur click sahi se nahi ho raha.
+
+Toh best tarika hai ki tu laptop pe jaye. Laptop mein mouse hai, tu seedha checkbox pe click kar sakta hai, aur reCAPTCHA bhi bada dikhega. Bahut aasaan hoga.
+
+Doosra baat - reCAPTCHA ko main nahi tod sakta, par tu kar sakta hai. Tu insaan hai. Tu bas checkbox pe click karega, agar image puzzle aayega to wo images select kar dega. Phir login kar jayega. Uske bad tu mujhe bol save, main tera session save kar dunga, aur agli baar koi check nahi aayega.
+
+Teesra - agar tu bhi nahi karna chahta to mujhe alternative hai. Main Hermes ka cloud browser use kar sakta hoon. Usme main login automate kar dunga. Tu bas result dekhunga. Wo free hai subscription mein.
+
+Kya asli hai - laptop pe reCAPTCHA ko tu khud solve kare, phir main save kar du. Kyunki ek baar login ho gaya aur session save ho gaya, to poori automation chalu ho jayegi. Instagram, YouTube, Twitter sab automatic chalenge.
+
+Aur main live co-pilot hun har screenshot dekh ke tujhe bataunga ta kin click karna hai. Tu bas karega, golf kahunga.
+
+Chal ab laptop pe open karo dashboard quickkitai.com/vnc aur checkbox pe click kar.

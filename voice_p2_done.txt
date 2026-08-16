@@ -1,0 +1,39 @@
+Bhaibhai, P2 bhi ho gaya - per test alag-alag chala kar verify kiya. Suno:
+
+P2 KE 3 FEATURES (doc 17, 3, 5, 15):
+
+1. COST TRACKER + BREAKER:
+- Har agent ka monthly budget track
+- 80% pe WARN, 90%+ pe AUTO-HALT (agent stop)
+- TEST (alag run):
+  T1: budget $50 set, spent 0 reset hua
+  T2: $40 add (80%) -> WARN aaya
+  T3: $10 add (100%) -> HALT aaya, agent stop hua
+  Sab pass.
+
+2. SCOPE CONTROLLER:
+- Agent ko allowed/forbidden task list
+- "spam" ya "mass_dm" block
+- TEST: "spam 500 users" bola -> BLOCKED (matches forbidden)
+
+3. CONTENT SAFETY SCANNER:
+- Publish se pehle text scan
+- Hate/fraud/PII block
+- TEST (alag run):
+  "kill all" -> BLOCKED (hate)
+  email+phone -> BLOCKED (PII)
+  "ponzi guaranteed profit" -> BLOCKED (fraud)
+
+FRONTEND:
+Agents detail mein "Safety Controls" panel aaya - Cost $/mo, Scope test, Content scan boxes. Request Publish + Kill+Rotate pehle se the. Browser me sab dikh raha (screenshot bheja).
+
+27 SECTIONS PROGRESS:
+Done: Sec 3,5,6,15,17,19,22,24 (P1+P2)
+Next: P3 - Policy store (23,25), Cron audit (22), VPS isolation (4)
+
+PER-TEST STATUS:
+P1: 5/5 pass
+P2: 8/8 pass (3 cost + 1 scope + 4 content)
+Sab real test, koi mock nahi.
+
+Ab P3 bolna to start (3x approval same).

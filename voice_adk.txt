@@ -1,0 +1,11 @@
+Arrey bhai, Google ADK aur Microsoft wali baat clear karta hoon.
+
+Tu ne dekha tha Google ADK ka aur Microsoft Agent Framework ka skill, aur maine bhi ek skill banaya tha - karpathy coding guidelines. Sun na, maine check kiya, system mein Google ADK wala skill abhi installed nahi hai. Tu ne dekha tha par add nahi hua tha. Microsoft wala bhi nahi hai. 
+
+Par maine jo karpathy skill banaya tha wo kaam kar raha hai - abhi bhi system mein hai, 129 skills mein se ek. Wo agents ko clean code likhne ko force karta hai.
+
+Agar tu Google ADK ya Microsoft Agent Framework use karna chahta hai, toh main unko install kar dunga. Ye 2 tareeke hain - ya toh Hermes mein unka skill banayein, ya direct unka SDK integrate karein agents mein. Automatic nahi aayenge, manually add karna padega.
+
+Mera suggest - pehle jo hai wo use kar (karpathy + hermes agents), baad mein agar specific ADK chahiye toh bol, main integrate kar dunga. Faltu complexity abhi mat la, jab jarurat pade tab.
+
+Bol de agar ADK chahiye toh.

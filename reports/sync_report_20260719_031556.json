@@ -1,0 +1,53 @@
+{
+  "pipeline_version": "1.0.0",
+  "started_at": "2026-07-19T03:15:56+00:00",
+  "completed_at": "2026-07-19T03:15:56+00:00",
+  "duration_seconds": 0.0,
+  "success": true,
+  "steps": [
+    {
+      "step": "sync_leads_to_twenty",
+      "success": true,
+      "detail": "Created 0 person/company records, updated 0, skipped 3",
+      "timestamp": "2026-07-19T03:15:56+00:00"
+    },
+    {
+      "step": "fetch_from_twenty",
+      "success": true,
+      "detail": "Dry-run: fetched 8 people, would update local leads",
+      "timestamp": "2026-07-19T03:15:56+00:00"
+    },
+    {
+      "step": "check_followups",
+      "success": true,
+      "detail": "Dry-run: found 6 followups due within 24h",
+      "timestamp": "2026-07-19T03:15:56+00:00"
+    }
+  ],
+  "stats": {
+    "leads_to_twenty": {
+      "created": 0,
+      "updated": 0,
+      "skipped": 3
+    },
+    "leads_from_twenty": {
+      "fetched": 8,
+      "updated_local": 0,
+      "skipped": 8
+    },
+    "deals_to_twenty": {
+      "created": 0,
+      "updated": 0,
+      "skipped": 0
+    },
+    "deals_from_twenty": {
+      "fetched": 0,
+      "updated_local": 0
+    },
+    "followups_due": {
+      "found": 6,
+      "tasks_created": 0
+    }
+  },
+  "errors": []
+}

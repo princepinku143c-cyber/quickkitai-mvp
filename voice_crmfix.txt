@@ -1,0 +1,11 @@
+Arrey bhai, CRM delete edit ka bug pakda tune - sahi tha. Pehle sirf add tha, delete edit nahi. Maine fix kar diya - backend mein real Twenty CRM ke delete aur update endpoints bana diye, frontend mein har row pe edit aur delete button aa gaye. Hover karne se dikhte hain.
+
+Par ek problem mili - CRM API key invalid aa rahi hai ("Token invalid"). Matlab vault wali key purge ho gaya ya galat save hui. Isliye real Twenty mein add bhi null return kar raha tha, delete edit bhi fail karega.
+
+Tu ne bola tha real CRM mein bhi same effect dikhna chahiye. Uske liye valid key chahiye.
+
+Do option hain:
+Ek - tu fresh key de (Twenty admin se Settings me API Keys banake), main vault update kar dunga, tab real delete edit ho jayega.
+Do - main local fallback rakh dun (dummy data se UI chale), par wo real effect nahi dikhayega.
+
+Bol de fresh key degi ya local fallback chahiye? Tab tak UI buttons ready hain, bas key valid hone se real sync hoga.

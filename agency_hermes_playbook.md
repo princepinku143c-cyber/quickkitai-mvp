@@ -1,0 +1,114 @@
+# Tonbi's AI Garage → QuickKitAI Agency Playbook
+**Source:** YouTube channel `@TonbisAIGarage` (180 videos, 26.8K subs) — scanned 57 Hermes-related videos
+**Goal:** Extract installable tools / techniques to make our AI agent agency smarter
+**Note:** Transcript API blocked by YouTube (VPS IP). List built from video titles + view counts + web-search descriptions.
+
+---
+
+## 🏆 TIER 1 — HIGH-VALUE (Install/Use Now, Free/Open-Source)
+
+### 1. **Hermes Agent Core Setup**
+- Masterclass 1: Installation, Setup, Basic Commands (73K views — most watched)
+- Masterclass 2: Deploy to VPS, Connect Telegram/Discord (17K)
+- Quickstart: Zero to Working Agent in 10 min (13K)
+- **Agency use:** Standard onboarding for every client agent
+
+### 2. **Kanban Multi-Agent Workflow** ⭐
+- "Ultimate Multi-Agent Workflow w/ Hermes Kanban Board" (44K)
+- "Build Multi-Agent Workflow for LLM Wikis in Hermes Kanban" (14K)
+- Masterclass 9: Profiles & Kanban (14K)
+- Masterclass 8: Subagents & Delegation (6.7K)
+- **Agency use:** Our 34-agent swarm = same pattern. Scale to client deliveries.
+
+### 3. **Memory / Second Brain**
+- "Give Your AI Agent a Second Brain (Gbrain + Hermes)" (31K)
+- "Feeding GBrain Your Emails Autonomously" (3.1K)
+- Masterclass 3: Memory, Plugins, Honcho, Obsidian (33K)
+- **Agency use:** Client memory vaults, persistent context per account
+
+### 4. **Webhooks + Automation**
+- "Hermes Agent + Webhooks: Automated Workflows" (18K)
+- Masterclass 7: Cron & Automation (5.4K)
+- **Agency use:** Trigger agents from external events (form fills, purchases)
+
+### 5. **Desktop App + Remote Access**
+- "Complete Guide to Hermes Desktop App" (21K)
+- "Hermes Desktop Kanban, SSH Backend, Custom Layouts" (13K)
+- "Access From Anywhere (Tailscale + Termius + tmux)" (7.7K)
+- **Agency use:** We already do this (laptop-cdp tunnel). Confirmed correct approach.
+
+### 6. **Token Cost Optimization** ⭐
+- "Save 85% in BG Task Token Cost" (25K)
+- **Agency use:** Run background tasks on cheap models, route heavy to premium
+
+### 7. **Free Video Generation**
+- Hermes + HyperFrames (21K, 3.9K)
+- Hermes + Remotion (free AI videos)
+- FLUX3 short film inside Hermes (our skill already has FLUX3)
+- **Agency use:** Client promo videos, no paid tools
+
+### 8. **Skills System**
+- Masterclass 4: Skills (12K)
+- Matt Pocock's `/wayfinder`, `/grill-me`, `/goal` skills
+- **Agency use:** Our skill library = same concept. Build client-specific skills.
+
+### 9. **Security / Keys**
+- Masterclass 10: Security (5.3K)
+- "Rotate & Scope API Keys (Hermes + Bitwarden)" (2K)
+- **Agency use:** We already enforce (no billing, scoped keys). Confirmed.
+
+### 10. **Providers & Models**
+- Masterclass 5: Providers & Models (Local, Cloud, Auxiliary) (6.8K)
+- Masterclass 6: Tools & MCP Servers (9.1K)
+- Tested: Qwen3, DeepSeek-V4-Flash, Kimi K2.6, Grok, GPT-5.5/5.6, MiMo V2
+- **Agency use:** Model routing per task (we use Nous free tier)
+
+---
+
+## 🔧 TIER 2 — ADVANCED (When Needed)
+
+| Technique | Video | Use Case |
+|---|---|---|
+| Mixture of Agents | YAejFePoG8M (6.7K) | Complex reasoning |
+| MoA Agg vs Ref | xYAOR5bew8g (1.8K) | Model selection |
+| Autonomous Cross-Agent (ClaudeCode↔Hermes) | -9Uh6lbGe2I (5.1K) | Hybrid workflows |
+| Excel Custom Function | rodZ1xEuyVU (3.7K) | Client spreadsheet agents |
+| News Trading Multi-Agent | GzlbC75bYtU | Finance clients |
+| X Account Growth (Hermes+Grok) | 9L_zSrBnJ_U (1.7K) | Our X automation plan |
+| $6 VPS Web App (replaces Vercel) | K8ZTlMaDfmQ (4.2K) | Cheap client hosting |
+| P5JS/Manim/TouchDesigner viz | JX2RYeKugrc (5.8K) | Creative clients |
+
+---
+
+## 📋 AGENCY ACTION CHECKLIST (What We Can Install/Use)
+
+- [x] **Hermes Agent** — already installed (v0.20)
+- [x] **Kanban multi-agent** — we run 34 agents, same pattern
+- [x] **Desktop + remote tunnel** — laptop-cdp.quickkitai.com (in progress)
+- [x] **Webhooks** — n8n integration exists
+- [x] **Skills system** — 50+ skills loaded
+- [x] **Security/key rotation** — enforced
+- [ ] **GBrain** (second brain) — install for client memory vaults
+- [ ] **HyperFrames/Remotion** — for client video generation
+- [ ] **Tailscale** — alternative to Cloudflare tunnel for client VPS
+- [ ] **Bitwarden CLI** — for scoped key rotation per client
+- [ ] **Honcho** — multi-agent identity management
+- [ ] **Obsidian** — client knowledge base sync
+- [ ] **Model routing** — Qwen3/DeepSeek for bg, Nous for premium
+
+---
+
+## 🎯 KEY HOOKS / MESSAGING PATTERNS (From Titles)
+
+1. **"I Built / I Made / I Tested"** — first-person proof, not theory
+2. **"Save 85% / Better than X / Why I Switched"** — comparison angle
+3. **"Complete Guide / Masterclass / Step-by-Step"** — educational depth
+4. **"Free Open-Source"** — cost-safety message (matches our no-billing rule)
+5. **"From Anywhere / Autonomous / 24x7"** — remote/always-on value
+6. **Number-led:** "5 Agents", "85%", "$6 VPS" — concrete metrics
+
+**Our agency should reuse these hooks in client content + agent personas.**
+
+---
+
+*Generated by Swarm Coordinator — QuickKitAI Agency Playbook v1*

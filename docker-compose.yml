@@ -1,0 +1,207 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for n8n + Qdrant metadata
+  postgres:
+    image: postgres:16-alpine
+    container_name: quickkitai_postgres
+    environment:
+      POSTGRES_DB: quickkitai
+      POSTGRES_USER: quickkitai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quickkitai_secure_2026}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quickkitai -d quickkitai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - quickkitai_net
+
+  # Redis for message queue + Kanban dispatcher
+  redis:
+    image: redis:7-alpine
+    container_name: quickkitai_redis
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - quickkitai_net
+
+  # Qdrant vector database for agent memory/RAG
+  qdrant:
+    image: qdrant/qdrant:v1.12.0
+    container_name: quickkitai_qdrant
+    environment:
+      QDRANT__SERVICE__HTTP_PORT: 6333
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - quickkitai_net
+
+  # n8n visual workflow builder
+  n8n:
+    image: n8nio/n8n:1.65.0
+    container_name: quickkitai_n8n
+    environment:
+      N8N_HOST: 0.0.0.0
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: http://localhost:5678
+      WEBHOOK_URL: http://localhost:5678
+      GENERIC_TIMEZONE: Asia/Kolkata
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: quickkitai
+      DB_POSTGRESDB_USER: quickkitai
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD:-quickkitai_secure_2026}
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: admin
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_PASSWORD:-quickkitai_admin_2026}
+      N8N_METRICS: "true"
+      QUEUE_BULL_REDIS_HOST: redis
+      QUEUE_BULL_REDIS_PORT: 6379
+      QUEUE_BULL_REDIS_DB: 1
+      EXECUTIONS_MODE: queue
+      QUEUE_HEALTH_CHECK_ACTIVE: "true"
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:5678/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - quickkitai_net
+
+  # Twenty CRM — lead management + sales pipeline
+  twenty-db:
+    image: postgres:16-alpine
+    container_name: quickkitai_twenty_db
+    environment:
+      POSTGRES_DB: twenty
+      POSTGRES_USER: twenty
+      POSTGRES_PASSWORD: ${TWENTY_DB_PASSWORD:-twenty_secure_2026}
+    volumes:
+      - twenty_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twenty -d twenty"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - quickkitai_net
+    restart: unless-stopped
+
+  twenty:
+    image: twentycrm/twenty:latest
+    container_name: quickkitai_twenty
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.twentycr.rule=Host(`crm.quickkitai.com`)"
+      - "traefik.http.routers.twentycr.entrypoints=websecure"
+      - "traefik.http.routers.twentycr.tls.certresolver=letsencrypt"
+      - "traefik.http.services.twentycr.loadbalancer.server.port=3000"
+    environment:
+      PORT: 3001
+      PG_DATABASE_URL: postgres://twenty:***@twenty-db:5432/twenty
+      REDIS_URL: redis://redis:6379
+      CACHE_STORAGE_TYPE: redis
+      SERVER_URL: http://localhost:3001
+      APP_SECRET: ${TWENTY_APP_SECRET:-twenty_app_secret_2026}
+      DISABLE_ANALYTICS: "true"
+      SIGN_IN_PREFILLED: "true"
+      MESSAGE_QUEUE_TYPE: pg
+    ports:
+      - "3001:3000"
+    depends_on:
+      twenty-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - quickkitai_net
+    restart: unless-stopped
+
+  # Prometheus — system + container metrics
+  prometheus:
+    image: prom/prometheus:v2.54.0
+    container_name: quickkitai_prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.console.libraries=/etc/prometheus/console_libraries"
+      - "--web.console.templates=/etc/prometheus/consoles"
+      - "--web.enable-lifecycle"
+    volumes:
+      - prometheus_data:/prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+    networks:
+      - quickkitai_net
+
+  # Grafana — metrics dashboards + alerts
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: quickkitai_grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-quickkitai_admin_2026}
+      GF_SERVER_ROOT_URL: https://dash.quickkitai.com/grafana
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - quickkitai_net
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  n8n_data:
+  twenty_db_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  quickkitai_net:
+    driver: bridge

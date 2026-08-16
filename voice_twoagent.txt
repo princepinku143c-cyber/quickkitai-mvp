@@ -1,0 +1,15 @@
+Bhaibhai, tera sawal clear samjha. Do agent ek sath kam kar sakte hain ya nahi, aur beech mein message galat interpret hoga ki nahi - dono bata raha hoon.
+
+PEHLA - DO AGENT EK SATH HO SAKTE HAIN? HAAN.
+Hermes mein delegate_task se 2 agent ek sath background mein chalu ho sakte hain. Main yahan chat chalaata rehta hoon, dono apne alag terminal aur alag context mein kaam karte hain. Ek dashboard pura test aur refine karega, doosra tera alag kaam karega. Dono parallel chalu honge.
+
+LEKIN EK CAUTION HAI - FILE CONFLICT.
+Dono same files pe kaam karte hain. Agar dono ne ek sath dashboard_full.py edit kiya toh overwrite ho jayega. Isliye main partition kar dunga - Agent 1 sirf test aur frontend refine karega (read-only ya alag file), Agent 2 tera alag kaam karega alag file pe. Isse ek jagah atakna bhi nahi aur conflict bhi nahi.
+
+DOOSRA - BEECH MEIN MESSAGE GALAT INTERPRET HOGA? NAHI.
+System mein rule hai - tu beech mein message bheje toh wo OUT-OF-BAND USER MESSAGE mark hota hai, matlab tera direct instruction. Tool output ya injection nahi. Main tera message apni command samjhta hoon, subagent ka result nahi. Subagents chat nahi dekhte par main unko redirect kar dunga jab tu bolega. Toh teri tension galat hai, tera har beech-wala message tera hi order hai.
+
+SETUP KE LIYE MUJHE 1 CHEEZ CHAHIYE:
+Agent 2 ko tu kya kaam dega? Docs likhna, naya feature, SEO content, ya multi-account shuru karna? Bata de, main dono ko specific context dunga aur spawn kar dunga.
+
+Bottom line - ho sakta hai, safe hai, tera interrupt sahi handle hoga. Bas Agent 2 ka kaam bata, main partition aur spawn kar dunga.

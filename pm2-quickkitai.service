@@ -1,0 +1,23 @@
+[Unit]
+Description=PM2 process manager for QuickKitAI swarm
+Documentation=https://pm2.keymetrics.io/
+After=network.target
+
+[Service]
+Type=forking
+User=hermes
+Group=hermes
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+TimeoutStartSec=8
+Environment=PATH=/opt/data/profiles/swarm/home/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PM2_HOME=/opt/data/profiles/swarm/home/.pm2
+Restart=always
+RestartSec=10
+ExecStart=/opt/data/profiles/swarm/home/.npm-global/bin/pm2 resurrect
+ExecReload=/opt/data/profiles/swarm/home/.npm-global/bin/pm2 reload all
+ExecStop=/opt/data/profiles/swarm/home/.npm-global/bin/pm2 kill
+
+[Install]
+WantedBy=multi-user.target

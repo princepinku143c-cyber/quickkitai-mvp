@@ -1,0 +1,35 @@
+Bhaibhai, sun - main tujhe pura roadmap deta hoon voice mein, tera diya hua script (CDP/MCP wala) kaise use karunga, live example ke saath.
+
+Pehla baat - tu ne jo "roster" wala script bheja tha, usme do tareeke the: Chrome DevTools Protocol (CDP) aur MCP. Main bata deta hoon ki main actual mein ye kaise use karunga.
+
+CDP ka matlab - Chrome ko remote debugging mode mein chalana. Main VPS pe command chalata hoon: chrome --remote-debugging-port=9222 --user-data-dir=kuch. Phir main us port se connect hota hoon aur Chrome ke andar jo bhi page hai - uske DOM elements padh sakta hoon, button click kar sakta hoon, text type kar sakta hoon, screenshot le sakta hoon. Ye bilkul waisa hi hai jaise tu apne laptop pe mouse se karta hai, par main code se karta hoon.
+
+MCP ka matlab - ek standard protocol jo AI tools ko browser se connect karta hai. Main Playwright use karta hoon jo same kaam karta hai - page load, click, type, screenshot. Teri script mein jo puppeteer tha, wo bhi same cheez hai.
+
+Ab live example sun - YouTube automation kaise hoga.
+
+Tu bolta hai "YouTube pe video upload kar". Main pehle check karta hoon - kya token hai? Nahin hai. Toh main Google Cloud Console se OAuth client banata hoon (tu client ID secret degi). Phir main ek auth URL generate karta hoon. Us URL ka QR code banata hoon. Dashboard pe wo QR dikhai deta hai. Tu phone se scan karti ho. Phone pe Google login page khulta hai. Tu login karti ho, Allow dabati ho. Token automatically save ho jata hai vault mein. Ab main video upload kar deta hoon - teri video file leke YouTube pe dal deta hoon. Free hai, 10 hazaar units per day tak.
+
+Ab X ka example. Tu bolti ho "X pe tweet kar". Main check karta hoon - API key hai? Tu developer.x.com se free app banakar keys degi. Main wo save karta hoon vault mein. Phir main tweet post kar deta hoon - 1500 per month free. Ya tu QR se bhi login kar sakti ho - same tarika.
+
+Ab roadmap - step by step.
+
+Step 1: Main QR module banata hoon. Dashboard pe "Connect YouTube" aur "Connect X" buttons ayenge. Click karne pe QR generate hoga.
+
+Step 2: Tu credentials degi - YouTube ke liye new Google ID + client secret, X ke liye free developer keys.
+
+Step 3: Main OAuth flow set karta hoon. QR scan -> phone login -> token save.
+
+Step 4: Automation code likhta hoon - YouTube upload, X post.
+
+Step 5: Test karta hoon real call se - video upload karke dekhta hoon, tweet post karke dekhta hoon.
+
+Step 6: Dashboard pe buttons ayenge - "Upload Video", "Post Tweet". Tu bas content degi, main kar dunga.
+
+Ek important baat - reCAPTCHA. Jab tu pehli baar login karegi, Google security check aayega. Wo main nahi solve kar sakta kyunki Google bot detect karta hai. Tu ek baar phone se solve karegi, main session save kar lunga. Agli baar automatic.
+
+Cost - sab free hai. YouTube Data API free, X free write tier. Koi billing nahi.
+
+Toh final - main tera script use karunga CDP aur MCP ke through Chrome control karne ke liye. QR primary method hoga login ka. API fallback. Sab free.
+
+Bhai, yehi pura roadmap hai. Ab bol - main QR module shuru karun?

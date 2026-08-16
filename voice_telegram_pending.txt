@@ -1,0 +1,9 @@
+Arrey bhai, ho gaya. Telegram wala allowlist lock hum pending mein daal diya hai - DECIDED hai ki karna hai, bas tera GO chahiye.
+
+Aur jo audio cleanup tha, wo bhi kar diya - 216MB se 124MB ho gaya, 92MB free. Purani 10 din se purani voice files delete kar di, recent wali rakhi jo tu sun chuka hai.
+
+System map update kar diya pending list mein - Telegram lock clearly likha hai ki WE WILL DO THIS, aur audio 10 din policy bhi add kar di. Sab push ho gaya.
+
+Jab bolega allowlist lagau, main tera Telegram ID dalke lock laga dunga. Tab koi client ya koi aur message na kar payega is bot pe, sirf tu.
+
+Bol de kab lagana hai.

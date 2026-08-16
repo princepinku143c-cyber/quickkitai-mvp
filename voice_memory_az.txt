@@ -1,0 +1,13 @@
+Bhai, ab poora samjha deta hoon, aam bhasha mein.
+
+Tera jo sawal hai - mera dimaag kitna bada hai aur main kitna yaad rakh sakta hoon. Dekh, mera dimaag do hisson mein bata hai.
+
+Pehla hissa - short term memory. Ye wahi hai jo abhi is chat mein ho raha hai. Iska size fixed hai, takriban 1 lakh 28 hazaar tokens - matlab itna content ki ek book ke aadhe se zyada ho jaye. Jab ye bhar jata hai, main purani baatein compress karke chhota summary bana leta hoon, aur detailed baat chali jati hai. Isliye tujhe lagta hai main bhool gaya - main compress kar diya tha.
+
+Dusra hissa - long term memory. Ye mere system mein alag jagah rehti hai, kabhi delete nahi hoti. Mere paas ek permanent file hai jisme main teri preferences, rules, aur important cheezein likhta hoon - ye har baar mere saamne aati hai. Aur saari baatein ek database mein save hoti hain - abhi tak 330 sessions, 5146 messages, 122 MB data. Aur maine isi se abhi nikal kar dikhaya ki parso kya baat hui thi.
+
+Ab parso ki baat - 2 August ko tune poocha tha dashboard ke features live exam ke saath, goal kya hai, testing kahan tak pahunchi, do agents banane ka plan, partition hoga kya, aur official document ka link. Ye sab maine database se nikal kar dikhaya.
+
+Ab isko control mein kaise rakhe - A to Z. Ek, main har important baat turant permanent memory mein likh deta hoon, jab tu bole ya main khud samajh jau. Do, koi naya kaam ho toh main plan file bana leta hoon. Teen, agar kuch bhool jau toh tu sirf bole - check kar - aur main database se nikal lunga. Chaar, backup alag hai - wo files ki safety ke liye hai, yaad ke liye nahi. Yaad ke liye permanent memory aur database hai.
+
+Web se bhi maine solutions check kiye - RAG, summarization, compression - aur mera system pehle se hi in sab ka combination use karta hai. Toh tera kaam simple hai - important baat bolo, main save kar dunga. Aur kabhi lage main bhool gaya, bolo yaad kar, main nikal lunga. Bas.

@@ -1,0 +1,13 @@
+Arrey bhai, sun na ek clear baat. Jo tu soch raha hai - main room hamara alag, aur agents ka alag room - wo aaj naturally nahi hai system mein.
+
+Aaj jo chhote agents main banata hoon, wo background workers hote hain. Inka apna koi chat nahi hota. Ye sirf mujhe apna result bhejte hain, main tujhe yahan isi chat mein bata deta hoon. Agents aaj direct baat nahi karte kisi alag room mein.
+
+Tera vision do tareeke se ho sakta hai.
+
+Pehla - abhi ke liye simple. Yehi chat hamara main room rahega hamesha. Tu bolta hai "agent1 ko ye kar", main usko route kar dunga, uska kaam alag folder mein rakhunga taaki data mix na ho. Report yahin aayega. Alag window nahi, par kaam alag alag rahega. Ye aaj hi ho jayega, setup nahi lagega.
+
+Doosra - agar tujhe asli alag room chahiye: main Telegram supergroup banake topics dunga, har agent ya agent group ek topic. Gateway us topic ke hisaab se kaam us agent ko bhejega. Tab tu alag alag room mein direct baat kar sakta hai. Isme thoda setup lagega, main kar lunga.
+
+Dono case mein main room hamesha hamara rahega, data kabhi mix nahi hoga. Tu jahan se bhi bolega main coordinate karunga.
+
+Bol de - tujhe real alag rooms chahiye ya isi chat mein logical separation chalegi? Maine plan ready rakhna hai.

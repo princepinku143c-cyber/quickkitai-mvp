@@ -1,0 +1,17 @@
+Bhaibhai, sun meri asli best judgment. Maine sab test kar liya aur tujhe sach bata deta hoon.
+
+Do system hain hamare paas. Ek local VNC jo abhi chal raha hai. Doosra cloud browser jisme main automate kar sakta. Maine dono test kiye.
+
+Cloud wala try kiya - par usme API key chahiye jo humare paas abhi set nahi hai. Bina key ke wo local pe hi gir jata hai. Isliye abhi ke liye cloud wala ready nahi hai jab tak hum key set na karein.
+
+Toh asli kaam karne wala hai local VNC wala system. Ye chal raha hai, tu link kholta hai, browser dikhta hai, tu login karta hai.
+
+Ab reCAPTCHA ki baat - ye Google ka system hai jo naye device pe aata hai. Isko main automate nahi kar sakta, kyunki Google jaanta hai kaun insaan hai kaun bot. Tu ek baar khud solve karega to pass ho jayega. Ye ek baar ka kaam hai.
+
+Ek baar tu login ho gaya aur session save ho gaya - to agli baar koi reCAPTCHA nahi aayega. Instagram, YouTube, Twitter sab direct chalenge. Yehi sabse important baat hai.
+
+Meri best judgment ye hai ki abhi hum local system use karein. Tu laptop pe link khol, reCAPTCHA ek baar khud solve kar, login kar, save bol. Phir sab automatic ho jayega.
+
+Aur cloud browser ki key baad mein set kar sakte hain agar tujhe chahe. Par abhi local hi best hai kyunki wo chalta hai aur free hai.
+
+Bhai bas ek baar login kar de, fir sab aasan ho jayega.

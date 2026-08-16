@@ -1,0 +1,17 @@
+Arrey bhai, ek hi document mein pura map bana diya hai, push bhi kar diya. Sun na usme kya kya hai.
+
+Pehla - bada architecture diagram hai. Upar Telegram gateway, usme tera control room sirf tujhe access. Neeche swarm jo agents banata hai, partition se alag file pe. Fir QuickKitAI platform - 37 agents, dashboard, CRM, n8n, database. Sab Cloudflare se live. Client ko apna login dete hain apna data.
+
+Doosra - agent list hai, 37 agents ka category wise. Core wale, advanced wale, custom factory wale. 19 skills bhi likhi hui hain.
+
+Teesra - 2 agent aur multi-agent setup. Kaise start karna, partition kya hai, max 3 parallel kyun, 15 agents batches se kaise chalega. 3 vs 15 ka WhatsApp example bhi hai.
+
+Chautha - Telegram isolation ka diagram. Allowlist lock matlab sirf tera ID accept, client ka message ignore. Demo flow bhi likha hai step by step.
+
+Panchva - pricing table. KVM4 49k, KVM8 89k, capacity aur API key division.
+
+Chhava - skills status. Karpathy skill active hai, Google ADK aur Microsoft nahi installed, manually add karna padega. 129 hermes skills auto-load hain.
+
+Saatva - completed 12+ items aur pending list.
+
+Sab ek file mein QUICKKITAI_SYSTEM_MAP.md. Tu padh le, pura clear ho jayega.

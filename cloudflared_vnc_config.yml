@@ -1,0 +1,6 @@
+tunnel: 7d1a0961-31d5-4fd7-8876-cf6a7e6183fa
+credentials-file: /opt/data/quickkitai_mvp/cloudflared_vnc_creds.json
+ingress:
+  - hostname: vnc.quickkitai.com
+    service: http://localhost:6081
+  - service: http_status:404

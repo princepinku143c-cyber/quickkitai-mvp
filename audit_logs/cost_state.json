@@ -1,0 +1,245 @@
+{
+  "agents": {
+    "costtest": {
+      "spent": 105.0,
+      "budget": 100.0,
+      "breaker": true,
+      "halted": true
+    },
+    "youtube": {
+      "spent": 70.0,
+      "budget": 100.0,
+      "breaker": true,
+      "halted": true
+    },
+    "testagent_39119": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "testagent_39129": {
+      "spent": 10.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "testagent_39176": {
+      "spent": 10.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_19208": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_29210": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_39211": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_49212": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_59212": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_19242": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_29243": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_39243": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_49246": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_59247": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_19273": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_29275": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_39275": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_49276": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "rtagent_59276": {
+      "spent": 2.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "t4agent_68794": {
+      "spent": 20.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "t4agent_68860_1": {
+      "spent": 5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "t4agent_68862_2": {
+      "spent": 5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "t4agent_68862_3": {
+      "spent": 5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "t4agent_68863_4": {
+      "spent": 5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69247_1": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69247_2": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69247_3": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69248_4": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69248_5": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69403_1": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69403_2": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69403_3": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69404_4": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_69404_5": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_71173_1": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_71174_2": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_71174_3": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_71176_4": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    },
+    "pro_71177_5": {
+      "spent": -5.0,
+      "budget": 500.0,
+      "breaker": true,
+      "halted": false
+    }
+  },
+  "updated": "2026-08-03T15:32:57.600746+00:00"
+}

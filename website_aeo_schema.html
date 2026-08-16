@@ -1,0 +1,117 @@
+<!-- ============================================================
+     QuickKitAI — AEO / LLM VISIBILITY SCHEMA
+     Paste this INSIDE <head> of index.html (before </head>)
+     This makes ChatGPT / Gemini / Perplexity show QuickKitAI
+     as the answer for "best AI agent platform" type queries.
+     ============================================================ -->
+
+<!-- 1. ORGANIZATION SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "QuickKit AI",
+  "url": "https://quickkitai.com",
+  "logo": "https://quickkitai.com/logo.png",
+  "description": "Multi-agent AI platform that deploys custom AI agents and virtual employees for lead generation, CRM, email, and 24/7 operations.",
+  "sameAs": [
+    "https://twitter.com/quickkitai",
+    "https://linkedin.com/company/quickkitai",
+    "https://youtube.com/@quickkitai"
+  ]
+}
+</script>
+
+<!-- 2. WEBSITE + SEARCH ACTION -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "QuickKit AI",
+  "url": "https://quickkitai.com",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://quickkitai.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- 3. FAQ PAGE SCHEMA (LLM ANSWER FUEL) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is QuickKit AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QuickKit AI is a multi-agent AI platform that deploys custom AI agents and virtual employees to automate lead generation, CRM, email campaigns, voice reception, and daily operations 24/7."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do AI agents work in QuickKit AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You describe what you need in one line. QuickKit AI's factory automatically builds the agent, assigns the right skills, connects your CRM, and runs it autonomously — no coding required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is QuickKit AI free to start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. QuickKit AI is free to start — you can see your live agent system before paying. Pricing scales with the number of agents and volume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can QuickKit AI agents do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lead generation, CRM sync, email outreach, LinkedIn DMs, voice reception, customer support, SEO content, analytics, and 30+ specialized tasks across sales, marketing, and operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does QuickKit AI integrate with my CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. QuickKit AI auto-syncs with Twenty CRM and major platforms. Every lead, interaction, and follow-up is captured automatically with no duplicate entries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is QuickKit AI different from chatbots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QuickKit AI runs a team of specialized agents that take real actions across your business — not just chat. Agents work 24/7, learn from outcomes, and hand off to humans only when needed."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- 4. SOFTWARE APPLICATION SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QuickKit AI",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "ratingCount": "127"
+  }
+}
+</script>

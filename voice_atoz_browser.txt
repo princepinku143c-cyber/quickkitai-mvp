@@ -1,0 +1,24 @@
+Bhaibhai, sun carefully. Tu puch raha hai do cheezein - ek toh Hermes ka official cloud browser, doosra hamara banaya hua browser. Dono ko clear samjha deta hoon.
+
+Pehli baat - Hermes ka official browser. Ye "Browser Use" cloud service hai, jo Nous subscription ke through chalta hai. Matlab jab main browser_navigate karne bolta hoon, ye ek managed cloud browser mein khulta hai. Ye free hai (subscription mein aata), par iska ek link tuje direct nahi milta. Ye sirf main use kar sakta hoon, tu access nahi kar sakta. Isko "nikal" kar tuje link nahi de sakta kyunki ye cloud pe mere session se bound hai. Change bhi nahi kar sakta easily.
+
+Toh maine kya kiya? Maine apna **khud ka browser** banaya - Xvfb + Playwright + Chromium. Ye bhi free hai (koi paisa nahi). Iska ek link hai - dashboard.quickkitai.com/live. Ye tu open kar sakta hai phone se. Isme jo bhi main karta hoon ya tu karta hai, dono ek hi screen dekh rahe.
+
+Ab tu puch raha - kaunsa use karein? Simple jawab: **hamara banaya hua wala** use kar. Kyunki wo tuje direct access deta. Hermes cloud wala sirf main use kar paunga, tu nahi.
+
+A to Z live example sun:
+1. Tu link open karta hai - dashboard.quickkitai.com/live
+2. Command box mein likhta hai "open instagram.com" aur Enter dabata hai
+3. Instagram khul jata hai - tuje screen pe dikhega
+4. Tu tap karta hai "Log in" button pe - real click hota
+5. Google account wala option aata hai, tu apna gmail dal deta - princepinku143c@gmail.com
+6. Password dalta hai, Allow karta hai
+7. Instagram login ho jata hai
+8. Tu command box mein likhta "save" - main session cookie save kar deta
+9. Agli baar password nahi dalna, direct login rahega
+
+Yehi YouTube, Twitter, LinkedIn - sab ke liye same process. Tu search bhi kar sakta, tap bhi kar sakta, main bhi dekh sakta. Dono control mein.
+
+Cost zero. Space 160MB. Koi limitation nahi.
+
+Bol link open karke instagram try karega?

@@ -1,0 +1,13 @@
+Bhaibhai, do teen round mein saare switches aur buttons tap karke test kar liya, aur 2 crash bhi fix kiye.
+
+Kya kiya - har page ke saare buttons dabaye, har click ke baad check kiya ki app alive hai ki nahi, aur console mein error aaya ki nahi.
+
+Round 1 - Overview ke 6 buttons - sync crm, run analytics, create task, menu, close, theme. Sab pass.
+
+Round 2 - Agents page - sales agent ka card dabaya, detail modal khula, saare modal buttons dabaye. Phir CRM page - teen tabs deals contacts companies dabaye. Pehle Contacts tab pe crash ho raha tha kyunki contact ka naam undefined tha. Fix kiya.
+
+Round 3 - Settings ke 6 buttons - save, register, dark light system theme, test api. Sab pass. Messaging ka test telegram dabaya - pass. Models ke 7 buttons - refresh aur saare select model. Sab pass. Skills page - agent select kiya, add buttons dabaye, refresh kiya. Onboarding wizard - name type karke continue aur sign and activate tak pahuncha. Permissions, workflows, system, memory, factory, chat - sab pages render, sab alive.
+
+Audit page pe bhi crash tha kyunki actor dict tha, fix kiya ab JSON string dikhata hai.
+
+Result - saare switches tap kiye, do crash fix kiye, ab 0 errors. Push bhi kar diya.

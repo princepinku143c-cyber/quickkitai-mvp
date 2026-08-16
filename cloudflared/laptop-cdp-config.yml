@@ -1,0 +1,12 @@
+tunnel: fcd567bf-3d4a-471d-b4b9-b1c4b611595c
+credentials-file: /opt/data/profiles/swarm/home/.cloudflared/fcd567bf-3d4a-471d-b4b9-b1c4b611595c.json
+ingress:
+  - hostname: laptop-cdp.quickkitai.com
+    service: http://127.0.0.1:4860
+    originRequest:
+      httpHostHeader: 127.0.0.1:4860
+      noTLSVerify: true
+      headers:
+        X-Forwarded-Proto: https
+        X-Forwarded-Host: laptop-cdp.quickkitai.com
+  - service: http_status:404

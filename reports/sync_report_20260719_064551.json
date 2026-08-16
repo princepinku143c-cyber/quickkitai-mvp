@@ -1,0 +1,59 @@
+{
+  "pipeline_version": "1.0.0",
+  "started_at": "2026-07-19T06:45:51+00:00",
+  "completed_at": "2026-07-19T06:45:51+00:00",
+  "duration_seconds": 0.0,
+  "success": true,
+  "steps": [
+    {
+      "step": "sync_leads_to_twenty",
+      "success": true,
+      "detail": "Created 0 person/company records, updated 0, skipped 0",
+      "timestamp": "2026-07-19T06:45:51+00:00"
+    },
+    {
+      "step": "fetch_from_twenty",
+      "success": true,
+      "detail": "Fetched 8 people, updated 0 local leads, skipped 8 unmapped",
+      "timestamp": "2026-07-19T06:45:51+00:00"
+    },
+    {
+      "step": "sync_opportunities_from_twenty",
+      "success": true,
+      "detail": "Fetched 26 opportunities, updated 0 local deals",
+      "timestamp": "2026-07-19T06:45:51+00:00"
+    },
+    {
+      "step": "check_followups",
+      "success": true,
+      "detail": "Found 6 followups due within 24h, created 6 task entries",
+      "timestamp": "2026-07-19T06:45:51+00:00"
+    }
+  ],
+  "stats": {
+    "leads_to_twenty": {
+      "created": 0,
+      "updated": 0,
+      "skipped": 0
+    },
+    "leads_from_twenty": {
+      "fetched": 8,
+      "updated_local": 0,
+      "skipped": 8
+    },
+    "deals_to_twenty": {
+      "created": 0,
+      "updated": 0,
+      "skipped": 0
+    },
+    "deals_from_twenty": {
+      "fetched": 26,
+      "updated_local": 0
+    },
+    "followups_due": {
+      "found": 6,
+      "tasks_created": 6
+    }
+  },
+  "errors": []
+}

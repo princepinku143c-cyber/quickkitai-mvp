@@ -1,0 +1,43 @@
+Bhaibhai, sun - tu ne bola BNC ke baare mein abhi mat karo, baad mein bataoge. Toh main sirf plan sunata hoon, kuch nahi karunga abhi. Voice aur text dono mein, step by step, time ke saath.
+
+Pehla - YouTube automation kaise hoga.
+
+Step 1: Tu new Google ID banayegi (agar purana delete kiya tha). Time: 5 minute. Free.
+
+Step 2: Main Google Cloud Console pe YouTube Data API enable karunga teri ID se. Time: 2 minute. Free.
+
+Step 3: Main OAuth client banayunga (client ID + secret). Time: 2 minute. Tu mujhe secret dogi. Free.
+
+Step 4: Main dashboard pe "Connect YouTube" button banayunga + QR code generate karunga. Time: 10 minute code likhna. Free.
+
+Step 5: Tu dashboard khologi, QR scan karogi phone se, Google login, Allow. Time: 1 minute. Free.
+
+Step 6: Token auto-save ho jayega. Main video upload kar dunga. Time: test 5 minute. Free (10 hazaar units per day).
+
+Total YouTube setup: 25 minute. Sab free.
+
+Ab X automation.
+
+Step 1: Tu developer.x.com pe free account banayegi. Time: 5 minute. Free.
+
+Step 2: App banayegi, API keys legi. Time: 3 minute. Free write tier (1500 tweet per month).
+
+Step 3: Muje keys degi, main vault mein save karunga. Time: 2 minute.
+
+Step 4: Main tweet post code likhunga. Time: 10 minute. Free.
+
+Step 5: Test post. Time: 2 minute.
+
+Total X setup: 22 minute. Sab free.
+
+Ab important baatein.
+
+reCAPTCHA: Pehli baar login pe Google security check aayega. Wo main nahi solve kar sakta, tu phone se ek baar solve karegi, main save kar lunga. Agli baar automatic.
+
+Cost: Dono free hain. Koi billing nahi.
+
+Tu camera bhi pull kar sakti real - matlab phone se screenshot bhej sakti, main dekh lunga.
+
+Toh summary: YouTube 25 min, X 22 min, dono free, QR primary, API fallback. Main kuch nahi karunga abhi, tu bolti toh start karunga.
+
+Bhai, yehi plan hai. Tu bol - start karun ya aur kuch clear karna hai?

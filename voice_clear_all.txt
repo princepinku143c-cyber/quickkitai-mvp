@@ -1,0 +1,15 @@
+Arrey bhai, sab clear karta hoon ek ek karke, live example ke sath.
+
+PEHLA - GitHub repo ko skill mein rakhna. Tu ne bola install karke skill mein rakhun. Maine kar diya. Wo andrej-karpathy-skills repo ek CLAUDE.md file hai, LLM coding rules. Maine usko compress karke ek skill bana diya - karpathy-coding-guidelines. Ab jo bhi agent code likhega wo automatically follow karega. Jaise youtube agent video script banayega, simple likhega, bekar code nahi ghusega. Ye voice nahi, real skill hai jo system use karega.
+
+DOOSRA - Telegram id lock kaise karega. Simple hai. Gateway config mein ek allowlist hoti hai - TELEGRAM_ALLOWED_USERS. Main wahan sirf tera Telegram ID daal dunga. Live example: abhi ye chat mein koi bhi aake message kar sakta hai (agar bot public hai), par lock laga diya toh sirf tera ID messages accept karega, baaki sab ignore. MATLAB - tu is control room ka malik, client chahe kitna bhi try kare, ye chat usko nhi milega.
+
+TEESRA - agar tu ye chat hi client ko de de, toh access payega? NAHI payega. Kyunki main allowlist lock laga dunga tera ID. Client ko ye chat nahi dunga main, usko alag client dashboard dunga. Implementation: jab handover karna, main uske liye naya client_id banata hoon, wo apne scope mein band ho jata hai - sirf apna data dekhta hai, tera control room nhi.
+
+CHAUTHA - max 3 agents hi parallel kyun? Ye Hermes ka technical limit hai, delegate_task ek sath 3 leaf agents hi chalata hai. VPS bada hone se nahi badhega, ye framework ki setting hai. 10-15 chahiye toh kaise kare? 2 tareeke: pehla - batch mein, 3 chalu karo, jab wo khatam, agle 3. Doosra - main orchestrator agent banata hoon jo khud 3-3 karke manage kare.
+
+PANCHVA - 15-20 agents ek sath chalana possible hai? HAAN, par sequential batches mein. Jaise website ka claim tha na 10-15 agents KVM 8 mein - wo ho jayega. Main 3-3 karke 15 agents chalwa lunga, time lagega par ho jayega. Claim sach hai.
+
+CHHATHVA - topic-wise alag alag. Tu chaahe toh main Telegram supergroup banake topics dun - har agent ya group ek topic. Par simple wala bhi chalta hai - yehi chat mein "agent1 ko ye kar" bolke.
+
+Maine karpathy skill bana diya, tts ko 1.10x support de diya. Bol ab aage kya karna hai.

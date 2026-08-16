@@ -1,0 +1,30 @@
+Bhaina, poora checkout kiya aur jo adhura tha wo sab fix kar diya.
+
+PEHLE CHECKOUT KIYA TO 3 ASLI ISSUES MILE:
+1. Permission change nahi ho raha tha - sirf dekhne ko milta tha (read-only), grant/revoke API hi nahi thi
+2. /api/health endpoint 404 tha (k6 pehle isi pe fail hua tha)
+3. PM2 mein duplicate process chal raha tha (orphan run_dashboard + proper PM2 na hone se auto-restart nahi tha)
+
+FIXES KIYE:
+1. /api/health banaya - ab 200 return karta hai (monitoring ke liye)
+2. Permission GRANT/REVOKE API banaya - ab dashboard se agent ko real permission de sakte ho:
+   - POST /api/agents/{name}/permissions
+   - agent_manager mein persist karta hai file mein (restart ke baad bhi save rahega)
+   - Test kiya: sales ko slack grant kiya, verify hua, phir revert kiya - sab working
+3. Factory GET list banaya - /api/factory/agents ab agents list karta hai (pehle 405 tha)
+4. PM2 single instance setup kiya - orphan process kill kiya, ecosystem.config.js se proper start, auto-restart ON, pm2 save kiya (reboot pe bhi chalega)
+5. Timezone import bug fix kiya - dashboard 500 de raha tha usko fix kiya
+
+VERIFY KIYA:
+- Saare 8 API endpoints: 200 (health, stats, system, agents, crm, permissions, factory/agents, factory/templates)
+- External (Cloudflare): 200
+- Playwright: 11/11 PASS
+- Permission grant → persist → read chain working
+- Telegram: real message bheja tha pehle hi (working)
+
+JO TUMHE KARNA HAI (pehle bola tha):
+- Twenty CRM direct API key - invalid hai, tum browser se generate karo (Settings > API Keys), mujhe bhejo main vault update kar dunga. N8n proxy working hai.
+
+Baki sab maine fix kar diya. Push kar diya commit 6f999c3. Ab koi adhura kaam nahi hai jo main kar sakta tha.
+
+Ek baat: ZAP ka 1 Medium (style-src unsafe-inline) React ke liye normal hai, wo accept kiya hai - fix karne ke liye har component mein nonce add karna padega jo bada refactor hai.

@@ -1,0 +1,16 @@
+{
+  "sales": [
+    "demo_build",
+    "research",
+    "email_generation"
+  ],
+  "advanced_memory": [
+    "research"
+  ],
+  "aeo": [
+    "research"
+  ],
+  "agent_memory": [
+    "research"
+  ]
+}

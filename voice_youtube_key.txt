@@ -1,0 +1,18 @@
+Bhaibhai, YouTube API key ka confusion clear kar deta hoon voice mein.
+
+PEHLE KYA BOLE THE:
+Tumne bola tha "API key ki nahi chahie" - matlab maine Pollinations free use kiya (no key image gen) + local ffmpeg se video banaya.
+
+ABHI KYA HO RAHA:
+- Image generate: ho raha (Pollinations, free)
+- Video banao: ho raha (ffmpeg, local)
+- Video UPLOAD YouTube pe: NAHI ho raha (uske liye YouTube Data API key chahiye, wo nahi hai)
+
+3 OPTIONS HAIN:
+A) Pollinations hi sahi rakho - sirf image post, video upload off, key nahi chahiye
+B) YouTube Data API key chahiye - tum Settings se daloge, main wire kar dunga, real video upload hoga
+C) Pehle Pollinations se chalo, baad mein key dalna jab upload chahiye
+
+RULE: YouTube key TUMHE banana padega Google Cloud se, main nahi bana sakta. Main sirf Settings mein dalne ka code likh dunga.
+
+BATAO: A, B ya C? Voice ya text mein bolo.

@@ -1,0 +1,179 @@
+{
+  "agent:sales:last_event": {
+    "id": "d761fa0f-fd9",
+    "type": "semantic",
+    "content": {
+      "key": "agent:sales:last_event",
+      "value": {
+        "event_type": "lead.created",
+        "task_id": "test_1"
+      },
+      "category": "agent_state",
+      "ttl": null
+    },
+    "importance": 0.3,
+    "created_at": "2026-08-03T16:08:18.556255+00:00",
+    "last_accessed": "2026-08-03T16:08:18.556255+00:00",
+    "access_count": 0,
+    "tags": [
+      "agent_state"
+    ]
+  },
+  "agent:intel:last_event": {
+    "id": "f4a597cc-1f9",
+    "type": "semantic",
+    "content": {
+      "key": "agent:intel:last_event",
+      "value": {
+        "event_type": "deal.stage.updated",
+        "task_id": "test_1"
+      },
+      "category": "agent_state",
+      "ttl": null
+    },
+    "importance": 0.3,
+    "created_at": "2026-08-01T05:22:36.769575+00:00",
+    "last_accessed": "2026-08-01T05:22:36.769575+00:00",
+    "access_count": 0,
+    "tags": [
+      "agent_state"
+    ]
+  },
+  "agent:ops:last_event": {
+    "id": "2bcb516f-816",
+    "type": "semantic",
+    "content": {
+      "key": "agent:ops:last_event",
+      "value": {
+        "event_type": "followup.due",
+        "task_id": "test_1"
+      },
+      "category": "agent_state",
+      "ttl": null
+    },
+    "importance": 0.3,
+    "created_at": "2026-08-01T05:22:36.831791+00:00",
+    "last_accessed": "2026-08-01T05:22:36.831791+00:00",
+    "access_count": 0,
+    "tags": [
+      "agent_state"
+    ]
+  },
+  "agent:planner:last_event": {
+    "id": "f96ad924-b00",
+    "type": "semantic",
+    "content": {
+      "key": "agent:planner:last_event",
+      "value": {
+        "event_type": "plan.create",
+        "task_id": "test_1"
+      },
+      "category": "agent_state",
+      "ttl": null
+    },
+    "importance": 0.3,
+    "created_at": "2026-08-01T05:22:36.849843+00:00",
+    "last_accessed": "2026-08-01T05:22:36.849843+00:00",
+    "access_count": 0,
+    "tags": [
+      "agent_state"
+    ]
+  },
+  "youtube_last_cycle": {
+    "id": "b2479d36-55f",
+    "type": "semantic",
+    "content": {
+      "key": "youtube_last_cycle",
+      "value": {
+        "cycle": "2026-08-01 11:22:33 UTC",
+        "image_generated": true,
+        "video_generated": true,
+        "photo_posted": true,
+        "video_upload": {
+          "uploaded": false,
+          "reason": "no_credentials",
+          "note": "Add YouTube OAuth token to vault['youtube']['token_json'] to enable real upload"
+        },
+        "quota_used": 0,
+        "quota_limit": 5,
+        "media_dir": "/opt/data/quickkitai_mvp/generated_media/youtube"
+      },
+      "category": "youtube",
+      "ttl": null
+    },
+    "importance": 0.8,
+    "created_at": "2026-08-01T11:22:38.267967+00:00",
+    "last_accessed": "2026-08-01T11:22:38.267967+00:00",
+    "access_count": 0,
+    "tags": [
+      "youtube"
+    ]
+  },
+  "demo_last": {
+    "id": "495d425c-ab6",
+    "type": "semantic",
+    "content": {
+      "key": "demo_last",
+      "value": {
+        "demo_id": "demo_1785583240",
+        "mode": "build",
+        "generated_at": "2026-08-01 11:20:40 UTC",
+        "sample_data": {
+          "leads": [
+            {
+              "name": "Acme Corp",
+              "score": 92,
+              "status": "hot",
+              "value": 25000
+            },
+            {
+              "name": "Globex Inc",
+              "score": 78,
+              "status": "warm",
+              "value": 15000
+            },
+            {
+              "name": "Initech",
+              "score": 65,
+              "status": "contacted",
+              "value": 9000
+            }
+          ],
+          "deals": [
+            {
+              "name": "Enterprise License",
+              "stage": "proposal",
+              "amount": 48000
+            },
+            {
+              "name": "Pilot Program",
+              "stage": "negotiation",
+              "amount": 12000
+            }
+          ],
+          "agents": 27,
+          "generated_at": "2026-08-01 11:20 UTC"
+        },
+        "script_path": "/opt/data/quickkitai_mvp/generated_media/demo/demo_script_1785583240.txt",
+        "views": [
+          "/opt/data/quickkitai_mvp/generated_media/demo/view_overview.png",
+          "/opt/data/quickkitai_mvp/generated_media/demo/view_agents.png",
+          "/opt/data/quickkitai_mvp/generated_media/demo/view_crm.png",
+          "/opt/data/quickkitai_mvp/generated_media/demo/view_workflows.png",
+          "/opt/data/quickkitai_mvp/generated_media/demo/view_analytics.png"
+        ],
+        "ready": true,
+        "note": "Demo bundle ready. Run with mode='present' for live auto-refresh during client call."
+      },
+      "category": "demo",
+      "ttl": null
+    },
+    "importance": 0.9,
+    "created_at": "2026-08-01T11:20:40.494867+00:00",
+    "last_accessed": "2026-08-01T11:20:40.494867+00:00",
+    "access_count": 0,
+    "tags": [
+      "demo"
+    ]
+  }
+}

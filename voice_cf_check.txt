@@ -1,0 +1,9 @@
+Bhaina, screenshot check kiya. Do cheezein galat hain, ek sahi hai.
+
+Pehla galat - domain name. Aapne likha hai quickkitital.com, usme ek extra T aa gaya hai. Sahi naam hai quickkitai.com. Wo delete karke sahi type karo.
+
+Doosra galat - Client IP filter. Wahan aapki home ki IPv6 address hai, par main token VPS se use karunga jiska IP hai 200.97.174.111. Agar wo home IP filter rahi to main use nahi kar paunga aur 403 error aayega. To IP filter ko delete kar do dono rows, ya VPS ka IP 200.97.174.111 daal do.
+
+Jo sahi hai - token name Hermes sahi hai, Zone Read Edit sahi hai, Zone Transform Rules Read Edit sahi hai - yehi chahiye tha. Expiration 30 days bhi theek hai.
+
+To fix karo - domain ko quickkitai.com karo, IP filter hatao, phir Review token dabao aur token mujhe bhejo. Main 10 second mein security headers lag dunga.

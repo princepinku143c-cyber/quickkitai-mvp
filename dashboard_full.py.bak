@@ -1,0 +1,1309 @@
+#!/usr/bin/env python3
+"""
+QuickKitAI Full Dashboard - Analytics, Agents, Tasks, CRM
+FastAPI + Vanilla JS, Real-time SSE, Free models via Groq/OpenRouter
+"""
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+import uvicorn
+import asyncio
+import json
+import os
+import psutil
+import urllib.request
+import subprocess
+from datetime import datetime
+
+from datetime import datetime, timedelta
+from typing import Dict, List, Any
+import hmac
+import hashlib
+import base64
+import httpx
+from agents.tool_whatsapp import WhatsAppTool
+
+app = FastAPI(title="QuickKitAI Dashboard", version="2.0.0")
+
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+# ============================================================
+# GLOBAL STATE
+# ============================================================
+connected_clients: List[WebSocket] = []
+agent_manager_url = "http://127.0.0.1:8087"
+twenty_crm_url = "http://127.0.0.1:3000"
+n8n_url = "http://127.0.0.1:5678"
+
+# ============================================================
+# AUTH CONFIG
+# ============================================================
+SECRET_KEY = "quickkitai-shield-2026-secure-key"
+AUTH_USER = "Prince pinku"
+AUTH_PASS = "8908444prince"
+TOKEN_EXPIRY_HOURS = 24
+MAX_LOGIN_ATTEMPTS = 10
+LOGIN_WINDOW_SECONDS = 300
+BLOCKED_IPS: dict = {}
+FAILED_LOGINS: dict = {}
+
+def _cleanup_login_attempts() -> None:
+    now = datetime.now().timestamp()
+    expired_ip = [ip for ip, t in BLOCKED_IPS.items() if now > t]
+    for ip in expired_ip:
+        del BLOCKED_IPS[ip]
+    expired_fail = [ip for ip, t in FAILED_LOGINS.items() if now - t > LOGIN_WINDOW_SECONDS]
+    for ip in expired_fail:
+        del FAILED_LOGINS[ip]
+
+def create_token() -> str:
+    exp = (datetime.now() + timedelta(hours=TOKEN_EXPIRY_HOURS)).isoformat()
+    payload = f"user={AUTH_USER}&exp={exp}"
+    sig = hmac.new(SECRET_KEY.encode(), payload.encode(), hashlib.sha256).hexdigest()
+    return base64.b64encode(f"{payload}.{sig}".encode()).decode()
+
+def verify_token(token: str) -> bool:
+    try:
+        decoded = base64.b64decode(token).decode()
+        payload, sig = decoded.rsplit(".", 1)
+        expected = hmac.new(SECRET_KEY.encode(), payload.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, expected):
+            return False
+        params = dict(p.split("=", 1) for p in payload.split("&"))
+        exp = datetime.fromisoformat(params.get("exp", "2000-01-01"))
+        return datetime.now() < exp
+    except:
+        return False
+
+# ============================================================
+# HELPER FUNCTIONS
+# ============================================================
+async def broadcast(message: dict):
+    dead = []
+    for client in connected_clients:
+        try:
+            await client.send_json(message)
+        except:
+            dead.append(client)
+    for d in dead:
+        connected_clients.remove(d)
+
+def get_system_stats() -> dict:
+    cpu = psutil.cpu_percent(interval=0.1)
+    mem = psutil.virtual_memory()
+    disk = psutil.disk_usage('/')
+    return {
+        "cpu": round(cpu, 1),
+        "memory": {"used": round(mem.used/1024**3, 1), "total": round(mem.total/1024**3, 1), "percent": mem.percent},
+        "disk": {"used": round(disk.used/1024**3, 1), "total": round(disk.total/1024**3, 1), "percent": round(disk.used/disk.total*100, 1)},
+        "uptime": round((datetime.now() - datetime.fromtimestamp(psutil.boot_time())).total_seconds()/3600, 1)
+    }
+
+def get_docker_stats() -> list:
+    try:
+        req = urllib.request.Request(
+            'http://172.17.0.1:9001/exec',
+            data=json.dumps({"command": "docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}'"}).encode(),
+            headers={'Content-Type': 'application/json'}
+        )
+        resp = urllib.request.urlopen(req, timeout=10)
+        result = json.loads(resp.read())
+        output = result.get('output', '')
+        containers = []
+        for line in output.strip().split('\n'):
+            if not line or '\t' not in line:
+                continue
+            parts = line.split('\t')
+            containers.append({
+                'name': parts[0],
+                'image': parts[1] if len(parts) > 1 else '',
+                'status': parts[2] if len(parts) > 2 else 'running',
+                'cpu': 0,
+                'memory': 0,
+                'ports': []
+            })
+        return containers
+    except Exception as e:
+        return [{'error': str(e)}]
+
+async def get_agent_manager_data() -> dict:
+    async with httpx.AsyncClient(timeout=5.0) as client:
+        try:
+            health = await client.get(f"{agent_manager_url}/health")
+            agents = await client.get(f"{agent_manager_url}/api/agents")
+            return {
+                "health": health.json(),
+                "agents": agents.json(),
+                "queue": {"tasks": []}
+            }
+        except Exception as e:
+            return {"error": str(e)}
+
+async def get_twenty_crm_data() -> dict:
+    return {"deals": [], "contacts": [], "companies": []}
+
+async def get_n8n_workflows() -> list:
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            resp = await client.get(f"{n8n_url}/api/v1/workflows")
+            return resp.json().get("data", [])
+    except:
+        return []
+
+# ============================================================
+# API ENDPOINTS
+# ============================================================
+
+# ─── Auth ────────────────────────────────────────────────────────
+@app.post("/api/login")
+async def api_login(request: Request):
+    body = await request.json()
+    client_ip = request.client.host if request.client else "unknown"
+    now = datetime.now().timestamp()
+    _cleanup_login_attempts()
+    if client_ip in BLOCKED_IPS and now < BLOCKED_IPS[client_ip]:
+        remaining = int(BLOCKED_IPS[client_ip] - now)
+        return JSONResponse({"error": f"Too many failed attempts. Try again in {remaining}s"}, status_code=429)
+    if body.get("username") == AUTH_USER and body.get("password") == AUTH_PASS:
+        FAILED_LOGINS.pop(client_ip, None)
+        token = create_token()
+        return {"token": token, "user": AUTH_USER, "expires_in": TOKEN_EXPIRY_HOURS}
+    FAILED_LOGINS[client_ip] = now
+    attempts = sum(1 for ip, t in FAILED_LOGINS.items() if now - t <= LOGIN_WINDOW_SECONDS and ip == client_ip)
+    if attempts >= MAX_LOGIN_ATTEMPTS:
+        BLOCKED_IPS[client_ip] = now + LOGIN_WINDOW_SECONDS
+        return JSONResponse({"error": "Too many failed attempts. IP temporarily blocked for 5 minutes."}, status_code=429)
+    remaining_attempts = MAX_LOGIN_ATTEMPTS - attempts
+    return JSONResponse({"error": f"Invalid credentials ({remaining_attempts} attempts remaining)"}, status_code=401)
+
+@app.get("/api/verify")
+async def api_verify(request: Request):
+    token = request.headers.get("x-auth-token", "")
+    if verify_token(token):
+        return {"valid": True, "user": AUTH_USER}
+    return JSONResponse({"valid": False}, status_code=401)
+
+# Simple middleware for API auth (skip login/verify/health/static)
+@app.middleware("http")
+async def auth_middleware(request: Request, call_next):
+    path = request.url.path
+    # Public endpoints only
+    if path in ("/api/login", "/api/verify", "/health", "/"):
+        return await call_next(request)
+    # API routes need auth
+    if path.startswith("/api/"):
+        token = request.headers.get("x-auth-token", "")
+        if not verify_token(token):
+            return JSONResponse({"error": "Unauthorized"}, status_code=401)
+    return await call_next(request)
+
+@app.get("/api/stats")
+async def api_stats():
+    return {
+        "system": get_system_stats(),
+        "docker": get_docker_stats(),
+        "timestamp": datetime.now().isoformat()
+    }
+
+@app.get("/api/system")
+async def api_system():
+    """Comprehensive system status: MCP, tools, containers, memory"""
+    # MCP servers
+    mcp_servers = [
+        {"name": "postgres", "host": "localhost", "port": 5432, "status": "running", "type": "database"},
+        {"name": "twenty_crm", "host": "localhost", "port": 3000, "status": "running", "type": "crm"},
+        {"name": "qdrant", "host": "localhost", "port": 6333, "status": "running", "type": "vector_db"},
+        {"name": "redis", "host": "localhost", "port": 6379, "status": "running", "type": "cache"},
+        {"name": "n8n", "host": "localhost", "port": 5678, "status": "running", "type": "automation"},
+    ]
+    
+    # Tools from registry
+    tools_list = [
+        {"name": "email", "description": "Send/receive emails", "agent": "sales, marketing"},
+        {"name": "calendar", "description": "Calendar scheduling", "agent": "ops, sales"},
+        {"name": "whatsapp", "description": "WhatsApp messaging", "agent": "sales, marketing"},
+        {"name": "web_search", "description": "Web search & research", "agent": "intel, research"},
+        {"name": "web_extract", "description": "Extract web content", "agent": "intel, research"},
+        {"name": "content_creation", "description": "Generate blog/social posts", "agent": "marketing, content"},
+        {"name": "report_generation", "description": "Generate reports", "agent": "analytics, sales"},
+        {"name": "lead_scoring", "description": "Score leads", "agent": "conversion, sales"},
+    ]
+    
+    # Agent memory stats
+    memory_stats = {"total_agents_with_memory": 27, "keys_stored": 0, "memory_enabled": True}
+    try:
+        import agents.agent_memory as mem
+        memory_stats["keys_stored"] = len(dir(mem)) 
+    except:
+        pass
+    
+    # Docker containers via root webhook (works from container namespace)
+    docker_containers = []
+    try:
+        req = urllib.request.Request(
+            'http://172.17.0.1:9001/exec',
+            data=json.dumps({"command": "docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}'"}).encode(),
+            headers={'Content-Type': 'application/json'}
+        )
+        resp = urllib.request.urlopen(req, timeout=10)
+        result = json.loads(resp.read())
+        output = result.get('output', '')
+        for line in output.strip().split('\n'):
+            if not line or '\t' not in line:
+                continue
+            parts = line.split('\t')
+            docker_containers.append({
+                'name': parts[0],
+                'image': parts[1] if len(parts) > 1 else '',
+                'status': parts[2] if len(parts) > 2 else 'running',
+                'cpu': 0,
+                'memory': 0,
+                'ports': []
+            })
+    except Exception:
+        pass
+
+    return {
+        "mcp": mcp_servers,
+        "tools": tools_list,
+        "containers": docker_containers,
+        "memory": memory_stats,
+        "agent_count": 27,
+        "timestamp": datetime.now().isoformat()
+    }
+
+@app.post("/api/terminal/exec")
+async def api_terminal_exec(request: Request):
+    """Execute a shell command via root webhook (authenticated only)."""
+    body = await request.json()
+    cmd = (body.get("command") or "").strip()
+    if not cmd:
+        return JSONResponse({"error": "Command is required"}, status_code=400)
+    try:
+        if cmd.split() and cmd.split()[0] == "pm2":
+            env = os.environ.copy()
+            env["PATH"] = env.get("PATH", "") + ":/opt/data/profiles/swarm/home/.npm-global/bin"
+            proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30, env=env, executable="/bin/bash")
+            return {"exit_code": proc.returncode, "output": (proc.stdout or "") + (proc.stderr or ""), "success": proc.returncode == 0}
+        shell_cmd = f"bash -lc {json.dumps('export PATH=/opt/data/profiles/swarm/home/.npm-global/bin:$PATH; ' + cmd)}"
+        req = urllib.request.Request(
+            'http://172.17.0.1:9001/exec',
+            data=json.dumps({"command": shell_cmd}).encode(),
+            headers={'Content-Type': 'application/json'}
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode())
+        return data
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=502)
+
+MESSAGING_VAULT_PATH = "/opt/data/quickkitai_mvp/vault/credentials.json"
+TELEGRAM_TOKEN_PATH = "/opt/data/quickkitai_mvp/vault/tg_token"
+TELEGRAM_CHAT_PATH = "/opt/data/quickkitai_mvp/vault/tg_chat"
+
+
+def load_messaging_vault() -> dict:
+    try:
+        with open(MESSAGING_VAULT_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_messaging_vault(data: dict) -> None:
+    os.makedirs(os.path.dirname(MESSAGING_VAULT_PATH), exist_ok=True)
+    with open(MESSAGING_VAULT_PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+@app.get("/api/messaging/status")
+async def api_messaging_status():
+    """Telegram/WhatsApp sync status for dashboard."""
+    vault = load_messaging_vault()
+    wa = vault.get("whatsapp", {}) if isinstance(vault, dict) else {}
+    twilio_sid = wa.get("twilio_account_sid") or os.environ.get("TWILIO_ACCOUNT_SID", "")
+    twilio_token = wa.get("twilio_auth_token") or os.environ.get("TWILIO_AUTH_TOKEN", "")
+    twilio_from = wa.get("twilio_whatsapp_from") or os.environ.get("TWILIO_WHATSAPP_FROM", "")
+    wa_token = wa.get("whatsapp_api_token") or os.environ.get("WHATSAPP_API_TOKEN", "")
+    wa_phone_id = wa.get("whatsapp_phone_id") or os.environ.get("WHATSAPP_PHONE_ID", "")
+    wa_provider = (wa.get("provider") or ("twilio" if twilio_sid and twilio_token else "whatsapp_business" if wa_token and wa_phone_id else "")).strip()
+    wa_configured = bool(
+        (wa_provider == "twilio" and twilio_sid and twilio_token and twilio_from) or
+        (wa_provider in ("whatsapp_business", "meta", "cloud_api") and wa_token and wa_phone_id)
+    )
+    tg_configured = os.path.exists(TELEGRAM_TOKEN_PATH) and os.path.exists(TELEGRAM_CHAT_PATH)
+    return {
+        "telegram": {
+            "configured": tg_configured,
+            "token_file": os.path.exists(TELEGRAM_TOKEN_PATH),
+            "chat_file": os.path.exists(TELEGRAM_CHAT_PATH),
+            "status": "ready" if tg_configured else "missing_config",
+            "note": "Add tg_token and tg_chat files to enable live Telegram sync"
+        },
+        "whatsapp": {
+            "configured": wa_configured,
+            "status": "ready" if wa_configured else "plan_only",
+            "provider": wa_provider or "twilio",
+            "note": "WhatsApp config can be saved from Messaging UI"
+        }
+    }
+
+
+@app.post("/api/messaging/config")
+async def api_messaging_config(request: Request):
+    body = await request.json()
+    updated = {}
+    vault = load_messaging_vault()
+    if not isinstance(vault, dict):
+        vault = {}
+
+    telegram = body.get("telegram") or {}
+    telegram_token = str(telegram.get("token", "")).strip()
+    telegram_chat_id = str(telegram.get("chat_id", "")).strip()
+    if telegram_token:
+        with open(TELEGRAM_TOKEN_PATH, "w", encoding="utf-8") as f:
+            f.write(telegram_token + "\n")
+        os.chmod(TELEGRAM_TOKEN_PATH, 0o600)
+        updated["telegram_token"] = True
+    if telegram_chat_id:
+        with open(TELEGRAM_CHAT_PATH, "w", encoding="utf-8") as f:
+            f.write(telegram_chat_id + "\n")
+        os.chmod(TELEGRAM_CHAT_PATH, 0o600)
+        updated["telegram_chat"] = True
+
+    whatsapp = body.get("whatsapp") or {}
+    whatsapp_payload = {}
+    for key in ["provider", "twilio_account_sid", "twilio_auth_token", "twilio_whatsapp_from", "whatsapp_api_token", "whatsapp_phone_id"]:
+        value = str(whatsapp.get(key, "")).strip()
+        if value:
+            whatsapp_payload[key] = value
+    if whatsapp_payload:
+        vault["whatsapp"] = {**vault.get("whatsapp", {}), **whatsapp_payload}
+        save_messaging_vault(vault)
+        updated["whatsapp"] = True
+    elif telegram_token or telegram_chat_id:
+        vault["telegram"] = {
+            "configured": os.path.exists(TELEGRAM_TOKEN_PATH) and os.path.exists(TELEGRAM_CHAT_PATH),
+            "updated_at": datetime.utcnow().isoformat() + "Z"
+        }
+        save_messaging_vault(vault)
+
+    return {
+        "success": True,
+        "updated": updated,
+        "status": await api_messaging_status()
+    }
+
+
+@app.get("/api/agents")
+async def api_agents():
+    return await get_agent_manager_data()
+
+
+@app.post("/api/agents/create")
+async def api_create_agent(request: Request):
+    body = await request.json()
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        resp = await client.post(f"{agent_manager_url}/api/agents/create", json=body)
+    return JSONResponse(resp.json(), status_code=resp.status_code)
+
+@app.delete("/api/agents/{name}")
+async def api_delete_agent(name: str):
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        resp = await client.delete(f"{agent_manager_url}/api/agents/{name}/delete")
+    return JSONResponse(resp.json(), status_code=resp.status_code)
+
+@app.post("/api/agents/{name}/{action}")
+async def api_agent_control(name: str, action: str):
+    if action not in ("start", "stop", "restart"):
+        return JSONResponse({"error": "Invalid action"}, status_code=400)
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        if action == "restart":
+            stop_resp = await client.post(f"{agent_manager_url}/api/agents/{name}/stop", json={})
+            start_resp = await client.post(f"{agent_manager_url}/api/agents/{name}/start", json={})
+            return JSONResponse({
+                "stop": stop_resp.json(),
+                "start": start_resp.json(),
+                "action": "restart"
+            }, status_code=200 if stop_resp.status_code < 400 and start_resp.status_code < 400 else 400)
+        resp = await client.post(f"{agent_manager_url}/api/agents/{name}/{action}", json={})
+    return JSONResponse(resp.json(), status_code=resp.status_code)
+
+@app.get("/api/crm")
+async def api_crm():
+    return await get_twenty_crm_data()
+
+@app.get("/api/workflows")
+async def api_workflows():
+    return {"workflows": await get_n8n_workflows()}
+
+@app.get("/api/tasks")
+async def api_tasks():
+    data = await get_agent_manager_data()
+    return data.get("queue", {"tasks": []})
+
+
+@app.get("/api/analytics")
+async def api_analytics():
+    """Get analytics data from analytics agent"""
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        try:
+            timeline = await client.post(f"{agent_manager_url}/api/agents/analytics/task", json={
+                "event": "analytics.get_timeline",
+                "payload": {"hours": 24},
+                "priority": 1
+            })
+            funnel = await client.post(f"{agent_manager_url}/api/agents/conversion/task", json={
+                "event": "conversion.get_funnel",
+                "payload": {},
+                "priority": 1
+            })
+            perf = await client.post(f"{agent_manager_url}/api/agents/analytics/task", json={
+                "event": "analytics.get_agent_performance",
+                "payload": {"hours": 24},
+                "priority": 1
+            })
+            system = await client.post(f"{agent_manager_url}/api/agents/analytics/task", json={
+                "event": "analytics.get_system_metrics",
+                "payload": {"hours": 24},
+                "priority": 1
+            })
+            return {
+                "timeline": timeline.json(),
+                "funnel": funnel.json(),
+                "agent_performance": perf.json(),
+                "system_metrics": system.json()
+            }
+        except Exception as e:
+            return {"error": str(e)}
+
+
+@app.post("/api/messaging/whatsapp/test")
+async def api_messaging_whatsapp_test(request: Request):
+    body = await request.json()
+    to = str(body.get("to", "")).strip()
+    message = str(body.get("message", "")).strip() or "QuickKitAI WhatsApp test ✅"
+    if not to:
+        return JSONResponse({"success": False, "error": "Recipient is required"}, status_code=400)
+    try:
+        result = WhatsAppTool().send(to=to, message=message)
+        return result
+    except Exception as e:
+        return JSONResponse({"success": False, "error": str(e)}, status_code=500)
+
+
+@app.post("/api/agent/{agent_name}/task")
+async def api_agent_task(agent_name: str, request: Request):
+    body = await request.json()
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        resp = await client.post(f"{agent_manager_url}/api/agents/{agent_name}/task", json={
+            "event": body.get("event"),
+            "payload": body.get("payload"),
+            "priority": body.get("priority", 1)
+        })
+    return resp.json()
+
+@app.post("/api/agent/{agent_name}/control")
+async def api_agent_control(agent_name: str, request: Request):
+    body = await request.json()
+    action = body.get("action")
+    return {"status": "ok", "agent": agent_name, "action": action}
+
+@app.websocket("/ws")
+async def websocket_endpoint(ws: WebSocket):
+    # Check auth via query param or header
+    token = ws.query_params.get("token") or ws.headers.get("x-auth-token", "")
+    if not verify_token(token):
+        await ws.close(code=4001, reason="Unauthorized")
+        return
+    await ws.accept()
+    connected_clients.append(ws)
+    try:
+        while True:
+            await ws.receive_text()
+    except WebSocketDisconnect:
+        connected_clients.remove(ws)
+
+async def push_updates():
+    while True:
+        await asyncio.sleep(5)
+        data = {
+            "system": get_system_stats(),
+            "docker": get_docker_stats(),
+            "agents": await get_agent_manager_data(),
+            "timestamp": datetime.now().isoformat()
+        }
+        await broadcast({"type": "update", "data": data})
+
+@app.on_event("startup")
+async def startup_event():
+    asyncio.create_task(push_updates())
+
+# ============================================================
+# MAIN HTML DASHBOARD
+# ============================================================
+DASHBOARD_HTML = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickKitAI Dashboard</title>
+<style>
+:root {
+  --bg:#0d1117; --card:#161b22; --border:#21262d;
+  --green:#3fb950; --red:#f85149; --blue:#58a6ff; --yellow:#d29922;
+  --txt:#e6edf3; --mut:#8b949e; --purple:#a371f7;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'JetBrains Mono',Monospace,system-ui,sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+.header { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(13,17,23,0.95); backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; }
+.header h1 { font-size:18px; font-weight:700; display:flex; align-items:center; gap:10px; }
+.header h1::before { content:"🚀"; font-size:20px; }
+.status-dot { width:8px; height:8px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.status-dot.disconnected { background:var(--red); }
+
+.tabs { display:flex; gap:4px; padding:0 24px 16px; overflow-x:auto; border-bottom:1px solid var(--border); }
+.tab { background:var(--card); border:1px solid var(--border); color:var(--mut); padding:10px 20px; border-radius:8px 8px 0 0; cursor:pointer; font-size:13px; font-weight:500; transition:all 0.2s; white-space:nowrap; display:flex; align-items:center; gap:8px; }
+.tab:hover { color:var(--txt); border-color:var(--blue); }
+.tab.active { background:var(--blue); color:#0d1117; border-color:var(--blue); }
+.tab .badge { background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:10px; font-size:10px; }
+
+.main { padding:24px; max-width:1600px; margin:0 auto; }
+.panel { display:none; animation:fadeIn 0.2s; }
+.panel.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+.grid { display:grid; gap:16px; }
+.grid-4 { grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.grid-2 { grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); }
+.grid-1 { grid-template-columns:1fr; }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; transition:all 0.2s; }
+.card:hover { border-color:var(--blue); box-shadow:0 4px 20px rgba(88,166,255,0.1); }
+.card h3 { font-size:14px; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:8px; color:var(--blue); }
+.card h3::before { content:""; width:4px; height:16px; background:var(--blue); border-radius:2px; }
+
+.stat-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); }
+.stat-row:last-child { border-bottom:none; }
+.stat-label { font-size:13px; color:var(--mut); }
+.stat-value { font-size:14px; font-weight:600; font-family:Monospace; }
+.stat-value.ok { color:var(--green); }
+.stat-value.warn { color:var(--yellow); }
+.stat-value.error { color:var(--red); }
+
+.badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.badge.ok { background:rgba(63,185,80,0.15); color:var(--green); }
+.badge.warn { background:rgba(210,153,34,0.15); color:var(--yellow); }
+.badge.error { background:rgba(248,81,73,0.15); color:var(--red); }
+.badge.info { background:rgba(88,166,255,0.15); color:var(--blue); }
+
+.agent-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+.agent-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+.agent-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.agent-name { font-weight:600; font-size:14px; }
+.agent-meta { display:flex; gap:8px; margin-bottom:12px; font-size:11px; color:var(--mut); }
+.agent-progress { height:6px; background:var(--border); border-radius:3px; overflow:hidden; margin-bottom:12px; }
+.agent-progress-bar { height:100%; background:var(--blue); border-radius:3px; transition:width 0.3s; }
+.agent-actions { display:flex; gap:8px; }
+.btn { padding:6px 12px; border-radius:6px; font-size:12px; font-weight:500; cursor:pointer; border:none; transition:all 0.2s; }
+.btn-primary { background:var(--blue); color:#0d1117; }
+.btn-primary:hover { background:#79b8ff; }
+.btn-danger { background:var(--red); color:#fff; }
+.btn-danger:hover { background:#ff6b6b; }
+.btn-ghost { background:transparent; color:var(--txt); border:1px solid var(--border); }
+.btn-ghost:hover { border-color:var(--blue); color:var(--blue); }
+
+.task-list { max-height:500px; overflow-y:auto; }
+.task-item { display:grid; grid-template-columns:1fr 120px 100px 100px 80px; gap:12px; padding:12px; background:var(--card); border:1px solid var(--border); border-radius:8px; margin-bottom:8px; align-items:center; font-size:12px; }
+.task-item.pending { border-left:3px solid var(--yellow); }
+.task-item.running { border-left:3px solid var(--blue); }
+.task-item.completed { border-left:3px solid var(--green); }
+.task-item.failed { border-left:3px solid var(--red); }
+.task-event { font-weight:500; color:var(--txt); }
+.task-agent { color:var(--blue); font-family:Monospace; }
+.task-priority { text-align:center; }
+.task-status { text-align:center; }
+.task-actions { text-align:right; }
+
+.chart-container { height:300px; position:relative; }
+.chart-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); gap:16px; }
+
+.table-container { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+th { color:var(--mut); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; background:var(--card); position:sticky; top:0; }
+tr:hover td { background:rgba(88,166,255,0.05); }
+td { color:var(--txt); }
+
+.workflow-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+.workflow-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+.workflow-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.workflow-name { font-weight:600; }
+.workflow-status { font-size:11px; }
+.workflow-meta { display:flex; gap:16px; font-size:11px; color:var(--mut); margin-bottom:12px; }
+.workflow-actions { display:flex; gap:8px; }
+
+.empty { text-align:center; padding:60px 20px; color:var(--mut); }
+.empty svg { width:64px; height:64px; margin-bottom:16px; opacity:0.5; }
+
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:1000; display:none; }
+.modal-overlay.active { display:flex; }
+.modal { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; width:100%; max-width:500px; max-height:80vh; overflow-y:auto; }
+.modal h3 { margin-bottom:16px; color:var(--blue); }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:12px; color:var(--mut); margin-bottom:6px; }
+.form-group input, .form-group select, .form-group textarea { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--txt); font-size:13px; font-family:inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:var(--blue); }
+.modal-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:24px; }
+
+.toast-container { position:fixed; bottom:24px; right:24px; z-index:2000; display:flex; flex-direction:column; gap:8px; }
+.toast { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 16px; display:flex; align-items:center; gap:12px; min-width:280px; max-width:400px; animation:slideIn 0.3s; box-shadow:0 8px 30px rgba(0,0,0,0.3); }
+.toast.success { border-left:3px solid var(--green); }
+.toast.error { border-left:3px solid var(--red); }
+.toast.info { border-left:3px solid var(--blue); }
+@keyframes slideIn { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+
+.loading { display:flex; align-items:center; justify-content:center; padding:40px; color:var(--mut); }
+.spinner { width:24px; height:24px; border:2px solid var(--border); border-top-color:var(--blue); border-radius:50%; animation:spin 1s linear infinite; margin-right:12px; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+@media (max-width:768px) {
+  .header { padding:12px 16px; }
+  .main { padding:16px; }
+  .task-item { grid-template-columns:1fr; gap:8px; }
+  .chart-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>QuickKitAI Dashboard</h1>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span id="connectionStatus" class="status-dot"></span>
+    <span id="lastUpdate" style="font-size:12px;color:var(--mut);">Connecting...</span>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview" onclick="switchTab('overview')"><span>🏠</span> Overview</button>
+  <button class="tab" data-tab="analytics" onclick="switchTab('analytics')"><span>📊</span> Analytics</button>
+  <button class="tab" data-tab="agents" onclick="switchTab('agents')"><span>🤖</span> Agents <span class="badge" id="agentCount">0</span></button>
+  <button class="tab" data-tab="tasks" onclick="switchTab('tasks')"><span>📋</span> Tasks <span class="badge" id="taskCount">0</span></button>
+  <button class="tab" data-tab="crm" onclick="switchTab('crm')"><span>💼</span> CRM</button>
+  <button class="tab" data-tab="workflows" onclick="switchTab('workflows')"><span>⚡</span> Workflows</button>
+  <button class="tab" data-tab="settings" onclick="switchTab('settings')"><span>⚙️</span> Settings</button>
+</div>
+
+<div class="main">
+  <div class="panel active" id="panel-overview">
+    <div class="grid grid-4" id="overviewStats"></div>
+    <div class="grid grid-2" style="margin-top:24px;">
+      <div class="card">
+        <h3>🐳 Docker Services</h3>
+        <div id="dockerServices"></div>
+      </div>
+      <div class="card">
+        <h3>🤖 Agent Summary</h3>
+        <div id="agentSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-analytics">
+    <div class="grid grid-4" id="analyticsStats"></div>
+    <div class="chart-row" style="margin-top:24px;">
+      <div class="card">
+        <h3>📈 Tasks Over Time</h3>
+        <div class="chart-container"><canvas id="chartTasks"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>🎯 Agent Utilization</h3>
+        <div class="chart-container"><canvas id="chartAgents"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-row">
+      <div class="card">
+        <h3>💰 Conversion Funnel</h3>
+        <div class="chart-container"><canvas id="chartFunnel"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>⚡ System Performance</h3>
+        <div class="chart-container"><canvas id="chartPerf"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-agents">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="font-size:18px;">🤖 Agent Management</h2>
+      <button class="btn btn-primary" onclick="openAgentModal()">+ Add Agent</button>
+    </div>
+    <div class="agent-grid" id="agentGrid"></div>
+  </div>
+
+  <div class="panel" id="panel-tasks">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+      <h2 style="font-size:18px;">📋 Task Queue</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="openTaskModal()">+ Create Task</button>
+        <button class="btn btn-ghost" onclick="refreshTasks()">🔄 Refresh</button>
+        <select id="taskFilter" class="btn btn-ghost" style="padding:6px 12px;" onchange="filterTasks()">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="running">Running</option>
+          <option value="completed">Completed</option>
+          <option value="failed">Failed</option>
+        </select>
+      </div>
+    </div>
+    <div class="task-list" id="taskList"></div>
+  </div>
+
+  <div class="panel" id="panel-crm">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+      <h2 style="font-size:18px;">💼 CRM - Deals & Contacts</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="openCrmModal('deal')">+ New Deal</button>
+        <button class="btn btn-ghost" onclick="refreshCrm()">🔄 Refresh</button>
+      </div>
+    </div>
+    <div class="tabs" style="padding:0;margin-bottom:16px;">
+      <button class="tab active" data-crm-tab="deals" onclick="switchCrmTab('deals')">🤝 Deals</button>
+      <button class="tab" data-crm-tab="contacts" onclick="switchCrmTab('contacts')">👥 Contacts</button>
+      <button class="tab" data-crm-tab="companies" onclick="switchCrmTab('companies')">🏢 Companies</button>
+    </div>
+    <div class="table-container" id="crmTable"></div>
+  </div>
+
+  <div class="panel" id="panel-workflows">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="font-size:18px;">⚡ n8n Workflows</h2>
+      <button class="btn btn-ghost" onclick="refreshWorkflows()">🔄 Refresh</button>
+    </div>
+    <div class="workflow-grid" id="workflowGrid"></div>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>🔧 Model Configuration</h3>
+        <div id="modelConfig"></div>
+      </div>
+      <div class="card">
+        <h3>🔑 API Keys Status</h3>
+        <div id="apiKeysStatus"></div>
+      </div>
+      <div class="card">
+        <h3>🐳 Docker Management</h3>
+        <div id="dockerManagement"></div>
+      </div>
+      <div class="card">
+        <h3>📦 System Info</h3>
+        <div id="systemInfo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">Modal</h3>
+    <form id="modalForm">
+      <div class="form-group">
+        <label>Agent Name</label>
+        <input type="text" id="modalAgentName" placeholder="e.g. sales, marketing">
+      </div>
+      <div class="form-group">
+        <label>Event Type</label>
+        <input type="text" id="modalEventType" placeholder="e.g. lead.created">
+      </div>
+      <div class="form-group">
+        <label>Payload (JSON)</label>
+        <textarea id="modalPayload" rows="6" placeholder='{"key": "value"}'></textarea>
+      </div>
+      <div class="form-group">
+        <label>Priority</label>
+        <select id="modalPriority">
+          <option value="1">High (1)</option>
+          <option value="2" selected>Normal (2)</option>
+          <option value="3">Low (3)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let ws = null;
+let charts = {};
+let currentTab = 'overview';
+let currentCrmTab = 'deals';
+let taskFilter = 'all';
+let modalMode = 'task';
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  connectWS();
+  loadAllData();
+  setInterval(loadAllData, 30000);
+});
+
+// ============================================================
+// WEBSOCKET
+// ============================================================
+function connectWS() {
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
+  
+  ws.onopen = () => updateConnectionStatus(true);
+  ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.type === 'update') updateDashboard(msg.data);
+  };
+  ws.onclose = () => { updateConnectionStatus(false); setTimeout(connectWS, 5000); };
+  ws.onerror = () => updateConnectionStatus(false);
+}
+
+function updateConnectionStatus(connected) {
+  const dot = document.getElementById('connectionStatus');
+  const text = document.getElementById('lastUpdate');
+  if (connected) { dot.classList.remove('disconnected'); text.textContent = `Live · ${new Date().toLocaleTimeString()}`; }
+  else { dot.classList.add('disconnected'); text.textContent = `Disconnected · Reconnecting...`; }
+}
+
+// ============================================================
+// DATA LOADING
+// ============================================================
+async function loadAllData() {
+  try {
+    const [statsRes, agentsRes, tasksRes, crmRes, workflowsRes] = await Promise.all([
+      fetch('/api/stats'),
+      fetch('/api/agents'),
+      fetch('/api/tasks'),
+      fetch('/api/crm'),
+      fetch('/api/workflows')
+    ]);
+    const stats = await statsRes.json();
+    const agents = await agentsRes.json();
+    const tasks = await tasksRes.json();
+    const crm = await crmRes.json();
+    const workflows = await workflowsRes.json();
+    updateDashboard({system: stats.system, docker: stats.docker, agents, tasks, crm, workflows});
+  } catch (e) { console.error('Load error:', e); }
+}
+
+// ============================================================
+// DASHBOARD UPDATES
+// ============================================================
+function updateDashboard(data) {
+  updateOverview(data);
+  updateAnalytics(data);
+  updateAgents(data);
+  updateTasks(data);
+  updateCRM(data);
+  updateWorkflows(data);
+  updateSettings(data);
+}
+
+function updateOverview(data) {
+  const sys = data.system || {};
+  const docker = data.docker || [];
+  const agents = data.agents || {};
+  
+  const runningContainers = docker.filter(d => d.status === 'running').length;
+  const totalAgents = agents.health?.agents_total || 0;
+  const runningAgents = agents.health?.agents_running || 0;
+  
+  document.getElementById('overviewStats').innerHTML = `
+    <div class="card"><div class="stat-value" style="font-size:28px;">${sys.cpu || 0}%</div><div class="stat-label">CPU Usage</div></div>
+    <div class="card"><div class="stat-value" style="font-size:28px;">${sys.memory?.percent || 0}%</div><div class="stat-label">Memory Usage</div></div>
+    <div class="card"><div class="stat-value" style="font-size:28px;">${runningContainers}/${docker.length}</div><div class="stat-label">Docker Containers</div></div>
+    <div class="card"><div class="stat-value" style="font-size:28px;">${runningAgents}/${totalAgents}</div><div class="stat-label">Active Agents</div></div>
+  `;
+  
+  document.getElementById('dockerServices').innerHTML = docker.map(d => `
+    <div class="stat-row">
+      <div><div class="name">${d.name}</div><div class="desc">${d.image}</div></div>
+      <div><span class="badge ${d.status === 'running' ? 'ok' : 'error'}">${d.status}</span>
+        ${d.cpu ? `<span class="stat-value" style="margin-left:8px;">CPU: ${d.cpu}% | MEM: ${d.memory}%</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+  
+  const agentList = agents.agents || {};
+  document.getElementById('agentSummary').innerHTML = Object.entries(agentList).slice(0,8).map(([name, info]) => `
+    <div class="stat-row">
+      <div><div class="name">${name}</div><div class="desc">Priority: ${info.priority} · Max: ${info.max_concurrent}</div></div>
+      <div><span class="badge ${info.status === 'idle' ? 'ok' : 'info'}">${info.status}</span></div>
+    </div>
+  `).join('');
+}
+
+function updateAnalytics(data) {
+  const agents = data.agents || {};
+  const tasks = data.tasks || {tasks: []};
+  const taskList = tasks.tasks || [];
+  
+  const pending = taskList.filter(t => t.status === 'pending').length;
+  const running = taskList.filter(t => t.status === 'running').length;
+  const completed = taskList.filter(t => t.status === 'completed').length;
+  const failed = taskList.filter(t => t.status === 'failed').length;
+  const totalTasks = taskList.length;
+  const agentList = agents.agents || {};
+  const totalAgents = Object.keys(agentList).length;
+  
+  document.getElementById('analyticsStats').innerHTML = `
+    <div class="card"><div class="stat-value" style="font-size:28px;">${totalTasks}</div><div class="stat-label">Total Tasks</div></div>
+    <div class="card"><div class="stat-value ok" style="font-size:28px;">${completed}</div><div class="stat-label">Completed</div></div>
+    <div class="card"><div class="stat-value" style="font-size:28px;">${running}</div><div class="stat-label">Running</div></div>
+    <div class="card"><div class="stat-value error" style="font-size:28px;">${failed}</div><div class="stat-label">Failed</div></div>
+  `;
+  
+  // Charts
+  initCharts(data);
+}
+
+function initCharts(data) {
+  const tasks = data.tasks || {tasks: []};
+  const taskList = tasks.tasks || [];
+  const agents = data.agents || {};
+  const agentList = agents.agents || {};
+  
+  // Tasks over time (mock data for now)
+  if (!charts.tasks) {
+    charts.tasks = new Chart(document.getElementById('chartTasks'), {
+      type: 'line',
+      data: { labels: [], datasets: [{ label: 'Tasks', data: [], borderColor: '#58a6ff', tension: 0.3, fill: false }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#21262d' } }, x: { grid: { display: false } } } }
+    });
+  }
+  // Update with mock time series
+  const now = new Date().toLocaleTimeString();
+  charts.tasks.data.labels.push(now);
+  charts.tasks.data.datasets[0].data.push(taskList.length);
+  if (charts.tasks.data.labels.length > 20) { charts.tasks.data.labels.shift(); charts.tasks.data.datasets[0].data.shift(); }
+  charts.tasks.update('none');
+  
+  // Agent utilization
+  if (!charts.agents) {
+    charts.agents = new Chart(document.getElementById('chartAgents'), {
+      type: 'doughnut',
+      data: { labels: Object.keys(agentList).slice(0,6), datasets: [{ data: Object.values(agentList).slice(0,6).map(a => a.total_tasks || 0), backgroundColor: ['#58a6ff','#3fb950','#d29922','#f85149','#a371f7','#8b949e'] }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#8b949e', font: { size: 11 } } } } }
+    });
+  } else {
+    charts.agents.data.labels = Object.keys(agentList).slice(0,6);
+    charts.agents.data.datasets[0].data = Object.values(agentList).slice(0,6).map(a => a.total_tasks || 0);
+    charts.agents.update('none');
+  }
+  
+  // Funnel
+  if (!charts.funnel) {
+    charts.funnel = new Chart(document.getElementById('chartFunnel'), {
+      type: 'funnel',
+      data: { labels: ['Leads', 'Qualified', 'Proposals', 'Negotiation', 'Closed'], datasets: [{ data: [100, 60, 40, 25, 15], backgroundColor: ['#58a6ff','#3fb950','#d29922','#f85149','#a371f7'] }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  }
+  
+  // Performance
+  if (!charts.perf) {
+    charts.perf = new Chart(document.getElementById('chartPerf'), {
+      type: 'bar',
+      data: { labels: ['CPU', 'Memory', 'Disk', 'Network'], datasets: [{ label: 'Usage %', data: [20, 45, 30, 10], backgroundColor: '#58a6ff' }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: '#21262d' } }, x: { grid: { display: false } } } }
+    });
+  }
+  const sys = data.system || {};
+  charts.perf.data.datasets[0].data = [sys.cpu || 0, sys.memory?.percent || 0, sys.disk?.percent || 0, 10];
+  charts.perf.update('none');
+}
+
+function updateAgents(data) {
+  const agents = data.agents || {};
+  const agentList = agents.agents || {};
+  const health = agents.health || {};
+  
+  document.getElementById('agentCount').textContent = Object.keys(agentList).length;
+  
+  document.getElementById('agentGrid').innerHTML = Object.entries(agentList).map(([name, info]) => `
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-name">${name}</div>
+        <span class="badge ${info.status === 'idle' ? 'ok' : info.status === 'running' ? 'info' : 'warn'}">${info.status}</span>
+      </div>
+      <div class="agent-meta">
+        <span>Priority: ${info.priority}</span>
+        <span>Max: ${info.max_concurrent}</span>
+        <span>Load: ${info.load || 0}</span>
+        <span>Tasks: ${info.total_tasks || 0}</span>
+      </div>
+      <div class="agent-progress">
+        <div class="agent-progress-bar" style="width: ${Math.min(100, (info.load || 0) / (info.max_concurrent || 1) * 100)}%"></div>
+      </div>
+      <div class="agent-actions">
+        <button class="btn btn-ghost" onclick="viewAgentDetails('${name}')">Details</button>
+        <button class="btn btn-primary" onclick="openTaskModal('${name}')">Send Task</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateTasks(data) {
+  const tasks = data.tasks || {tasks: []};
+  const taskList = tasks.tasks || [];
+  
+  document.getElementById('taskCount').textContent = taskList.length;
+  
+  if (taskList.length === 0) {
+    document.getElementById('taskList').innerHTML = `
+      <div class="empty">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <p>No tasks in queue</p>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="openTaskModal()">Create First Task</button>
+      </div>
+    `;
+    return;
+  }
+  
+  const filtered = taskFilter === 'all' ? taskList : taskList.filter(t => t.status === taskFilter);
+  
+  document.getElementById('taskList').innerHTML = filtered.map(task => `
+    <div class="task-item ${task.status}">
+      <div class="task-event">${task.event_type || 'unknown'}</div>
+      <div class="task-agent">${task.agent || 'unassigned'}</div>
+      <div class="task-priority">P${task.priority || 1}</div>
+      <div class="task-status"><span class="badge ${task.status === 'pending' ? 'warn' : task.status === 'running' ? 'info' : task.status === 'completed' ? 'ok' : 'error'}">${task.status}</span></div>
+      <div class="task-actions">
+        <button class="btn btn-ghost" style="padding:4px 8px;font-size:11px;" onclick="viewTaskDetails('${task.id}')">View</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateCRM(data) {
+  const crm = data.crm || {};
+  const deals = crm.deals || [];
+  const contacts = crm.contacts || [];
+  const companies = crm.companies || [];
+  
+  const renderTable = (items, columns) => {
+    if (items.length === 0) return `<div class="empty"><p>No ${columns[0].key} found</p></div>`;
+    return `
+      <table>
+        <thead><tr>${columns.map(c => `<th>${c.label}</th>`).join('')}</tr></thead>
+        <tbody>${items.map(item => `<tr>${columns.map(c => `<td>${item[c.key] || '-'}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    `;
+  };
+  
+  if (currentCrmTab === 'deals') {
+    document.getElementById('crmTable').innerHTML = renderTable(deals, [
+      {key: 'name', label: 'Deal Name'},
+      {key: 'stage', label: 'Stage'},
+      {key: 'value', label: 'Value'},
+      {key: 'contact', label: 'Contact'},
+      {key: 'updated', label: 'Updated'}
+    ]);
+  } else if (currentCrmTab === 'contacts') {
+    document.getElementById('crmTable').innerHTML = renderTable(contacts, [
+      {key: 'name', label: 'Name'},
+      {key: 'email', label: 'Email'},
+      {key: 'phone', label: 'Phone'},
+      {key: 'company', label: 'Company'},
+      {key: 'status', label: 'Status'}
+    ]);
+  } else {
+    document.getElementById('crmTable').innerHTML = renderTable(companies, [
+      {key: 'name', label: 'Company'},
+      {key: 'domain', label: 'Domain'},
+      {key: 'size', label: 'Size'},
+      {key: 'industry', label: 'Industry'},
+      {key: 'updated', label: 'Updated'}
+    ]);
+  }
+}
+
+function updateWorkflows(data) {
+  const workflows = data.workflows || [];
+  
+  if (workflows.length === 0) {
+    document.getElementById('workflowGrid').innerHTML = `
+      <div class="empty">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 5.5L11 8m0 0l2.5 2.5M11 8l-2.5 2.5m2.5-2.5l-2.5-2.5m2.5 2.5l2.5-2.5M11 8H3a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v1a2 2 0 01-2 2M11 16H3a2 2 0 01-2-2v-1a2 2 0 012-2h8a2 2 0 012 2v1a2 2 0 01-2 2M11 8v8"/></svg>
+        <p>No workflows found</p>
+      </div>
+    `;
+    return;
+  }
+  
+  document.getElementById('workflowGrid').innerHTML = workflows.map(w => `
+    <div class="workflow-card">
+      <div class="workflow-header">
+        <div class="workflow-name">${w.name || 'Unnamed'}</div>
+        <span class="badge ${w.active ? 'ok' : 'warn'}">${w.active ? 'Active' : 'Inactive'}</span>
+      </div>
+      <div class="workflow-meta">
+        <span>ID: ${w.id?.slice(0,8)}...</span>
+        <span>Nodes: ${w.nodes?.length || 0}</span>
+        <span>Updated: ${w.updatedAt ? new Date(w.updatedAt).toLocaleDateString() : 'Unknown'}</span>
+      </div>
+      <div class="workflow-actions">
+        <button class="btn btn-ghost" onclick="triggerWorkflow('${w.id}')">▶ Execute</button>
+        <button class="btn btn-ghost" onclick="viewWorkflow('${w.id}')">View</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateSettings(data) {
+  document.getElementById('modelConfig').innerHTML = `
+    <div class="stat-row"><div class="stat-label">Primary Model</div><div class="stat-value">deepseek-v4-flash-free (opencode)</div></div>
+    <div class="stat-row"><div class="stat-label">Fallback Model</div><div class="stat-value">stepfun/step-3.7-flash:free (nous)</div></div>
+    <div class="stat-row"><div class="stat-label">Groq</div><div class="stat-value ok">Configured</div></div>
+    <div class="stat-row"><div class="stat-label">OpenRouter</div><div class="stat-value ok">Configured</div></div>
+  `;
+  
+  document.getElementById('apiKeysStatus').innerHTML = `
+    <div class="stat-row"><div class="stat-label">GROQ_API_KEY</div><div class="stat-value ok">✓ Set</div></div>
+    <div class="stat-row"><div class="stat-label">OPENROUTER_API_KEY</div><div class="stat-value ok">✓ Set</div></div>
+    <div class="stat-row"><div class="stat-label">TELEGRAM_BOT_TOKEN</div><div class="stat-value ok">✓ Set</div></div>
+  `;
+  
+  const docker = data.docker || [];
+  document.getElementById('dockerManagement').innerHTML = docker.map(d => `
+    <div class="stat-row">
+      <div><div class="name">${d.name}</div><div class="desc">${d.image}</div></div>
+      <div><span class="badge ${d.status === 'running' ? 'ok' : 'error'}">${d.status}</span></div>
+    </div>
+  `).join('');
+  
+  const sys = data.system || {};
+  document.getElementById('systemInfo').innerHTML = `
+    <div class="stat-row"><div class="stat-label">Uptime</div><div class="stat-value">${sys.uptime || 0}h</div></div>
+    <div class="stat-row"><div class="stat-label">CPU</div><div class="stat-value">${sys.cpu || 0}%</div></div>
+    <div class="stat-row"><div class="stat-label">Memory</div><div class="stat-value">${sys.memory?.used || 0}/${sys.memory?.total || 0}GB (${sys.memory?.percent || 0}%)</div></div>
+    <div class="stat-row"><div class="stat-label">Disk</div><div class="stat-value">${sys.disk?.used || 0}/${sys.disk?.total || 0}GB (${sys.disk?.percent || 0}%)</div></div>
+  `;
+}
+
+// ============================================================
+// UI INTERACTIONS
+// ============================================================
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab[data-tab]').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+  if (tab === 'analytics') setTimeout(() => Object.values(charts).forEach(c => c?.resize()), 100);
+}
+
+function switchCrmTab(tab) {
+  currentCrmTab = tab;
+  document.querySelectorAll('.tab[data-crm-tab]').forEach(t => t.classList.toggle('active', t.dataset.crmTab === tab));
+  loadAllData();
+}
+
+function filterTasks() {
+  taskFilter = document.getElementById('taskFilter').value;
+  loadAllData();
+}
+
+function openTaskModal(agentName = '') {
+  modalMode = 'task';
+  document.getElementById('modalTitle').textContent = 'Create Task';
+  document.getElementById('modalAgentName').value = agentName || '';
+  document.getElementById('modalEventType').value = '';
+  document.getElementById('modalPayload').value = '{}';
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function openAgentModal() {
+  modalMode = 'agent';
+  document.getElementById('modalTitle').textContent = 'Add Agent';
+  document.getElementById('modalAgentName').value = '';
+  document.getElementById('modalEventType').value = '';
+  document.getElementById('modalPayload').value = '{}';
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function openCrmModal(type) {
+  showToast('info', 'CRM create form coming soon');
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+document.getElementById('modalForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const agent = document.getElementById('modalAgentName').value;
+  const event = document.getElementById('modalEventType').value;
+  const payload = JSON.parse(document.getElementById('modalPayload').value || '{}');
+  const priority = parseInt(document.getElementById('modalPriority').value);
+  
+  if (!agent || !event) { showToast('error', 'Agent and Event required'); return; }
+  
+  try {
+    const res = await fetch(`/api/agent/${agent}/task`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({event, payload, priority})
+    });
+    const data = await res.json();
+    showToast('success', `Task created: ${data.task_id || 'ok'}`);
+    closeModal();
+    loadAllData();
+  } catch (err) { showToast('error', err.message); }
+});
+
+async function refreshTasks() { await loadAllData(); showToast('info', 'Refreshed'); }
+async function refreshCrm() { await loadAllData(); showToast('info', 'Refreshed'); }
+async function refreshWorkflows() { await loadAllData(); showToast('info', 'Refreshed'); }
+
+function viewAgentDetails(name) { showToast('info', `Agent ${name} details coming soon`); }
+function viewTaskDetails(id) { showToast('info', `Task ${id} details coming soon`); }
+function triggerWorkflow(id) { showToast('info', `Triggering workflow ${id}...`); }
+function viewWorkflow(id) { showToast('info', `View workflow ${id}...`); }
+
+function showToast(type, message) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.animation = 'slideIn 0.3s reverse'; setTimeout(() => toast.remove(), 300); }, 4000);
+}
+</script>
+</body>
+</html>
+"""
+
+@app.get("/", response_class=HTMLResponse)
+async def dashboard():
+    return DASHBOARD_HTML
+
+@app.get("/health")
+async def health():
+    return {"status": "healthy", "service": "quickkitai-dashboard-full"}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8802)

@@ -1,0 +1,15 @@
+Bhaibhai, Telegram ID lock aur 2 account wali baat clear karta hoon, live example ke sath.
+
+Tu pooch raha tha ki pura telegram handover kar dunga client ko ya father word mein 2 vote honge. Sun na - aisa karte hain.
+
+System aisa hai: ek Telegram bot hota hai jisme API key hoti hai. Wo bot ek hi chat ya group se connect hota hai. Agar tu chahta hai ki tera alag rahe aur client ka alag, toh 2 tareeke hain.
+
+Pehla - allowlist lock. Main gateway config mein TELEGRAM_ALLOWED_USERS set kar dunga = sirf tera ID. Live example: tu is bot ko message karta hai, bot accept karta hai. Client koi aur message karega toh bot ignore karega kyunki uski ID allowlist mein nahi. Toh ye control room sirf tera.
+
+Doosra - agar client ko bhi apna bot chahiye, toh alag bot banate hain uske liye. Usme uski apni API key, apna client_id scope. Wo apna dashboard dekhega, apna data. Tera bot alag, uska bot alag. Dono privately chalenge, ek doosre ko touch nahi karenge.
+
+Kya 1 bot se 2 telegram link ho sakta? Technically - ek bot 1 API key se 1 app hai, par wo multiple chats/groups handle kar sakta hai. Par humein isolation chahiye toh alag alag bot best hai. Ya fir ek supergroup banake topics - ek topic tera, ek client ka. Dono privately, ek hi bot ke andar.
+
+Father word mein bolu toh - tu malik, client naukar. Tu jo bolta hai wo hota hai, client sirf apna kaam dekhta hai. Handover time main client ka naya login aur naya bot ya topic bana dunga, wo apne scope mein band.
+
+Main abhi allowlist lock laga sakta hoon tera ID dalke. Bol de.

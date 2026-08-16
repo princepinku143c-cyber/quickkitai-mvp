@@ -1,0 +1,12 @@
+Bhaibhai, pura A to Z checkout ho gaya, live verify ke sath.
+
+History save ho raha hai - tees cheezein:
+Ek - tasks store mein 16 se 17 tasks save hain, har ek ka timestamp hai.
+Do - audit logs mein ab aaj ke entries bhi aane lage. Pehle ek bug tha - task assign karne par audit mein log nahi ja raha tha kyunki galat module import tha. Fix kiya, ab sales ka task log ho raha hai current timestamp ke sath.
+Teen - sessions page Hermes ke store se padhta hai, dashboard mein abhi sessions 0 hain kyunki chat use nahi hua, ye by design hai.
+
+Live dikha raha hai - maine browser mein Tasks page kholla, 17 queued tasks dikh rahe hain - aeo, content, crm_sync, geo, gsc, intel, lead_intake, marketing, onboarding, ops, planner, reporting, research, sales, seo, support. Sab ke cards hain, timestamps ke sath. Greeting agent bhi agent filter mein dikh raha.
+
+To A to Z - history save ho raha, live dikh raha, saare agents ko task assign ho chuke. Push bhi kar diya.
+
+Bol aage kya karna hai.

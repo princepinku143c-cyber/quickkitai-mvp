@@ -1,0 +1,1 @@
+{"pidfile": "/tmp/tmpin14mzb3/redis.pid", "unixsocket": "/tmp/tmpin14mzb3/redis.socket", "dbdir": "/opt/data/quickkitai_mvp/memory_store", "dbfilename": "memory.rdb"}

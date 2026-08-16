@@ -1,0 +1,11 @@
+tunnel: a1ae02e9-2da7-406d-a84f-f451de9ea12d
+credentials-file: /opt/data/profiles/swarm/.cloudflared/a1ae02e9-2da7-406d-a84f-f451de9ea12d.json
+ingress:
+  - hostname: dashboard.quickkitai.com
+    path: /vnc-ws
+    service: http://127.0.0.1:6081
+  - hostname: dashboard.quickkitai.com
+    service: http://127.0.0.1:8802
+  - hostname: laptop-cdp.quickkitai.com
+    service: http://127.0.0.1:9119
+  - service: http_status:404

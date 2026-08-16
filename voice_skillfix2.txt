@@ -1,0 +1,12 @@
+Bhaibhai, do baat bata raha hoon - pehle wo skills bug fix hua, phir tera workflow builder sawal.
+
+PEHLA - Skills page ka bug fix:
+Tu ne sahi pakda tha "kaam nahi kar raha". Root cause mila - backend mein skills list mein dicts the {name: seo} par code string check kar raha tha, isliye sales mein seo add hone pe bhi catalog empty dikhata tha. Fix kar diya - ab normalize karta hai. Aur ek badi bug thi - skill add karne ke baad restart pe sab reset ho jata tha kyunki override file load hi nahi ho rahi thi. Ab merge karta hai, aur restart ke baad bhi rehta hai. Verify kiya - seo add kiya sales mein, agentmgr restart kiya, phir bhi [seo, demo_build] reh gaya. Catalog mein bhi sales dikh raha. Ab skills page puri tarah kaam karti hai.
+
+DOOSRA - Workflow Builder screenshot dekha:
+Wo 3-panel editor hai - left mein nodes (Trigger, LLM Agent, Condition, Approval, Loop, Output), tools (CRM, Telegram, WhatsApp, Email), canvas blank hai. Bahut sahi dikh raha, professional.
+
+Tera sawal - webhook wala chat se vi ho sakta hai na, aur last mein pending task rakhna chahiye?
+Haan bilkul - webhook trigger chat se vi configure ho sakta hai. Aur haan, workflow builder ko PENDING mein daal deta hoon, last mein karna hai. Abhi CRM delete/edit + skills fix priority the, wo ho gaya. Workflow builder abhi kaam kar raha hai dikhne mein, usme AI Generate button bhi hai. Uske andar drag-drop ya AI prompt se workflow ban sakte ho. Wo pending mein daal raha hoon - jab time mile tab usme chat-based workflow creation add karunga.
+
+Bol aage kya karna hai.

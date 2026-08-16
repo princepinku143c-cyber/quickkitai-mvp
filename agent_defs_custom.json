@@ -1,0 +1,47 @@
+[
+  {
+    "name": "linkedin_growth",
+    "type": "hermes",
+    "module": "agents.linkedin_growth_agent",
+    "file": "/opt/data/quickkitai_mvp/agents/linkedin_growth_agent.py",
+    "description": "LinkedIn outreach + connection agent for B2B leads",
+    "skills": [
+      "memory",
+      "planning",
+      "research",
+      "lead_scoring",
+      "demo_build",
+      "video_gen"
+    ],
+    "auto_scaled": true,
+    "_custom": true,
+    "permissions": []
+  },
+  {
+    "name": "uitest_agent",
+    "type": "hermes",
+    "module": "agents.uitest_agent_agent",
+    "file": "/opt/data/quickkitai_mvp/agents/uitest_agent_agent.py",
+    "description": "UI interaction test",
+    "skills": [
+      "memory",
+      "planning"
+    ],
+    "auto_scaled": true,
+    "_custom": true
+  },
+  {
+    "name": "greeting_agent",
+    "type": "hermes",
+    "module": "agents.greeting_agent_agent",
+    "file": "/opt/data/quickkitai_mvp/agents/greeting_agent_agent.py",
+    "description": "Create a simple greeting agent for public demo",
+    "skills": [
+      "memory",
+      "planning",
+      "demo_build"
+    ],
+    "auto_scaled": true,
+    "_custom": true
+  }
+]

@@ -1,0 +1,15 @@
+Arrey bhai, 4-5 agent wali tension clear kar raha hoon.
+
+Sabse pehle ek baat — technical limit hai, delegate_task se ek sath max 3 agents hi parallel chal sakte hain. 4-5 chahiye toh main 3 chalu karunga pehle, baaki ko queue mein rakhunga ya 2 batch bana dunga. Tu fikar mat kar, sab ho jayega.
+
+Data mix hoga ya nahi? Bilkul nahi hoga. Kyunki har agent ka apna alag terminal hota hai, apna alag context. Aur main har agent ko alag file scope dunga. Jaise YouTube wala alag folder mein likhega, SEO wala alag folder mein. Milenge hi nahi dono ka data. Conflict zero.
+
+Chat mein kaise dikhayega? Tu alag se 4 chats nahi dekhega. Main hi ek jagah hu. Tu bolta hai "4 agent lagao", main spawn kar deta hoon background mein. Jab sab khatam hote hain, main ek summary bhej deta hoon — YouTube ne ye banaya, Sales ne ye nikala, SEO ne ye likha. Beech mein status bhi bata dunga agar bola toh.
+
+Client ko kaise denge? Client ko ye agents nahi dikhayenge, wo internal hain. Client ko sirf dashboard dikhta hai apna login ke sath, aur main jo reports bhejunga wo dikhta hai. Website pe plan aur features hai, agents peeche chalu hain.
+
+Skills ki baat — haan lagenge. Jo 19 skills hain, main har agent ko uske kaam ke hisaab se assign kar dunga. YouTube wale ko content aur video, sales wale ko lead aur email. Auto-matcher hai pehle se, khud assign ho jata hai.
+
+Extra baat — 5 agents matlab 5x compute, thoda slow ho sakta par parallel hai toh chalta hai. Main health check rakhunga, koi fail hua toh retry.
+
+Bol de 4 agents kaun kaun se aur kya kaam exact, main partition karke spawn kar dunga.

@@ -1,0 +1,14 @@
+Arrey bhai, screenshot dekha maine, sahi bol raha tha tu. Mobile pe tap karne par content properly nahi khul raha tha, upar wala expand ho jata tha. Ye real glitch tha, maine fix kar diya.
+
+Kya kiya fix:
+Pehla - sidebar ke nav items pehle <a href> the, unko proper <button> banaya. Ab tap friendly hain, finger se aaram se dabenge.
+Doosra - menu button clean toggle karta hai, upar expand wala glitch nahi aayega.
+Teesra - mobile pe jab koi bhi nav tap karega, sidebar automatically close ho jayega. Aur jo black overlay aata hai uspe tap karne se bhi close ho jayega.
+Chautha - header chhoti kar di, close button alag se diya mobile pe.
+Panchva - animation smooth ho gaya, tap highlight remove kiya taaki phone pe clean lage.
+
+Test bhi kiya - mobile view on, Agents tap kiya, page load hua, 0 console errors. Sab smooth.
+
+Ab client irritate nahi hoga, sab buttons ache se tap honge. Push bhi kar diya.
+
+Bol aage kya karna hai.

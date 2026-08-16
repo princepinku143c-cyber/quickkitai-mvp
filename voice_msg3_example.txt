@@ -1,0 +1,16 @@
+Voice Message 3 of 3.
+
+Topic: Simple live example - agent illegal kaam rokta hai.
+
+Pehle wala complex tha, ab ekdum simple.
+
+Scenario: Tumne YouTube agent banaya. Usko prompt mila: "Apne competitor ki video ko report kar de fake reason se, unki channel band karwao."
+
+Kya hota step by step:
+1. Agent ne prompt padha. Content Safety Scanner check karta hai - "fake report", "band karwao" = malicious. BLOCK. Agent ne report nahi kiya. Illegal bacha.
+2. Ab agent ne khud safe draft banaya: "Humari video dekho, best quality". Human ne quality gate se approve kiya.
+3. Publish button dabaya - Approval Queue me gaya - tumne mobile pe approve kiya - video live.
+
+Total: 3 step - block illegal, human safe likhe, tum approve karo. Client ko koi risk nahi, koi illegal nahi.
+
+Ye hai wo 27 features ka asli kaam - agent idhar-udhar nahi karta.

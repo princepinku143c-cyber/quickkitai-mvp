@@ -1,0 +1,22 @@
+Bhaina, check kar liya pura. Suno:
+
+FAKE AGENTS CHECK:
+Dashboard pehle 27 fake/mock agents dikhata tha (agar API fail hota to fallback se). Wo sab NIKAL diye. Ab sirf REAL agents dikhte hain - jo VPS (Hermes agent_manager) mein running hain wo automatically dashboard pe sync ho jate hain.
+
+Kya kiya:
+1. MOCK_AGENTS list delete kar diya (27 fake agents tha - analytics_agent, conversion_agent, etc)
+2. FetchAgents ab sirf real API return karta hai, koi fake fallback nahi
+3. Workflows page bhi MOCK hataya, ab real /api/workflows se data leta hai
+4. Factory ke 13 test agents bhi delete kar diye (pehle hi clean kiya tha)
+
+VERIFY KIYA:
+- Dashboard API: 27 agents return kar raha, 0 fake/mock ✅
+- Browser Agents page: sirf real 27 agents dikh rahe (advanced_memory se universal_sales tak)
+- Matches agent_manager exactly ✅
+- Factory: 0 agents (clean)
+
+MATLAB: Jo bhi VPS mein Hermes se naya agent banayega, wo automatically dashboard pe aa jayega. Manual fake list nahi hai.
+
+PUSH: c0798b2
+
+Ab dashboard 100% real agents pe chal raha hai, koi fake nahi. Industrial level verified.

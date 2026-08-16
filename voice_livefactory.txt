@@ -1,0 +1,27 @@
+Bhaibhai, dashboard se kya kar sakte ho + live try kiya.
+
+DASHBOARD SE KYA KAR SAKTE HO:
+- 27 agents dekhna, Start/Stop, biodata, MCP status
+- Agent Factory: 1 line prompt -> agent ban jaye (auto-skill + file + register)
+- AI Chat se /new agent banao
+- Permissions grant/revoke
+- Tasks, CRM (Twenty), Workflows (n8n)
+- Memory % retention dekhna
+- Audit logs (blocked red)
+- Safety Rules (27 enforced)
+- Onboarding agreement sign
+- Analytics, System health
+
+LIVE TRY KIYA (abhi):
+- Agent Factory se "linkedin_growth" banaya
+- Auto-skills assign hue: memory, planning, research, email_generation, lead_scoring, demo_build
+- Bug mila: factory agent restart pe gayab ho raha tha + module 'custom' invalid tha
+- Fix kiya: custom defs file mein save + restart pe load, module auto-derive
+- Verify: restart ke baad bhi agent persisted, importable:True
+- Browser me Agents page par linkedin_growth card dikh raha (healthy 100%)
+
+Proof screenshot bhej raha.
+
+Backup + push done (3b78f6b).
+
+Dashboard fully live + factory working end-to-end.

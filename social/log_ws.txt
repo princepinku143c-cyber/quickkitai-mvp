@@ -1,0 +1,5 @@
+WebSocket server settings:
+  - Listen on :6081
+  - Web server. Web root: /opt/data/quickkitai_mvp/social/vnc_local/usr/share/novnc
+  - No SSL/TLS support (no cert file)
+  - proxying from :6081 to 127.0.0.1:5900

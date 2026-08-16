@@ -1,0 +1,629 @@
+{
+  "tasks": [
+    {
+      "id": "task-1784431043-23028",
+      "event_type": "lead.created",
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "priority": "high",
+      "description": "New lead created \u2014 trigger sales agent for outreach",
+      "status": "pending",
+      "record": {
+        "id": "lead-123",
+        "name": "Acme Corp",
+        "email": "info@acme.com"
+      },
+      "created_at": "2026-07-19T03:17:23+00:00"
+    },
+    {
+      "id": "task-1784431043-23051",
+      "event_type": "deal.stage.updated",
+      "agent": "intel",
+      "task_type": "deal_analysis",
+      "priority": "high",
+      "description": "Deal stage changed \u2014 trigger intel agent for analysis",
+      "status": "pending",
+      "record": {
+        "id": "deal-456",
+        "stage": "qualified",
+        "amount": 50000
+      },
+      "created_at": "2026-07-19T03:17:23+00:00"
+    },
+    {
+      "id": "task-1784431043-23074",
+      "event_type": "followup.due",
+      "agent": "ops",
+      "task_type": "followup_task",
+      "priority": "urgent",
+      "description": "Follow-up due \u2014 trigger ops agent for scheduling",
+      "status": "pending",
+      "record": {
+        "id": "task-789",
+        "due_date": "2026-07-20",
+        "assigned_to": "sales"
+      },
+      "created_at": "2026-07-19T03:17:23+00:00"
+    },
+    {
+      "id": "task-1784431046-23140",
+      "event_type": "lead.created",
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "priority": "high",
+      "description": "New lead created \u2014 trigger sales agent for outreach",
+      "status": "pending",
+      "record": {
+        "id": "lead-123",
+        "name": "Acme Corp",
+        "email": "info@acme.com"
+      },
+      "created_at": "2026-07-19T03:17:26+00:00"
+    },
+    {
+      "id": "task-1784431046-23163",
+      "event_type": "deal.stage.updated",
+      "agent": "intel",
+      "task_type": "deal_analysis",
+      "priority": "high",
+      "description": "Deal stage changed \u2014 trigger intel agent for analysis",
+      "status": "pending",
+      "record": {
+        "id": "deal-456",
+        "stage": "qualified",
+        "amount": 50000
+      },
+      "created_at": "2026-07-19T03:17:26+00:00"
+    },
+    {
+      "id": "task-1784431046-23188",
+      "event_type": "followup.due",
+      "agent": "ops",
+      "task_type": "followup_task",
+      "priority": "urgent",
+      "description": "Follow-up due \u2014 trigger ops agent for scheduling",
+      "status": "pending",
+      "record": {
+        "id": "task-789",
+        "due_date": "2026-07-20",
+        "assigned_to": "sales"
+      },
+      "created_at": "2026-07-19T03:17:26+00:00"
+    },
+    {
+      "id": "task-1784432173-24744",
+      "event_type": "lead.created",
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "priority": "high",
+      "description": "New lead created \u2014 trigger sales agent for outreach",
+      "status": "pending",
+      "record": {
+        "id": "test-1"
+      },
+      "created_at": "2026-07-19T03:36:13+00:00"
+    },
+    {
+      "id": "task-1784432179-24775",
+      "event_type": "lead.created",
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "priority": "high",
+      "description": "New lead created \u2014 trigger sales agent for outreach",
+      "status": "pending",
+      "record": {
+        "id": "test-2",
+        "name": "Tunnel Test"
+      },
+      "created_at": "2026-07-19T03:36:19+00:00"
+    },
+    {
+      "id": "task-1784432891-24979",
+      "event_type": "lead.created",
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "priority": "high",
+      "description": "New lead created \u2014 trigger sales agent for outreach",
+      "status": "pending",
+      "record": {
+        "id": "live-test-1",
+        "name": "Rahul Sharma",
+        "email": "rahul@example.com",
+        "company": "Tech Solutions",
+        "phone": "+91-9876543210"
+      },
+      "created_at": "2026-07-19T03:48:11+00:00"
+    },
+    {
+      "id": "task-1784432892-25010",
+      "event_type": "deal.stage.updated",
+      "agent": "intel",
+      "task_type": "deal_analysis",
+      "priority": "high",
+      "description": "Deal stage changed \u2014 trigger intel agent for analysis",
+      "status": "pending",
+      "record": {
+        "id": "deal-001",
+        "name": "Enterprise Deal - Tech Solutions",
+        "amount": 500000,
+        "stage": "proposal",
+        "previous_stage": "meeting"
+      },
+      "created_at": "2026-07-19T03:48:12+00:00"
+    },
+    {
+      "id": "task-1784432893-25041",
+      "event_type": "followup.due",
+      "agent": "ops",
+      "task_type": "followup_task",
+      "priority": "urgent",
+      "description": "Follow-up due \u2014 trigger ops agent for scheduling",
+      "status": "pending",
+      "record": {
+        "id": "followup-001",
+        "lead_id": "live-test-1",
+        "task": "Call Rahul for proposal discussion",
+        "due_date": "2026-07-19T10:00:00Z"
+      },
+      "created_at": "2026-07-19T03:48:13+00:00"
+    },
+    {
+      "id": "task-1784437252-25995",
+      "event_type": "lead.created",
+      "agent": "sales",
+      "task_type": "lead_outreach",
+      "priority": "high",
+      "description": "New lead created \u2014 trigger sales agent for outreach",
+      "status": "in_progress",
+      "record": {
+        "id": "full-pipeline-test",
+        "name": "Full Pipeline Test",
+        "email": "pipeline@test.com",
+        "company": "PipelineCorp"
+      },
+      "created_at": "2026-07-19T05:00:51+00:00",
+      "agent_action": "lead_outreach_generated",
+      "action_time": "2026-07-19T05:00:52.249411+00:00"
+    },
+    {
+      "id": "cc7764db",
+      "event": "lead.created",
+      "record_id": "level2-lead-001",
+      "status": "failed",
+      "created_at": "2026-07-19T05:20:44.491141+00:00",
+      "result": {
+        "success": false,
+        "error": "Traceback (most recent call last):\n  File \"/opt/data/quickkitai_mvp/agents/sales_agent.py\", line 24, in <module>\n    from agents.base_agent import BaseAgent\nModuleNotFoundError: No module named 'agents'"
+      }
+    },
+    {
+      "id": "49204f9f",
+      "event": "deal.stage.updated",
+      "record_id": "level2-deal-001",
+      "status": "failed",
+      "created_at": "2026-07-19T05:20:44.519531+00:00",
+      "result": {
+        "success": false,
+        "error": "Traceback (most recent call last):\n  File \"/opt/data/quickkitai_mvp/agents/intel_agent.py\", line 23, in <module>\n    from agents.base_agent import BaseAgent\nModuleNotFoundError: No module named 'agents'"
+      }
+    },
+    {
+      "id": "a340d2c7",
+      "event": "lead.created",
+      "record_id": "l2-test-lead-001",
+      "status": "completed",
+      "created_at": "2026-07-19T05:21:10.511620+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "l2-test-lead-001",
+        "lead_name": "Priya Sharma",
+        "message_preview": "Hi Priya Sharma,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered a",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "c25beae6",
+      "event": "deal.stage.updated",
+      "record_id": "l2-test-deal-001",
+      "status": "completed",
+      "created_at": "2026-07-19T05:21:10.590479+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "deal_analysis_complete",
+        "deal_id": "l2-test-deal-001",
+        "deal_name": "AI Platform Deal",
+        "stage": "PROPOSAL",
+        "previous_stage": "MEETING",
+        "amount": 1200000,
+        "probability": 0.6,
+        "insights": [
+          "\u2705 Positive progression: MEETING \u2192 PROPOSAL",
+          "\ud83d\udcb0 High-value deal: \u20b91,200,000 (140% above average)",
+          "\ud83d\udccb Advanced (Proposal) \u2014 60% probability"
+        ],
+        "risks": [],
+        "recommendations": [
+          "Customize proposal, address objections"
+        ],
+        "insight_summary": "\u2705 Positive progression: MEETING \u2192 PROPOSAL | \ud83d\udcb0 High-value deal: \u20b91,200,000 (140% above average) | \ud83d\udccb Advanced (Proposal) \u2014 60% probability"
+      }
+    },
+    {
+      "id": "7aa6a026",
+      "event": "followup.due",
+      "record_id": "l2-test-lead-001",
+      "status": "completed",
+      "created_at": "2026-07-19T05:21:10.668549+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "followup_processed",
+        "lead_id": "l2-test-lead-001",
+        "lead_name": "Priya Sharma",
+        "task": "Demo follow-up",
+        "urgency": "\ud83d\udfe1 Due within 24 hours",
+        "urgency_level": 2,
+        "reminder_sent": true,
+        "followup_summary": "\ud83e\udd16 [Ops Agent Auto] Follow-up Action\n\n**Lead:** Priya Sharma\n**Task:** Demo follow-up\n**Due:** 2026-07-19T15:00:00Z\n**Urgency:** \ud83d\udfe1 Due within 24 hours\n\n**Reminder:**\n\u23f0 Reminder: Follow-up due soon with Priya Sharma\n\nTask: Demo follow-up\nDue: 9 hours\n\nPrepare talking points and reach out.",
+        "total_followups_handled": 2
+      }
+    },
+    {
+      "id": "795d0e61",
+      "event": "lead.created",
+      "record_id": "adv-mem-lead-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:26:08.510591+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "adv-mem-lead-1",
+        "lead_name": "Ananya Gupta",
+        "message_preview": "Hi Ananya Gupta,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered a",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "bf9454b5",
+      "event": "deal.stage.updated",
+      "record_id": "adv-mem-deal-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:26:08.591520+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "deal_analysis_complete",
+        "deal_id": "adv-mem-deal-1",
+        "deal_name": "Cloud Platform",
+        "stage": "PROPOSAL",
+        "previous_stage": "MEETING",
+        "amount": 800000,
+        "probability": 0.6,
+        "insights": [
+          "\u2705 Positive progression: MEETING \u2192 PROPOSAL",
+          "\ud83d\udcca Average deal: \u20b9800,000",
+          "\ud83d\udccb Advanced (Proposal) \u2014 60% probability"
+        ],
+        "risks": [],
+        "recommendations": [
+          "Customize proposal, address objections"
+        ],
+        "insight_summary": "\u2705 Positive progression: MEETING \u2192 PROPOSAL | \ud83d\udcca Average deal: \u20b9800,000 | \ud83d\udccb Advanced (Proposal) \u2014 60% probability"
+      }
+    },
+    {
+      "id": "68fa404e",
+      "event": "followup.due",
+      "record_id": "adv-mem-lead-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:26:08.671862+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "followup_processed",
+        "lead_id": "adv-mem-lead-1",
+        "lead_name": "Ananya Gupta",
+        "task": "Demo call",
+        "urgency": "\ud83d\udfe2 Due in 1 day(s)",
+        "urgency_level": 1,
+        "reminder_sent": true,
+        "followup_summary": "\ud83e\udd16 [Ops Agent Auto] Follow-up Action\n\n**Lead:** Ananya Gupta\n**Task:** Demo call\n**Due:** 2026-07-20T15:00:00Z\n**Urgency:** \ud83d\udfe2 Due in 1 day(s)\n\n**Reminder:**\n\ud83d\udcc5 Scheduled follow-up with Ananya Gupta\n\nTask: Demo call\nDue: \ud83d\udfe2 Due in 1 day(s)\n\nPlan your approach and gather relevant context before reaching out.",
+        "total_followups_handled": 3
+      }
+    },
+    {
+      "id": "00653b00",
+      "event": "lead.created",
+      "record_id": "l4-test-lead-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:29:08.785611+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "l4-test-lead-1",
+        "lead_name": "Rohit Verma",
+        "message_preview": "Hi Rohit Verma,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered ag",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "a39e6f9a",
+      "event": "deal.stage.updated",
+      "record_id": "l4-test-deal-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:29:08.966136+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "deal_analysis_complete",
+        "deal_id": "l4-test-deal-1",
+        "deal_name": "AI Platform Deal",
+        "stage": "NEGOTIATION",
+        "previous_stage": "PROPOSAL",
+        "amount": 2500000,
+        "probability": 0.8,
+        "insights": [
+          "\u2705 Positive progression: PROPOSAL \u2192 NEGOTIATION",
+          "\ud83d\udcb0 High-value deal: \u20b92,500,000 (200% above average)",
+          "\ud83c\udfaf Closing stage (Negotiation) \u2014 80% probability"
+        ],
+        "risks": [],
+        "recommendations": [
+          "Prepare contract, follow up urgently"
+        ],
+        "insight_summary": "\u2705 Positive progression: PROPOSAL \u2192 NEGOTIATION | \ud83d\udcb0 High-value deal: \u20b92,500,000 (200% above average) | \ud83c\udfaf Closing stage (Negotiation) \u2014 80% probability"
+      }
+    },
+    {
+      "id": "9708d057",
+      "event": "followup.due",
+      "record_id": "l4-test-lead-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:29:09.142950+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "followup_processed",
+        "lead_id": "l4-test-lead-1",
+        "lead_name": "Rohit Verma",
+        "task": "Contract negotiation",
+        "urgency": "\ud83d\udfe2 Due in 1 day(s)",
+        "urgency_level": 1,
+        "reminder_sent": true,
+        "followup_summary": "\ud83e\udd16 [Ops Agent Auto] Follow-up Action\n\n**Lead:** Rohit Verma\n**Task:** Contract negotiation\n**Due:** 2026-07-20T10:00:00Z\n**Urgency:** \ud83d\udfe2 Due in 1 day(s)\n\n**Reminder:**\n\ud83d\udcc5 Scheduled follow-up with Rohit Verma\n\nTask: Contract negotiation\nDue: \ud83d\udfe2 Due in 1 day(s)\n\nPlan your approach and gather relevant context before reaching out.",
+        "total_followups_handled": 4
+      }
+    },
+    {
+      "id": "99ee085b",
+      "event": "lead.created",
+      "record_id": "t-lead-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:37:15.178560+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-lead-1",
+        "lead_name": "Priya Sharma",
+        "message_preview": "Hi Priya Sharma,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered a",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "4775dab3",
+      "event": "deal.stage.updated",
+      "record_id": "t-deal-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:37:15.361429+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "deal_analysis_complete",
+        "deal_id": "t-deal-1",
+        "deal_name": "AI Platform",
+        "stage": "NEGOTIATION",
+        "previous_stage": "PROPOSAL",
+        "amount": 1500000,
+        "probability": 0.8,
+        "insights": [
+          "\u2705 Positive progression: PROPOSAL \u2192 NEGOTIATION",
+          "\ud83d\udcca Average deal: \u20b91,500,000",
+          "\ud83c\udfaf Closing stage (Negotiation) \u2014 80% probability"
+        ],
+        "risks": [],
+        "recommendations": [
+          "Prepare contract, follow up urgently"
+        ],
+        "insight_summary": "\u2705 Positive progression: PROPOSAL \u2192 NEGOTIATION | \ud83d\udcca Average deal: \u20b91,500,000 | \ud83c\udfaf Closing stage (Negotiation) \u2014 80% probability"
+      }
+    },
+    {
+      "id": "4ed8f56c",
+      "event": "followup.due",
+      "record_id": "t-lead-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:37:15.543074+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "followup_processed",
+        "lead_id": "t-lead-1",
+        "lead_name": "Priya Sharma",
+        "task": "Demo call",
+        "urgency": "\ud83d\udfe2 Due in 1 day(s)",
+        "urgency_level": 1,
+        "reminder_sent": true,
+        "followup_summary": "\ud83e\udd16 [Ops Agent Auto] Follow-up Action\n\n**Lead:** Priya Sharma\n**Task:** Demo call\n**Due:** 2026-07-20T10:00:00Z\n**Urgency:** \ud83d\udfe2 Due in 1 day(s)\n\n**Reminder:**\n\ud83d\udcc5 Scheduled follow-up with Priya Sharma\n\nTask: Demo call\nDue: \ud83d\udfe2 Due in 1 day(s)\n\nPlan your approach and gather relevant context before reaching out.",
+        "total_followups_handled": 5
+      }
+    },
+    {
+      "id": "5e6eeee6",
+      "event": "lead.created",
+      "record_id": "t-sec-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:41:55.160401+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-sec-1",
+        "lead_name": "Test",
+        "message_preview": "Hi Test,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent sys",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "cdbbdb42",
+      "event": "deal.stage.updated",
+      "record_id": "t-sec-2",
+      "status": "completed",
+      "created_at": "2026-07-19T05:41:55.330972+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "deal_analysis_complete",
+        "deal_id": "t-sec-2",
+        "deal_name": "Deal",
+        "stage": "",
+        "previous_stage": "",
+        "amount": 0,
+        "probability": 0.5,
+        "insights": [
+          "\ud83d\udccb Advanced (None) \u2014 50% probability"
+        ],
+        "risks": [],
+        "recommendations": [
+          "Customize proposal, address objections"
+        ],
+        "insight_summary": "\ud83d\udccb Advanced (None) \u2014 50% probability"
+      }
+    },
+    {
+      "id": "43623257",
+      "event": "lead.created",
+      "record_id": "t-l9-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:44:02.547878+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-l9-1",
+        "lead_name": "L9 Test",
+        "message_preview": "Hi L9 Test,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent ",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "360de253",
+      "event": "lead.created",
+      "record_id": "t-l9-3",
+      "status": "completed",
+      "created_at": "2026-07-19T05:44:02.750028+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-l9-3",
+        "lead_name": "Recovered Test",
+        "message_preview": "Hi Recovered Test,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "82dd3cc8",
+      "event": "lead.created",
+      "record_id": "t-learn-0",
+      "status": "completed",
+      "created_at": "2026-07-19T05:45:21.821205+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-learn-0",
+        "lead_name": "Learn Test 0",
+        "message_preview": "Hi Learn Test 0,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered a",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "3437755e",
+      "event": "lead.created",
+      "record_id": "t-learn-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:45:22.018279+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-learn-1",
+        "lead_name": "Learn Test 1",
+        "message_preview": "Hi Learn Test 1,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered a",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "814cb6bf",
+      "event": "lead.created",
+      "record_id": "t-learn-2",
+      "status": "completed",
+      "created_at": "2026-07-19T05:45:22.206480+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-learn-2",
+        "lead_name": "Learn Test 2",
+        "message_preview": "Hi Learn Test 2,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered a",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "286e7bcd",
+      "event": "deal.stage.updated",
+      "record_id": "t-learn-deal",
+      "status": "completed",
+      "created_at": "2026-07-19T05:45:22.381358+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "deal_analysis_complete",
+        "deal_id": "t-learn-deal",
+        "deal_name": "Learn Deal",
+        "stage": "NEGOTIATION",
+        "previous_stage": "",
+        "amount": 500000,
+        "probability": 0.8,
+        "insights": [
+          "\ud83d\udcc9 Small deal: \u20b9500,000 (62% below average)",
+          "\ud83c\udfaf Closing stage (Negotiation) \u2014 80% probability"
+        ],
+        "risks": [],
+        "recommendations": [
+          "Prepare contract, follow up urgently"
+        ],
+        "insight_summary": "\ud83d\udcc9 Small deal: \u20b9500,000 (62% below average) | \ud83c\udfaf Closing stage (Negotiation) \u2014 80% probability"
+      }
+    },
+    {
+      "id": "4b259113",
+      "event": "lead.created",
+      "record_id": "t-e2-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:59:19.339042+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-e2-1",
+        "lead_name": "Test",
+        "message_preview": "Hi Test,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent sys",
+        "outreach_ready": true
+      }
+    },
+    {
+      "id": "941ee34e",
+      "event": "lead.created",
+      "record_id": "t-e2-1",
+      "status": "completed",
+      "created_at": "2026-07-19T05:59:51.742032+00:00",
+      "result": {
+        "success": true,
+        "action_taken": "lead_outreach_generated",
+        "lead_id": "t-e2-1",
+        "lead_name": "Test",
+        "message_preview": "Hi Test,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent sys",
+        "outreach_ready": true
+      }
+    }
+  ],
+  "last_updated": "2026-07-19T05:59:51.742048+00:00",
+  "total_tasks": 1,
+  "total_events": 24
+}

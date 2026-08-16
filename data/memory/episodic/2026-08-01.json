@@ -1,0 +1,323 @@
+[
+  {
+    "id": "39e79156-83e",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:16:30.992314+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:16:30.992350+00:00",
+    "last_accessed": "2026-08-01T05:16:30.992350+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "8162c312-205",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:17:16.177532+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:17:16.177540+00:00",
+    "last_accessed": "2026-08-01T05:17:16.177540+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "f0eae0c8-ab1",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:17:59.856764+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:17:59.856773+00:00",
+    "last_accessed": "2026-08-01T05:17:59.856773+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "a50377c7-69c",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:18:09.978073+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:18:09.978093+00:00",
+    "last_accessed": "2026-08-01T05:18:09.978093+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "e18fa341-44c",
+    "type": "episodic",
+    "content": {
+      "event_type": "deal.stage.updated",
+      "timestamp": "2026-08-01T05:19:20.151569+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:19:20.151581+00:00",
+    "last_accessed": "2026-08-01T05:19:20.151581+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "941e27e3-687",
+    "type": "episodic",
+    "content": {
+      "event_type": "followup.due",
+      "timestamp": "2026-08-01T05:19:20.249906+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:19:20.249914+00:00",
+    "last_accessed": "2026-08-01T05:19:20.249914+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "fa16bee1-d6b",
+    "type": "episodic",
+    "content": {
+      "event_type": "plan.create",
+      "timestamp": "2026-08-01T05:19:20.269452+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:19:20.269458+00:00",
+    "last_accessed": "2026-08-01T05:19:20.269458+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "d26bb270-ee3",
+    "type": "episodic",
+    "content": {
+      "event_type": "plan_created",
+      "timestamp": "2026-08-01T05:19:20.272938+00:00",
+      "plan_id": "plan-8c737f00",
+      "goal": "",
+      "type": "custom",
+      "subtasks": 0
+    },
+    "importance": 0.8,
+    "created_at": "2026-08-01T05:19:20.272957+00:00",
+    "last_accessed": "2026-08-01T05:19:20.272957+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "b7e31cc1-67f",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:19:20.316265+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:19:20.316272+00:00",
+    "last_accessed": "2026-08-01T05:19:20.316272+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "ee0f5246-f7a",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:19:47.296700+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:19:47.296711+00:00",
+    "last_accessed": "2026-08-01T05:19:47.296711+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "bd2774ea-43b",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:20:59.196342+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:20:59.196350+00:00",
+    "last_accessed": "2026-08-01T05:20:59.196350+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "2c114a5a-d19",
+    "type": "episodic",
+    "content": {
+      "event_type": "deal.stage.updated",
+      "timestamp": "2026-08-01T05:21:07.029593+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:21:07.029601+00:00",
+    "last_accessed": "2026-08-01T05:21:07.029601+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "0b5403d4-bf3",
+    "type": "episodic",
+    "content": {
+      "event_type": "followup.due",
+      "timestamp": "2026-08-01T05:21:07.121954+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:21:07.121963+00:00",
+    "last_accessed": "2026-08-01T05:21:07.121963+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "399dd51f-813",
+    "type": "episodic",
+    "content": {
+      "event_type": "plan.create",
+      "timestamp": "2026-08-01T05:21:07.143590+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:21:07.143597+00:00",
+    "last_accessed": "2026-08-01T05:21:07.143597+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "10fd3aee-955",
+    "type": "episodic",
+    "content": {
+      "event_type": "plan_created",
+      "timestamp": "2026-08-01T05:21:07.147309+00:00",
+      "plan_id": "plan-82f911a5",
+      "goal": "",
+      "type": "custom",
+      "subtasks": 0
+    },
+    "importance": 0.8,
+    "created_at": "2026-08-01T05:21:07.147331+00:00",
+    "last_accessed": "2026-08-01T05:21:07.147331+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "7ca58e9c-ce9",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:21:07.192713+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:21:07.192736+00:00",
+    "last_accessed": "2026-08-01T05:21:07.192736+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "f8573887-132",
+    "type": "episodic",
+    "content": {
+      "event_type": "deal.stage.updated",
+      "timestamp": "2026-08-01T05:22:36.769223+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:22:36.769230+00:00",
+    "last_accessed": "2026-08-01T05:22:36.769230+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "f2fba1f3-a25",
+    "type": "episodic",
+    "content": {
+      "event_type": "followup.due",
+      "timestamp": "2026-08-01T05:22:36.831272+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:22:36.831291+00:00",
+    "last_accessed": "2026-08-01T05:22:36.831291+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "838d0d4a-d64",
+    "type": "episodic",
+    "content": {
+      "event_type": "plan.create",
+      "timestamp": "2026-08-01T05:22:36.849507+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:22:36.849512+00:00",
+    "last_accessed": "2026-08-01T05:22:36.849512+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "f3db2655-eab",
+    "type": "episodic",
+    "content": {
+      "event_type": "plan_created",
+      "timestamp": "2026-08-01T05:22:36.853319+00:00",
+      "plan_id": "plan-2e077841",
+      "goal": "",
+      "type": "custom",
+      "subtasks": 0
+    },
+    "importance": 0.8,
+    "created_at": "2026-08-01T05:22:36.853334+00:00",
+    "last_accessed": "2026-08-01T05:22:36.853334+00:00",
+    "access_count": 0,
+    "tags": []
+  },
+  {
+    "id": "36fba2ad-22f",
+    "type": "episodic",
+    "content": {
+      "event_type": "lead.created",
+      "timestamp": "2026-08-01T05:22:36.895983+00:00",
+      "task_id": "test_1",
+      "record_summary": {}
+    },
+    "importance": 0.5,
+    "created_at": "2026-08-01T05:22:36.895998+00:00",
+    "last_accessed": "2026-08-01T05:22:36.895998+00:00",
+    "access_count": 0,
+    "tags": []
+  }
+]

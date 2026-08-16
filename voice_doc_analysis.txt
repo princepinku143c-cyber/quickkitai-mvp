@@ -1,0 +1,43 @@
+Bhaibhai, document padh liya pura - 39717 characters ka hai. Ye "Hermes Client Safety Policy" hai - client ke liye safe rules.
+
+DOCUMENT MEIN KYA HAI:
+20 sections hain + SOP checklist + Hostinger setup.
+- Purpose: risk kam, illegal na ho, loss na ho
+- Core Rules: sirf approved kaam, delete/overwrite/payment bina approval ke nahi
+- Scope: allowed/forbidden/approval fix karo
+- Access: har client alag VPS, alag keys
+- Approval Matrix: auto / approval / DOUBLE approval (destructive, costly, legal)
+- Backup Rule: har change se pehle backup + rollback
+- Cost Control: API credit limit, budget
+- Quality: human review before publish
+- Communication: "draft/suggest" bolo, "final/published" mat bolo
+- Emergency Stop: galat action/cost/leak to pause + rotate
+- Audit Log: har cheez log
+- Monthly Review: har month check
+
+KAL KI BAAT VS YE DOC:
+Kal humne technical build kiya - YouTube agent, demo agent, start/stop, MCP, memory %, auto-skills. Ye document governance/policy layer hai - jo humne abhi tak nahi banaya. Gap hai: approval gating, cost limit, audit log, emergency stop nahi hai (sirf on/off switch hai).
+
+HUM KYA IMPLEMENT KAR SAKTE HAIN (real code):
+
+Tier 1 (easy, high value):
+1. Approval Matrix - agent detail mein "Requires Approval" toggle + dangerous actions confirm
+2. Emergency Stop - jo start/stop banaya hai usme "Kill+Rotate" mode
+3. Audit Log - har agent action save + dashboard log panel
+4. Backup Rule - deploy se pehle auto backup (hum already karte hain)
+
+Tier 2 (medium):
+5. Cost Control - per-agent API credit counter, limit cross to auto-pause
+6. Scope Rule - agent create time "Allowed tasks" field
+7. Quality - publish actions "Human Review Pending" state
+8. Content Safety - pre-publish scan, block unsafe
+
+Tier 3 (full policy engine):
+9. SOP Enforcement - central policy store, har agent check
+10. Double Approval - destructive task 2 admin approve
+11. Monthly Review - cron job audit report Telegram bheje
+12. Access Control - per-client VPS isolation (multi-client JWT hai, extend)
+
+Mera suggest: Tier 1 + 2 pehle karo - document ke 60% rules cover ho jayenge real code mein.
+
+Batao start karun ya koi specific rule priority de?

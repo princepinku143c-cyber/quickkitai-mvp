@@ -1,0 +1,19 @@
+[Unit]
+Description=QuickKitAI Twenty CRM Webhook Receiver
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/data/quickkitai_mvp
+Environment=PYTHONUNBUFFERED=1
+Environment=WEBHOOK_HOST=0.0.0.0
+Environment=WEBHOOK_PORT=9000
+ExecStart=/usr/bin/python3 /opt/data/quickkitai_mvp/webhook_receiver.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/data/quickkitai_mvp/logs/webhook.log
+StandardError=append:/opt/data/quickkitai_mvp/logs/webhook.log
+
+[Install]
+WantedBy=multi-user.target
