@@ -1,0 +1,89 @@
+[
+  {
+    "id": "aa9fa3d9",
+    "agent": "sales",
+    "event_type": "lead.created",
+    "record": {
+      "lead_id": "LEAD_001",
+      "source": "web",
+      "slow": true
+    },
+    "priority": 1,
+    "status": "queued",
+    "created_at": "2026-08-01T17:24:41.441769+00:00",
+    "available_at": "2026-08-01T17:24:41.441769+00:00",
+    "retry_count": 0,
+    "max_retries": 3,
+    "errors": [],
+    "depends_on": []
+  },
+  {
+    "id": "b3120322",
+    "agent": "sales",
+    "event_type": "lead.created",
+    "record": {
+      "lead_id": "LEAD_002",
+      "source": "ref",
+      "slow": false
+    },
+    "priority": 1,
+    "status": "queued",
+    "created_at": "2026-08-01T17:24:41.442195+00:00",
+    "available_at": "2026-08-01T17:24:41.442195+00:00",
+    "retry_count": 0,
+    "max_retries": 3,
+    "errors": [],
+    "depends_on": []
+  },
+  {
+    "id": "c8407f24",
+    "agent": "marketing",
+    "event_type": "campaign.create",
+    "record": {
+      "type": "launch",
+      "slow": true
+    },
+    "priority": 1,
+    "status": "queued",
+    "created_at": "2026-08-01T17:24:41.442342+00:00",
+    "available_at": "2026-08-01T17:24:41.442342+00:00",
+    "retry_count": 0,
+    "max_retries": 3,
+    "errors": [],
+    "depends_on": []
+  },
+  {
+    "id": "bb325968",
+    "agent": "lead_intake",
+    "event_type": "lead.raw",
+    "record": {
+      "name": "Test Lead",
+      "slow": false
+    },
+    "priority": 1,
+    "status": "queued",
+    "created_at": "2026-08-01T17:24:41.442461+00:00",
+    "available_at": "2026-08-01T17:24:41.442461+00:00",
+    "retry_count": 0,
+    "max_retries": 3,
+    "errors": [],
+    "depends_on": []
+  },
+  {
+    "id": "bd97b3ea",
+    "agent": "property_valuation",
+    "event_type": "property.value",
+    "record": {
+      "property_id": "PROP_001",
+      "slow": true
+    },
+    "priority": 1,
+    "status": "queued",
+    "created_at": "2026-08-01T17:24:41.442574+00:00",
+    "available_at": "2026-08-01T17:24:41.442574+00:00",
+    "retry_count": 0,
+    "max_retries": 3,
+    "errors": [],
+    "depends_on": []
+  }
+]

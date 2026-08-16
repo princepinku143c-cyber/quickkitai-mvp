@@ -4,9 +4,9 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
-venv/
 .venv/
-.venv-*
+.venv-*/
+venv/
 env/
 *.egg-info/
 dist/
@@ -14,49 +14,85 @@ build/
 
 # Node
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# Build outputs
 dashboard-react-deploy/
-repo_golden/dist/
-*.log
 
 # IDE
 .vscode/
 .idea/
 *.swp
-*.swo
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Secrets
+# Secrets / Credentials
 .env
 .env.*
 *.pem
 *.key
-*.crt
-credentials.json
-vault/
+*auth*.json
+*tunnel*creds*
+*tunnel*token*
+dash_tunnel*
+vnc_tunnel*
+cloudflared_vnc_creds.json
+social/cdp_profile/
 
-# Backups
-backup_*/
-*.backup
+# Media (keep only docs/ references)
+*.ogg
+*.mp3
+*.mp4
+*.wav
+*.flac
+*.avi
+*.mov
+*.wmv
+*.mkv
 
-# PM2
-.pm2/
+# Images (only docs allowed, generated junk excluded)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.ico
+!docs/**/*.png
+!docs/**/*.jpg
 
-# Cloudflare
-.cloudflared/
+# Runtime data (databases, logs, cache)
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+audio_cache/
+social/
+content/
+audit_logs/
+memory_store/
+reports/
+prompts/
+generated_media/
+backups/
+*.lock
 
-# Data files (large)
-data/*.db
-data/*.json
+# Dashboard build
+dashboard-react/
+dashboard-www/
+repo_golden/
+dashboard-react-golden-build/
 
-# Cache
-*.cache
-.cache/
+# Misc junk
+smart_skills/
+agents_adk/
+core
+cross_agent/
+*.sh
+
+# Keep these
+!.gitignore
+!README.md
+!*_README.md
+!QUICKKITAI_COMPLETE_SYSTEM_DOCUMENTATION.md
+!requirements.txt

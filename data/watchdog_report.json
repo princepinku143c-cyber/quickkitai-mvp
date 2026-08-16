@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-08-06T12:00:25.997198",
+  "agentmgr": {
+    "ok": true,
+    "total": 34,
+    "healthy": 34
+  },
+  "dashboard_local": {
+    "ok": true,
+    "code": 200
+  },
+  "dashboard_public": {
+    "ok": true,
+    "code": 200
+  },
+  "crm": {
+    "ok": true,
+    "code": 200
+  },
+  "n8n": {
+    "ok": true,
+    "code": 200
+  },
+  "alerts": []
+}

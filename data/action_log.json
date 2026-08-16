@@ -1,0 +1,976 @@
+[
+  {
+    "timestamp": "2026-07-19T05:00:19.219320+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 0,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-rahul",
+      "name": "Rahul Sharma",
+      "email": "rahul@acme.com",
+      "company": "Acme Corp",
+      "phone": "+91-9876543210"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:00:20.340071+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "amount": 500000,
+      "stage": "PROPOSAL"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:00:21.431135+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 0,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Rahul Sharma"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:00:52.249116+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 33,
+    "task_id": "task-1784437252-25995",
+    "record_summary": {
+      "id": "full-pipeline-test",
+      "name": "Full Pipeline Test",
+      "email": "pipeline@test.com",
+      "company": "PipelineCorp"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:20:49.957648+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "direct-task-001",
+    "record_summary": {
+      "id": "test-direct-002",
+      "name": "Direct Test",
+      "email": "direct@test.com",
+      "company": "DirectCorp"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:21:10.501342+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 31,
+    "task_id": "a340d2c7",
+    "record_summary": {
+      "id": "l2-test-lead-001",
+      "name": "Priya Sharma",
+      "email": "priya@example.com",
+      "company": "TechCorp India"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:21:10.577251+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 21,
+    "task_id": "c25beae6",
+    "record_summary": {
+      "id": "l2-test-deal-001",
+      "name": "AI Platform Deal",
+      "amount": 1200000,
+      "stage": "PROPOSAL"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:21:10.658519+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 19,
+    "task_id": "7aa6a026",
+    "record_summary": {
+      "id": "l2-test-lead-001",
+      "name": "Priya Sharma"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:26:08.499560+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 31,
+    "task_id": "795d0e61",
+    "record_summary": {
+      "id": "adv-mem-lead-1",
+      "name": "Ananya Gupta",
+      "email": "ananya@example.com",
+      "company": "CloudNineTech"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:26:08.578144+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 20,
+    "task_id": "bf9454b5",
+    "record_summary": {
+      "id": "adv-mem-deal-1",
+      "name": "Cloud Platform",
+      "amount": 800000,
+      "stage": "PROPOSAL"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:26:08.660142+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 20,
+    "task_id": "68fa404e",
+    "record_summary": {
+      "id": "adv-mem-lead-1",
+      "name": "Ananya Gupta"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:29:08.765463+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 44,
+    "task_id": "00653b00",
+    "record_summary": {
+      "id": "l4-test-lead-1",
+      "name": "Rohit Verma",
+      "email": "rohit@techcorp.in",
+      "company": "TechCorp India"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:29:08.946710+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 22,
+    "task_id": "a39e6f9a",
+    "record_summary": {
+      "id": "l4-test-deal-1",
+      "name": "AI Platform Deal",
+      "amount": 2500000,
+      "stage": "NEGOTIATION"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:29:09.123802+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 21,
+    "task_id": "9708d057",
+    "record_summary": {
+      "id": "l4-test-lead-1",
+      "name": "Rohit Verma"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:37:15.159894+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 41,
+    "task_id": "99ee085b",
+    "record_summary": {
+      "id": "t-lead-1",
+      "name": "Priya Sharma",
+      "email": "priya@test.com",
+      "company": "TechCorp"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:37:15.343062+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 26,
+    "task_id": "4775dab3",
+    "record_summary": {
+      "id": "t-deal-1",
+      "name": "AI Platform",
+      "amount": 1500000,
+      "stage": "NEGOTIATION"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:37:15.525959+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 25,
+    "task_id": "4ed8f56c",
+    "record_summary": {
+      "id": "t-lead-1",
+      "name": "Priya Sharma"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:41:55.140218+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 48,
+    "task_id": "5e6eeee6",
+    "record_summary": {
+      "id": "t-sec-1",
+      "name": "Test"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:41:55.313031+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 22,
+    "task_id": "cdbbdb42",
+    "record_summary": {
+      "id": "t-sec-2",
+      "name": "Deal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:44:02.522884+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 41,
+    "task_id": "43623257",
+    "record_summary": {
+      "id": "t-l9-1",
+      "name": "L9 Test",
+      "company": "TestCo"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:44:02.731124+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 40,
+    "task_id": "360de253",
+    "record_summary": {
+      "id": "t-l9-3",
+      "name": "Recovered Test",
+      "company": "TestCo"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:45:21.799707+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 36,
+    "task_id": "82dd3cc8",
+    "record_summary": {
+      "id": "t-learn-0",
+      "name": "Learn Test 0",
+      "company": "LearnCorp"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:45:21.996157+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 35,
+    "task_id": "3437755e",
+    "record_summary": {
+      "id": "t-learn-1",
+      "name": "Learn Test 1",
+      "company": "LearnCorp"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:45:22.188166+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 34,
+    "task_id": "814cb6bf",
+    "record_summary": {
+      "id": "t-learn-2",
+      "name": "Learn Test 2",
+      "company": "LearnCorp"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:45:22.364153+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 24,
+    "task_id": "286e7bcd",
+    "record_summary": {
+      "id": "t-learn-deal",
+      "name": "Learn Deal",
+      "amount": 500000,
+      "stage": "NEGOTIATION"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:59:19.319316+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 44,
+    "task_id": "4b259113",
+    "record_summary": {
+      "id": "t-e2-1",
+      "name": "Test",
+      "company": "C"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T05:59:51.723168+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 39,
+    "task_id": "941ee34e",
+    "record_summary": {
+      "id": "t-e2-1",
+      "name": "Test",
+      "company": "C"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:41.750386+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 19,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Test Lead",
+      "email": "test@testcorp.com",
+      "company": "Test Corp",
+      "phone": "+1-555-0100"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:41.763011+00:00",
+    "agent": "intel",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 11,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Test Lead",
+      "email": "test@testcorp.com",
+      "company": "Test Corp",
+      "phone": "+1-555-0100"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:41.774511+00:00",
+    "agent": "ops",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 11,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Test Lead",
+      "email": "test@testcorp.com",
+      "company": "Test Corp",
+      "phone": "+1-555-0100"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:59.017193+00:00",
+    "agent": "sales",
+    "action": "deal.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "email": "ceo@bigcorp.com",
+      "company": "Big Corp",
+      "amount": 50000,
+      "stage": "proposal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:59.028127+00:00",
+    "agent": "intel",
+    "action": "deal.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "email": "ceo@bigcorp.com",
+      "company": "Big Corp",
+      "amount": 50000,
+      "stage": "proposal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:59.038773+00:00",
+    "agent": "ops",
+    "action": "deal.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "email": "ceo@bigcorp.com",
+      "company": "Big Corp",
+      "amount": 50000,
+      "stage": "proposal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:59.050741+00:00",
+    "agent": "sales",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "company": "Big Corp",
+      "amount": 50000,
+      "stage": "negotiation"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:59.074608+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 23,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "company": "Big Corp",
+      "amount": 50000,
+      "stage": "negotiation"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:04:59.084892+00:00",
+    "agent": "ops",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 9,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Enterprise Deal",
+      "company": "Big Corp",
+      "amount": 50000,
+      "stage": "negotiation"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:13:59.119426+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 21,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Acme Corp",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "phone": "+1-555-0100"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:13:59.131147+00:00",
+    "agent": "intel",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Acme Corp",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "phone": "+1-555-0100"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:13:59.143079+00:00",
+    "agent": "ops",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 11,
+    "task_id": "test-task-001",
+    "record_summary": {
+      "id": "test-lead-001",
+      "name": "Acme Corp",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "phone": "+1-555-0100"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:05.444212+00:00",
+    "agent": "sales",
+    "action": "deal.created",
+    "status": "success",
+    "duration_ms": 11,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Acme Corp - Enterprise Plan",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "amount": 4999,
+      "stage": "qualified"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:05.455101+00:00",
+    "agent": "intel",
+    "action": "deal.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Acme Corp - Enterprise Plan",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "amount": 4999,
+      "stage": "qualified"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:05.466170+00:00",
+    "agent": "ops",
+    "action": "deal.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-002",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Acme Corp - Enterprise Plan",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "amount": 4999,
+      "stage": "qualified"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:10.688207+00:00",
+    "agent": "sales",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Acme Corp - Enterprise Plan",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "amount": 4999,
+      "stage": "proposal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:10.711047+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 22,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Acme Corp - Enterprise Plan",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "amount": 4999,
+      "stage": "proposal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:10.722001+00:00",
+    "agent": "ops",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-003",
+    "record_summary": {
+      "id": "test-deal-001",
+      "name": "Acme Corp - Enterprise Plan",
+      "email": "john@acme.com",
+      "company": "Acme Industries",
+      "amount": 4999,
+      "stage": "proposal"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:36.727218+00:00",
+    "agent": "sales",
+    "action": "task.created",
+    "status": "success",
+    "duration_ms": 11,
+    "task_id": "test-task-004",
+    "record_summary": {
+      "id": "test-task-004"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T13:14:36.738553+00:00",
+    "agent": "ops",
+    "action": "task.created",
+    "status": "success",
+    "duration_ms": 10,
+    "task_id": "test-task-004",
+    "record_summary": {
+      "id": "test-task-004"
+    }
+  },
+  {
+    "timestamp": "2026-08-01T05:16:30.994478+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:16:30.996359+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 3,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:17:16.179382+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:17:16.180828+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:17:59.858517+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:17:59.859632+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:18:09.980409+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:18:09.981307+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.153534+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.154710+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.251440+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.252221+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.273268+00:00",
+    "agent": "planner",
+    "action": "plan.create",
+    "status": "success",
+    "duration_ms": 3,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.318087+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:19:20.318913+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:19:47.299475+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:19:47.300742+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 3,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:20:59.198127+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:20:59.199080+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.031791+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.033597+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "failure",
+    "duration_ms": 3,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.124146+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.125190+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.147767+00:00",
+    "agent": "planner",
+    "action": "plan.create",
+    "status": "success",
+    "duration_ms": 4,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.194853+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:21:07.195875+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.771142+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.772337+00:00",
+    "agent": "intel",
+    "action": "deal.stage.updated",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.833189+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "success",
+    "duration_ms": 1,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.834164+00:00",
+    "agent": "ops",
+    "action": "followup.due",
+    "status": "failure",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.853650+00:00",
+    "agent": "planner",
+    "action": "plan.create",
+    "status": "success",
+    "duration_ms": 4,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.898396+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 2,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-01T05:22:36.900150+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 3,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  },
+  {
+    "timestamp": "2026-08-03T16:08:18.563168+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "success",
+    "duration_ms": 7,
+    "task_id": "test_1",
+    "record_summary": {}
+  },
+  {
+    "timestamp": "2026-08-03T16:08:18.567893+00:00",
+    "agent": "sales",
+    "action": "lead.created",
+    "status": "failure",
+    "duration_ms": 10,
+    "task_id": "test_1",
+    "error": "'coroutine' object has no attribute 'get'"
+  }
+]

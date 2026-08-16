@@ -1,0 +1,212 @@
+[
+  {
+    "id": "bf92d14d-0f43-40e2-a969-cc55d456ca76",
+    "action_type": "send_email",
+    "summary": "Send outreach to Rohit at TechCorp",
+    "requested_by": "sales",
+    "decision": "approved",
+    "decided_by": "@princekaada",
+    "notes": "",
+    "timestamp": "2026-07-19T05:34:41.970502+00:00"
+  },
+  {
+    "id": "30a4a624-e4b3-495f-bd90-8edbcf1bf52b",
+    "action_type": "schedule_meeting",
+    "summary": "Schedule demo for enterprise client",
+    "requested_by": "ops",
+    "decision": "rejected",
+    "decided_by": "@princekaada",
+    "notes": "Not ready yet",
+    "timestamp": "2026-07-19T05:34:41.970861+00:00"
+  },
+  {
+    "id": "356e78b7-7dd7-4bc7-8a02-2858b6761594",
+    "action_type": "send_email",
+    "summary": "Mass outreach",
+    "requested_by": "sales",
+    "decision": "approved",
+    "decided_by": "prince",
+    "notes": "",
+    "timestamp": "2026-07-19T06:09:09.244843+00:00"
+  },
+  {
+    "id": "be587343-b5b3-4771-90c4-2bf5e3c988bd",
+    "action_type": "send_email",
+    "summary": "Mass outreach",
+    "requested_by": "sales",
+    "decision": "approved",
+    "decided_by": "prince",
+    "notes": "",
+    "timestamp": "2026-07-19T06:09:34.060508+00:00"
+  },
+  {
+    "id": "69e96ef4-0412-4e6b-9d35-2d080ca1711c",
+    "action_type": "delete",
+    "summary": "Del campaign",
+    "requested_by": "ops",
+    "decision": "rejected",
+    "decided_by": "admin",
+    "notes": "Active",
+    "timestamp": "2026-07-19T06:09:34.061532+00:00"
+  },
+  {
+    "id": "ec86dac8-fb74-47b7-9cdb-96104c4de35f",
+    "action_type": "send_email",
+    "summary": "Send outreach to Priya Sharma at TechCorp",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T06:09:34.212524+00:00"
+  },
+  {
+    "id": "78f78532-9d43-4228-9489-d808b43a4780",
+    "action_type": "shutdown",
+    "summary": "Emergency",
+    "requested_by": "system",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T06:09:34.212792+00:00"
+  },
+  {
+    "id": "f6575c90-4b58-4564-ac52-57ec05c723e3",
+    "action_type": "shutdown",
+    "summary": "Emergency",
+    "requested_by": "system",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T06:09:49.463176+00:00"
+  },
+  {
+    "id": "6996ec16-9961-4572-a299-ff066d0e295c",
+    "action_type": "send_email",
+    "summary": "Mass outreach",
+    "requested_by": "sales",
+    "decision": "approved",
+    "decided_by": "prince",
+    "notes": "",
+    "timestamp": "2026-07-19T06:10:17.896822+00:00"
+  },
+  {
+    "id": "a39fa443-3837-4830-b006-9ee019dab4fa",
+    "action_type": "delete",
+    "summary": "Del campaign",
+    "requested_by": "ops",
+    "decision": "rejected",
+    "decided_by": "admin",
+    "notes": "Active",
+    "timestamp": "2026-07-19T06:10:17.897552+00:00"
+  },
+  {
+    "id": "3ab0e7d0-eddf-4072-bfd3-b004d8bb2629",
+    "action_type": "shutdown",
+    "summary": "Emergency",
+    "requested_by": "system",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T06:10:17.898263+00:00"
+  },
+  {
+    "id": "2a47e339-6bd2-43b1-8970-631775daf589",
+    "action_type": "approve_me",
+    "summary": "Test",
+    "requested_by": "s",
+    "decision": "approved",
+    "decided_by": "p",
+    "notes": "",
+    "timestamp": "2026-07-19T06:12:52.502322+00:00"
+  },
+  {
+    "id": "a38e50bf-22c3-492b-91b8-a6c23ea5254a",
+    "action_type": "reject_me",
+    "summary": "Test",
+    "requested_by": "s",
+    "decision": "rejected",
+    "decided_by": "a",
+    "notes": "x",
+    "timestamp": "2026-07-19T06:12:52.503006+00:00"
+  },
+  {
+    "id": "6220d88c-1a65-4195-a692-8ed1ceedf0e1",
+    "action_type": "send_email",
+    "summary": "Mass email",
+    "requested_by": "sales",
+    "decision": "approved",
+    "decided_by": "manager",
+    "notes": "",
+    "timestamp": "2026-07-19T07:16:09.293664+00:00"
+  },
+  {
+    "id": "2fbc9934-d1a3-4e4f-9364-da3b9c497c71",
+    "action_type": "send_email",
+    "summary": "Urgent outreach to MegaCorp Inc",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T07:16:09.481317+00:00"
+  },
+  {
+    "id": "5a06eb2e-a9dd-40c3-9959-46fa60db250d",
+    "action_type": "send_email",
+    "summary": "Send outreach to Learn Test 0 at LearnCorp",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T07:16:09.481640+00:00"
+  },
+  {
+    "id": "616a03f4-a4af-4774-8098-a81e3ba63ab6",
+    "action_type": "send_email",
+    "summary": "Send outreach to Learn Test 1 at LearnCorp",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T07:16:09.481977+00:00"
+  },
+  {
+    "id": "750782b0-389e-4d44-bbc0-6d953dbd5ff0",
+    "action_type": "send_email",
+    "summary": "Send outreach to Learn Test 2 at LearnCorp",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T07:16:09.482250+00:00"
+  },
+  {
+    "id": "e4aac247-a20a-4fb5-a91f-fe10b2ef831c",
+    "action_type": "send_email",
+    "summary": "Mass",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T07:16:09.482526+00:00"
+  },
+  {
+    "id": "e5071a26-5089-4c41-9720-60bd447545a0",
+    "action_type": "send_email",
+    "summary": "A",
+    "requested_by": "s",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-19T07:16:09.482791+00:00"
+  },
+  {
+    "id": "0ba67703-79da-4f5e-a073-2f5e3b16550c",
+    "action_type": "send_email",
+    "summary": "Send outreach to Test Lead at Test Corp",
+    "requested_by": "sales",
+    "decision": "expired",
+    "decided_by": "system",
+    "notes": "Request expired",
+    "timestamp": "2026-07-24T03:49:26.672908+00:00"
+  }
+]

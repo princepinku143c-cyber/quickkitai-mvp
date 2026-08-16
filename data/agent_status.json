@@ -1,0 +1,39 @@
+{
+  "agents": {
+    "sales": {
+      "actions_total": 42,
+      "actions_success": 32,
+      "actions_failed": 10,
+      "last_action": "2026-08-03T16:08:18.567893+00:00",
+      "last_status": "failure",
+      "success_rate": 0.7619047619047619
+    },
+    "intel": {
+      "actions_total": 19,
+      "actions_success": 16,
+      "actions_failed": 3,
+      "last_action": "2026-08-01T05:22:36.772337+00:00",
+      "last_status": "failure",
+      "success_rate": 0.8421052631578947
+    },
+    "ops": {
+      "actions_total": 18,
+      "actions_success": 15,
+      "actions_failed": 3,
+      "last_action": "2026-08-01T05:22:36.834164+00:00",
+      "last_status": "failure",
+      "success_rate": 0.8333333333333334
+    },
+    "planner": {
+      "actions_total": 3,
+      "actions_success": 3,
+      "actions_failed": 0,
+      "last_action": "2026-08-01T05:22:36.853650+00:00",
+      "last_status": "success",
+      "success_rate": 1.0
+    }
+  },
+  "events_processed": 24,
+  "actions_taken": 82,
+  "success_rate": 1.0
+}

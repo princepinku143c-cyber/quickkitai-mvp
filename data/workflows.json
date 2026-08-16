@@ -1,0 +1,110 @@
+[
+  {
+    "id": "wf_20260731034930",
+    "name": "Create a sales workflow",
+    "description": "Generated from: Create a sales workflow",
+    "nodes": [
+      {
+        "id": "node_trigger",
+        "type": "trigger",
+        "name": "Webhook Trigger",
+        "description": "Start workflow",
+        "position": {
+          "x": 80,
+          "y": 120
+        },
+        "config": {
+          "triggerType": "webhook",
+          "schedule": "0 * * * *",
+          "webhookPath": "/webhook"
+        },
+        "inputs": [],
+        "outputs": [
+          "output"
+        ],
+        "color": "#f59e0b",
+        "icon": "ZapIcon"
+      },
+      {
+        "id": "node_llm",
+        "type": "llm",
+        "name": "AI Agent",
+        "description": "Process with LLM",
+        "position": {
+          "x": 300,
+          "y": 120
+        },
+        "config": {
+          "agentId": "",
+          "prompt": "Create a sales workflow",
+          "model": "deepseek-v4-flash-free",
+          "temperature": 0.7,
+          "maxTokens": 4096
+        },
+        "inputs": [
+          "input"
+        ],
+        "outputs": [
+          "output"
+        ],
+        "color": "#8b5cf6",
+        "icon": "Brain"
+      },
+      {
+        "id": "node_out",
+        "type": "output",
+        "name": "Output",
+        "description": "Final result",
+        "position": {
+          "x": 520,
+          "y": 120
+        },
+        "config": {
+          "format": "json",
+          "template": ""
+        },
+        "inputs": [
+          "input"
+        ],
+        "outputs": [],
+        "color": "#22c55e",
+        "icon": "Square"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge_1",
+        "source": "node_trigger",
+        "target": "node_llm",
+        "sourceHandle": "output",
+        "targetHandle": "input"
+      },
+      {
+        "id": "edge_2",
+        "source": "node_llm",
+        "target": "node_out",
+        "sourceHandle": "output",
+        "targetHandle": "input"
+      }
+    ],
+    "version": 1,
+    "createdAt": "2026-07-31T03:49:30.271187",
+    "updatedAt": "2026-07-31T03:49:30.271192"
+  },
+  {
+    "id": "wf_20260731073631",
+    "name": "Test Flow",
+    "description": "API test",
+    "nodes": [
+      {
+        "id": "1",
+        "type": "start",
+        "data": {}
+      }
+    ],
+    "edges": [],
+    "version": 1,
+    "createdAt": "2026-07-31T07:36:31.564557",
+    "updatedAt": "2026-07-31T07:36:31.564565"
+  }
+]

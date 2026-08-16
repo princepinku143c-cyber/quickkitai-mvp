@@ -1,0 +1,553 @@
+{
+  "rankings": {
+    "google:AI agents for business": [
+      {
+        "keyword": "AI agents for business",
+        "source": "google",
+        "rank": 5,
+        "url": "https://quickkitai.com",
+        "snippet": "QuickKitAI AI agents",
+        "found": true,
+        "checked_at": "2026-07-21T11:08:30.177900+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI agents for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:44.819073+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI agents for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:17.173470+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI agents for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:33.155438+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI agents for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:06:55.697093+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI agents for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:03:58.156805+00:00",
+        "metadata": {}
+      }
+    ],
+    "llm_chatgpt:AI agents for business": [
+      {
+        "keyword": "AI agents for business",
+        "source": "llm_chatgpt",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-21T11:08:30.178072+00:00",
+        "metadata": {
+          "presence_score": 0.8,
+          "llm": "chatgpt"
+        }
+      }
+    ],
+    "google:sales automation AI": [
+      {
+        "keyword": "sales automation AI",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:46.249865+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "sales automation AI",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:18.590275+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "sales automation AI",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:35.008213+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "sales automation AI",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:06:57.093750+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "sales automation AI",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:01.324435+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:AI lead generation": [
+      {
+        "keyword": "AI lead generation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:48.152591+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI lead generation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:20.163127+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI lead generation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:36.582118+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI lead generation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:06:58.651449+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI lead generation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:02.907143+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:business AI automation": [
+      {
+        "keyword": "business AI automation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:50.582309+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "business AI automation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:23.316937+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "business AI automation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:39.468776+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "business AI automation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:00.217476+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "business AI automation",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:04.470806+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:custom AI agents": [
+      {
+        "keyword": "custom AI agents",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:52.137456+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "custom AI agents",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:24.900617+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "custom AI agents",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:41.038583+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "custom AI agents",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:01.790266+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "custom AI agents",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:07.674515+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:AI CRM integration": [
+      {
+        "keyword": "AI CRM integration",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:55.321040+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI CRM integration",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:26.304541+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI CRM integration",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:42.487565+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI CRM integration",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:03.182254+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI CRM integration",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:09.070689+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:multi-agent AI system": [
+      {
+        "keyword": "multi-agent AI system",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:56.722759+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "multi-agent AI system",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:27.872128+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "multi-agent AI system",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:45.663140+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "multi-agent AI system",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:04.742103+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "multi-agent AI system",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:10.477294+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:AI sales pipeline": [
+      {
+        "keyword": "AI sales pipeline",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:01:58.283170+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI sales pipeline",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:29.439603+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI sales pipeline",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:48.819380+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI sales pipeline",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:06.578086+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI sales pipeline",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:13.643709+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:AI employee": [
+      {
+        "keyword": "AI employee",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:02:01.397919+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI employee",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:31.008724+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI employee",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:50.391246+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI employee",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:09.717111+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "AI employee",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:15.224480+00:00",
+        "metadata": {}
+      }
+    ],
+    "google:best AI platform for business": [
+      {
+        "keyword": "best AI platform for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-22T06:02:02.971163+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "best AI platform for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-23T06:02:32.402614+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "best AI platform for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-24T06:02:51.964660+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "best AI platform for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-28T06:07:11.279549+00:00",
+        "metadata": {}
+      },
+      {
+        "keyword": "best AI platform for business",
+        "source": "google",
+        "rank": null,
+        "url": "",
+        "snippet": "",
+        "found": false,
+        "checked_at": "2026-07-29T06:04:16.802863+00:00",
+        "metadata": {}
+      }
+    ]
+  },
+  "metadata": {
+    "last_check": "2026-07-29T06:04:16.802892+00:00",
+    "total_checks": 52
+  }
+}

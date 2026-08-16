@@ -1,0 +1,377 @@
+{
+  "agents": {
+    "sales": {
+      "name": "sales",
+      "description": "Real Estate Sales",
+      "events": [
+        "lead.created",
+        "lead.updated",
+        "deal.created",
+        "deal.stage.updated",
+        "offer.received"
+      ],
+      "priority": 1,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 3,
+      "total_tasks": 13,
+      "successful_tasks": 12,
+      "failed_tasks": 1,
+      "avg_duration_ms": 171.0,
+      "last_heartbeat": "2026-07-19T05:59:51.743044+00:00",
+      "registered_at": "2026-07-19T05:20:44.457802+00:00"
+    },
+    "intel": {
+      "name": "intel",
+      "description": "Deal analysis, risk detection, insights",
+      "events": [
+        "deal.stage.updated",
+        "opportunity.updated"
+      ],
+      "priority": 2,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 7,
+      "successful_tasks": 6,
+      "failed_tasks": 1,
+      "avg_duration_ms": 127.28571428571429,
+      "last_heartbeat": "2026-07-19T05:45:22.382058+00:00",
+      "registered_at": "2026-07-19T05:20:44.458051+00:00"
+    },
+    "ops": {
+      "name": "ops",
+      "description": "Follow-up processing, reminders, escalation",
+      "events": [
+        "followup.due",
+        "task.reminder",
+        "task.created"
+      ],
+      "priority": 3,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 4,
+      "total_tasks": 4,
+      "successful_tasks": 4,
+      "failed_tasks": 0,
+      "avg_duration_ms": 128.5,
+      "last_heartbeat": "2026-07-19T05:37:15.544137+00:00",
+      "registered_at": "2026-07-19T05:20:44.458348+00:00"
+    },
+    "planner": {
+      "name": "planner",
+      "description": "Real Estate Planner",
+      "events": [
+        "plan.create",
+        "plan.status",
+        "goal.decompose"
+      ],
+      "priority": 0,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-19T05:32:30.019350+00:00",
+      "registered_at": "2026-07-19T05:32:30.019352+00:00"
+    },
+    "lead_intake": {
+      "name": "lead_intake",
+      "description": "Real Estate Lead Intake",
+      "events": [
+        "lead.raw",
+        "lead.qualify"
+      ],
+      "priority": 1,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 3,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.096927+00:00",
+      "registered_at": "2026-07-28T15:31:57.096930+00:00"
+    },
+    "deal_negotiation": {
+      "name": "deal_negotiation",
+      "description": "Real Estate Deal Negotiation",
+      "events": [
+        "deal.negotiate",
+        "offer.create",
+        "counter.offer"
+      ],
+      "priority": 2,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.097040+00:00",
+      "registered_at": "2026-07-28T15:31:57.097041+00:00"
+    },
+    "client_relationship": {
+      "name": "client_relationship",
+      "description": "Real Estate Client Relationship",
+      "events": [
+        "client.update",
+        "referral.request",
+        "retention.check",
+        "client.onboard",
+        "client.followup"
+      ],
+      "priority": 2,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 3,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.097142+00:00",
+      "registered_at": "2026-07-28T15:31:57.097144+00:00"
+    },
+    "marketing": {
+      "name": "marketing",
+      "description": "Real Estate Marketing",
+      "events": [
+        "campaign.create",
+        "content.needed",
+        "email.sequence",
+        "social.post",
+        "ad.launch"
+      ],
+      "priority": 2,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 3,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.097301+00:00",
+      "registered_at": "2026-07-28T15:31:57.097303+00:00"
+    },
+    "property_valuation": {
+      "name": "property_valuation",
+      "description": "Real Estate Property Valuation",
+      "events": [
+        "valuation.request",
+        "price.analysis",
+        "cma.generate",
+        "property.value",
+        "cma.request",
+        "rent.estimate"
+      ],
+      "priority": 2,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.097482+00:00",
+      "registered_at": "2026-07-28T15:31:57.097487+00:00"
+    },
+    "market_analysis": {
+      "name": "market_analysis",
+      "description": "Real Estate Market Analysis",
+      "events": [
+        "market.trends",
+        "area.report",
+        "competitor.analysis",
+        "area.trend",
+        "pricing.strategy"
+      ],
+      "priority": 2,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.097779+00:00",
+      "registered_at": "2026-07-28T15:31:57.097785+00:00"
+    },
+    "virtual_tour": {
+      "name": "virtual_tour",
+      "description": "Real Estate Virtual Tour",
+      "events": [
+        "tour.create",
+        "media.generate",
+        "tour.schedule",
+        "tour.generate",
+        "media.create",
+        "3d.model"
+      ],
+      "priority": 3,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.098027+00:00",
+      "registered_at": "2026-07-28T15:31:57.098029+00:00"
+    },
+    "content_creation": {
+      "name": "content_creation",
+      "description": "Real Estate Content Creation",
+      "events": [
+        "content.write",
+        "listing.describe",
+        "blog.post",
+        "listing.write",
+        "social.content",
+        "email.draft"
+      ],
+      "priority": 3,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 3,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.098201+00:00",
+      "registered_at": "2026-07-28T15:31:57.098203+00:00"
+    },
+    "transaction_coord": {
+      "name": "transaction_coord",
+      "description": "Real Estate Transaction Coord",
+      "events": [
+        "transaction.open",
+        "document.collect",
+        "closing.schedule",
+        "transaction.manage",
+        "closing.coordinate",
+        "escrow.track"
+      ],
+      "priority": 3,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.098363+00:00",
+      "registered_at": "2026-07-28T15:31:57.098365+00:00"
+    },
+    "document_management": {
+      "name": "document_management",
+      "description": "Real Estate Document Management",
+      "events": [
+        "doc.upload",
+        "doc.verify",
+        "compliance.check",
+        "contract.review",
+        "disclosure.check"
+      ],
+      "priority": 4,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 2,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.098721+00:00",
+      "registered_at": "2026-07-28T15:31:57.098728+00:00"
+    },
+    "scheduling": {
+      "name": "scheduling",
+      "description": "Real Estate Scheduling",
+      "events": [
+        "appointment.book",
+        "calendar.sync",
+        "reminder.send",
+        "showing.book",
+        "appointment.confirm"
+      ],
+      "priority": 3,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 3,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.098992+00:00",
+      "registered_at": "2026-07-28T15:31:57.098994+00:00"
+    },
+    "compliance": {
+      "name": "compliance",
+      "description": "Real Estate Compliance",
+      "events": [
+        "legal.check",
+        "disclosure.verify",
+        "audit.prep",
+        "compliance.check",
+        "legal.review",
+        "regulation.update"
+      ],
+      "priority": 4,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 1,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.099185+00:00",
+      "registered_at": "2026-07-28T15:31:57.099187+00:00"
+    },
+    "roi_calculator": {
+      "name": "roi_calculator",
+      "description": "Real Estate Roi Calculator",
+      "events": [
+        "roi.analyze",
+        "investment.report",
+        "cashflow.project",
+        "roi.compute",
+        "cashflow.analyze",
+        "investment.score"
+      ],
+      "priority": 4,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 1,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.099384+00:00",
+      "registered_at": "2026-07-28T15:31:57.099390+00:00"
+    },
+    "performance_analytics": {
+      "name": "performance_analytics",
+      "description": "Real Estate Performance Analytics",
+      "events": [
+        "kpi.track",
+        "agent.performance",
+        "conversion.funnel",
+        "metric.track",
+        "conversion.rate"
+      ],
+      "priority": 4,
+      "status": "idle",
+      "load": 0,
+      "max_concurrent": 1,
+      "total_tasks": 0,
+      "successful_tasks": 0,
+      "failed_tasks": 0,
+      "avg_duration_ms": 0,
+      "last_heartbeat": "2026-07-28T15:31:57.099682+00:00",
+      "registered_at": "2026-07-28T15:31:57.099684+00:00"
+    }
+  },
+  "last_updated": "2026-07-28T15:34:47.748495+00:00"
+}

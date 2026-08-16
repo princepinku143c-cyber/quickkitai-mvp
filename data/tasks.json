@@ -1,0 +1,232 @@
+{
+  "tasks": [
+    {
+      "id": "task-1785774917841",
+      "agent": "aeo",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Say hello and confirm you are operational",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.841402+00:00"
+    },
+    {
+      "id": "task-1785774917872",
+      "agent": "content",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Suggest one blog topic about multi-agent AI",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.872902+00:00"
+    },
+    {
+      "id": "task-1785774917912",
+      "agent": "crm_sync",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Check for duplicate contacts and report",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.912980+00:00"
+    },
+    {
+      "id": "task-1785774917938",
+      "agent": "geo",
+      "event": "process_task",
+      "payload": {
+        "prompt": "List top 3 cities for local SEO in India",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.938709+00:00"
+    },
+    {
+      "id": "task-1785774917947",
+      "agent": "gsc",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Suggest 3 queries to track for quickkitai.com",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.947818+00:00"
+    },
+    {
+      "id": "task-1785774917951",
+      "agent": "intel",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Note 3 market signals for AI SaaS industry",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.951867+00:00"
+    },
+    {
+      "id": "task-1785774917959",
+      "agent": "lead_intake",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Create intake checklist for new lead",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.959326+00:00"
+    },
+    {
+      "id": "task-1785774917982",
+      "agent": "marketing",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Draft one social media post about AI automation",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.982051+00:00"
+    },
+    {
+      "id": "task-1785774917986",
+      "agent": "onboarding",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Draft onboarding email for new client",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.986809+00:00"
+    },
+    {
+      "id": "task-1785774917990",
+      "agent": "ops",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Prepare a task reminder list for weekly review",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.990564+00:00"
+    },
+    {
+      "id": "task-1785774917996",
+      "agent": "planner",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Say hello and confirm you are operational",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:17.996519+00:00"
+    },
+    {
+      "id": "task-1785774918000",
+      "agent": "reporting",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Outline weekly client report structure",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:18.000252+00:00"
+    },
+    {
+      "id": "task-1785774918003",
+      "agent": "research",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Summarize why AI agents help small business",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:18.003116+00:00"
+    },
+    {
+      "id": "task-1785774918007",
+      "agent": "sales",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Prepare a welcome email template for new client",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:18.007172+00:00"
+    },
+    {
+      "id": "task-1785774918010",
+      "agent": "seo",
+      "event": "process_task",
+      "payload": {
+        "prompt": "List 3 keywords for an AI agency website",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:18.010036+00:00"
+    },
+    {
+      "id": "task-1785774918012",
+      "agent": "support",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Create a FAQ answer for 'how do I reset password'",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-03T16:35:18.012612+00:00"
+    },
+    {
+      "id": "task-1785815156706",
+      "agent": "sales",
+      "event": "process_task",
+      "payload": {
+        "prompt": "welcome email template",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-04T03:45:56.706278+00:00"
+    },
+    {
+      "id": "task-1785844107931",
+      "agent": "sales",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Draft welcome email for new client",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-04T11:48:27.931801+00:00"
+    },
+    {
+      "id": "task-1785844107945",
+      "agent": "marketing",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Write one LinkedIn post about AI agents",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-04T11:48:27.945389+00:00"
+    },
+    {
+      "id": "task-1785844107955",
+      "agent": "support",
+      "event": "process_task",
+      "payload": {
+        "prompt": "Write FAQ answer: how to reset password",
+        "priority": "high"
+      },
+      "status": "queued",
+      "created": "2026-08-04T11:48:27.955645+00:00"
+    },
+    {
+      "id": "task-1785851184662",
+      "agent": "system_watchdog",
+      "event": "checkup",
+      "payload": {},
+      "status": "queued",
+      "created": "2026-08-04T13:46:24.663001+00:00"
+    }
+  ]
+}

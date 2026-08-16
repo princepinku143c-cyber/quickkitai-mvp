@@ -1,0 +1,335 @@
+[
+  {
+    "id": "bf92d14d-0f43-40e2-a969-cc55d456ca76",
+    "action_type": "send_email",
+    "summary": "Send outreach to Rohit at TechCorp",
+    "details": {
+      "to": "rohit@techcorp.in",
+      "template": "cold_outreach"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T05:34:41.970075+00:00",
+    "status": "approved",
+    "expires_at": "2026-07-19T06:34:41.970090+00:00",
+    "approved_by": "@princekaada",
+    "decision_at": "2026-07-19T05:34:41.970341+00:00",
+    "notes": ""
+  },
+  {
+    "id": "30a4a624-e4b3-495f-bd90-8edbcf1bf52b",
+    "action_type": "schedule_meeting",
+    "summary": "Schedule demo for enterprise client",
+    "details": {},
+    "risk_level": 2,
+    "requested_by": "ops",
+    "requested_at": "2026-07-19T05:34:41.970639+00:00",
+    "status": "rejected",
+    "expires_at": "2026-07-19T06:34:41.970641+00:00",
+    "approved_by": "@princekaada",
+    "decision_at": "2026-07-19T05:34:41.970746+00:00",
+    "notes": "Not ready yet"
+  },
+  {
+    "id": "2fbc9934-d1a3-4e4f-9364-da3b9c497c71",
+    "action_type": "send_email",
+    "summary": "Urgent outreach to MegaCorp Inc",
+    "details": {
+      "to": "ceo@megacorp.com"
+    },
+    "risk_level": 4,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T05:34:41.971007+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:34:41.971009+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "ec86dac8-fb74-47b7-9cdb-96104c4de35f",
+    "action_type": "send_email",
+    "summary": "Send outreach to Priya Sharma at TechCorp",
+    "details": {
+      "to": "priya@test.com",
+      "subject": "New Lead: Priya Sharma from TechCorp",
+      "body": "Name: Priya Sharma\nCompany: TechCorp\n\nHi Priya Sharma,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent system can help your business automate lead management, deal tracking, and customer follow-ups.\n\nAre you available for a 15-minute chat this week?\n\nBest regards,\nSales Team\nQuickKitAI"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T05:37:15.158090+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:07:15.158104+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "5a06eb2e-a9dd-40c3-9959-46fa60db250d",
+    "action_type": "send_email",
+    "summary": "Send outreach to Learn Test 0 at LearnCorp",
+    "details": {
+      "to": "lead@example.com",
+      "subject": "New Lead: Learn Test 0 from LearnCorp",
+      "body": "Name: Learn Test 0\nCompany: LearnCorp\n\nHi Learn Test 0,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent system can help your business automate lead management, deal tracking, and customer follow-ups.\n\nAre you available for a 15-minute chat this week?\n\nBest regards,\nSales Team\nQuickKitAI"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T05:45:21.797672+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:15:21.797685+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "616a03f4-a4af-4774-8098-a81e3ba63ab6",
+    "action_type": "send_email",
+    "summary": "Send outreach to Learn Test 1 at LearnCorp",
+    "details": {
+      "to": "lead@example.com",
+      "subject": "New Lead: Learn Test 1 from LearnCorp",
+      "body": "Name: Learn Test 1\nCompany: LearnCorp\n\nHi Learn Test 1,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent system can help your business automate lead management, deal tracking, and customer follow-ups.\n\nAre you available for a 15-minute chat this week?\n\nBest regards,\nSales Team\nQuickKitAI"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T05:45:21.993897+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:15:21.993910+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "750782b0-389e-4d44-bbc0-6d953dbd5ff0",
+    "action_type": "send_email",
+    "summary": "Send outreach to Learn Test 2 at LearnCorp",
+    "details": {
+      "to": "lead@example.com",
+      "subject": "New Lead: Learn Test 2 from LearnCorp",
+      "body": "Name: Learn Test 2\nCompany: LearnCorp\n\nHi Learn Test 2,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent system can help your business automate lead management, deal tracking, and customer follow-ups.\n\nAre you available for a 15-minute chat this week?\n\nBest regards,\nSales Team\nQuickKitAI"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T05:45:22.186566+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:15:22.186577+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "356e78b7-7dd7-4bc7-8a02-2858b6761594",
+    "action_type": "send_email",
+    "summary": "Mass outreach",
+    "details": {
+      "target": "leads"
+    },
+    "risk_level": 2,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T06:09:09.244138+00:00",
+    "status": "approved",
+    "expires_at": "2026-07-19T06:39:09.244146+00:00",
+    "approved_by": "prince",
+    "decision_at": "2026-07-19T06:09:09.244669+00:00",
+    "notes": ""
+  },
+  {
+    "id": "be587343-b5b3-4771-90c4-2bf5e3c988bd",
+    "action_type": "send_email",
+    "summary": "Mass outreach",
+    "details": {
+      "target": "leads"
+    },
+    "risk_level": 2,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T06:09:34.059678+00:00",
+    "status": "approved",
+    "expires_at": "2026-07-19T06:39:34.059696+00:00",
+    "approved_by": "prince",
+    "decision_at": "2026-07-19T06:09:34.060184+00:00",
+    "notes": ""
+  },
+  {
+    "id": "69e96ef4-0412-4e6b-9d35-2d080ca1711c",
+    "action_type": "delete",
+    "summary": "Del campaign",
+    "details": {
+      "id": "C-123"
+    },
+    "risk_level": 3,
+    "requested_by": "ops",
+    "requested_at": "2026-07-19T06:09:34.061113+00:00",
+    "status": "rejected",
+    "expires_at": "2026-07-19T07:09:34.061118+00:00",
+    "approved_by": "admin",
+    "decision_at": "2026-07-19T06:09:34.061392+00:00",
+    "notes": "Active"
+  },
+  {
+    "id": "78f78532-9d43-4228-9489-d808b43a4780",
+    "action_type": "shutdown",
+    "summary": "Emergency",
+    "details": {},
+    "risk_level": 4,
+    "requested_by": "system",
+    "requested_at": "2026-07-19T06:09:34.061659+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:09:34.061662+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "f6575c90-4b58-4564-ac52-57ec05c723e3",
+    "action_type": "shutdown",
+    "summary": "Emergency",
+    "details": {},
+    "risk_level": 4,
+    "requested_by": "system",
+    "requested_at": "2026-07-19T06:09:49.161925+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:09:49.161945+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "6996ec16-9961-4572-a299-ff066d0e295c",
+    "action_type": "send_email",
+    "summary": "Mass outreach",
+    "details": {
+      "target": "leads"
+    },
+    "risk_level": 2,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T06:10:17.896106+00:00",
+    "status": "approved",
+    "expires_at": "2026-07-19T06:40:17.896122+00:00",
+    "approved_by": "prince",
+    "decision_at": "2026-07-19T06:10:17.896639+00:00",
+    "notes": ""
+  },
+  {
+    "id": "a39fa443-3837-4830-b006-9ee019dab4fa",
+    "action_type": "delete",
+    "summary": "Del campaign",
+    "details": {
+      "id": "C-123"
+    },
+    "risk_level": 3,
+    "requested_by": "ops",
+    "requested_at": "2026-07-19T06:10:17.897058+00:00",
+    "status": "rejected",
+    "expires_at": "2026-07-19T07:10:17.897061+00:00",
+    "approved_by": "admin",
+    "decision_at": "2026-07-19T06:10:17.897379+00:00",
+    "notes": "Active"
+  },
+  {
+    "id": "3ab0e7d0-eddf-4072-bfd3-b004d8bb2629",
+    "action_type": "shutdown",
+    "summary": "Emergency",
+    "details": {},
+    "risk_level": 4,
+    "requested_by": "system",
+    "requested_at": "2026-07-19T06:10:17.897724+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:10:17.897727+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "e4aac247-a20a-4fb5-a91f-fe10b2ef831c",
+    "action_type": "send_email",
+    "summary": "Mass",
+    "details": {
+      "t": "l"
+    },
+    "risk_level": 2,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T06:12:52.501088+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T06:42:52.501106+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "e5071a26-5089-4c41-9720-60bd447545a0",
+    "action_type": "send_email",
+    "summary": "A",
+    "details": {},
+    "risk_level": 1,
+    "requested_by": "s",
+    "requested_at": "2026-07-19T06:12:52.501560+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T07:12:52.501564+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  },
+  {
+    "id": "2a47e339-6bd2-43b1-8970-631775daf589",
+    "action_type": "approve_me",
+    "summary": "Test",
+    "details": {},
+    "risk_level": 2,
+    "requested_by": "s",
+    "requested_at": "2026-07-19T06:12:52.501920+00:00",
+    "status": "approved",
+    "expires_at": "2026-07-19T07:12:52.501924+00:00",
+    "approved_by": "p",
+    "decision_at": "2026-07-19T06:12:52.502165+00:00",
+    "notes": ""
+  },
+  {
+    "id": "a38e50bf-22c3-492b-91b8-a6c23ea5254a",
+    "action_type": "reject_me",
+    "summary": "Test",
+    "details": {},
+    "risk_level": 2,
+    "requested_by": "s",
+    "requested_at": "2026-07-19T06:12:52.502469+00:00",
+    "status": "rejected",
+    "expires_at": "2026-07-19T07:12:52.502471+00:00",
+    "approved_by": "a",
+    "decision_at": "2026-07-19T06:12:52.502769+00:00",
+    "notes": "x"
+  },
+  {
+    "id": "6220d88c-1a65-4195-a692-8ed1ceedf0e1",
+    "action_type": "send_email",
+    "summary": "Mass email",
+    "details": {
+      "to": "all"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T07:16:09.292997+00:00",
+    "status": "approved",
+    "expires_at": "2026-07-19T08:16:09.293002+00:00",
+    "approved_by": "manager",
+    "decision_at": "2026-07-19T07:16:09.293474+00:00",
+    "notes": ""
+  },
+  {
+    "id": "0ba67703-79da-4f5e-a073-2f5e3b16550c",
+    "action_type": "send_email",
+    "summary": "Send outreach to Test Lead at Test Corp",
+    "details": {
+      "to": "test@testcorp.com",
+      "subject": "New Lead: Test Lead from Test Corp",
+      "body": "Name: Test Lead\nCompany: Test Corp\n\nHi Test Lead,\n\nThanks for your interest in QuickKitAI! I noticed you recently connected with us.\n\nI'd love to schedule a quick call to understand your requirements and show you how our AI-powered agent system can help your business automate lead management, deal tracking, and customer follow-ups.\n\nAre you available for a 15-minute chat this week?\n\nBest regards,\nSales Team\nQuickKitAI"
+    },
+    "risk_level": 3,
+    "requested_by": "sales",
+    "requested_at": "2026-07-19T13:04:41.744196+00:00",
+    "status": "expired",
+    "expires_at": "2026-07-19T13:34:41.744201+00:00",
+    "approved_by": null,
+    "decision_at": null,
+    "notes": ""
+  }
+]

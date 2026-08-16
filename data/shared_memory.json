@@ -1,0 +1,981 @@
+{
+  "_schema": 2,
+  "namespaces": {
+    "global": {
+      "agents:demo:latest": {
+        "_created": 1785583240.4938138,
+        "_ttl": 1785669640.4938128,
+        "_value": {
+          "demo_id": "demo_1785583240",
+          "generated_at": "2026-08-01 11:20:40 UTC",
+          "mode": "build",
+          "note": "Demo bundle ready. Run with mode='present' for live auto-refresh during client call.",
+          "ready": true,
+          "sample_data": {
+            "agents": 27,
+            "deals": [
+              {
+                "amount": 48000,
+                "name": "Enterprise License",
+                "stage": "proposal"
+              },
+              {
+                "amount": 12000,
+                "name": "Pilot Program",
+                "stage": "negotiation"
+              }
+            ],
+            "generated_at": "2026-08-01 11:20 UTC",
+            "leads": [
+              {
+                "name": "Acme Corp",
+                "score": 92,
+                "status": "hot",
+                "value": 25000
+              },
+              {
+                "name": "Globex Inc",
+                "score": 78,
+                "status": "warm",
+                "value": 15000
+              },
+              {
+                "name": "Initech",
+                "score": 65,
+                "status": "contacted",
+                "value": 9000
+              }
+            ]
+          },
+          "script_path": "/opt/data/quickkitai_mvp/generated_media/demo/demo_script_1785583240.txt",
+          "views": [
+            "/opt/data/quickkitai_mvp/generated_media/demo/view_overview.png",
+            "/opt/data/quickkitai_mvp/generated_media/demo/view_agents.png",
+            "/opt/data/quickkitai_mvp/generated_media/demo/view_crm.png",
+            "/opt/data/quickkitai_mvp/generated_media/demo/view_workflows.png",
+            "/opt/data/quickkitai_mvp/generated_media/demo/view_analytics.png"
+          ]
+        }
+      },
+      "agents:latest_lead": {
+        "_created": 1784466839.1101627,
+        "_ttl": 1784553239.1101625,
+        "_value": {
+          "company": "Acme Industries",
+          "id": "test-lead-001",
+          "name": "Acme Corp",
+          "status": "contacted"
+        }
+      },
+      "events:last:deal.stage.updated": {
+        "_created": 1784439922.2081592,
+        "_ttl": 1784443522.208159,
+        "_value": {
+          "id": "deal.stage.updated-1784439922",
+          "record_summary": {
+            "amount": 500000,
+            "id": "t-learn-deal",
+            "name": "Learn Deal",
+            "stage": "NEGOTIATION"
+          },
+          "time": "2026-07-19T05:45:22.208065+00:00"
+        }
+      },
+      "events:last:followup.due": {
+        "_created": 1784439435.3625023,
+        "_ttl": 1784443035.3625019,
+        "_value": {
+          "id": "followup.due-1784439435",
+          "record_summary": {
+            "id": "t-lead-1",
+            "name": "Priya Sharma"
+          },
+          "time": "2026-07-19T05:37:15.362409+00:00"
+        }
+      },
+      "events:last:lead.created": {
+        "_created": 1784440791.548435,
+        "_ttl": 1784444391.5484343,
+        "_value": {
+          "id": "lead.created-1784440791",
+          "record_summary": {
+            "company": "C",
+            "id": "t-e2-1",
+            "name": "Test"
+          },
+          "time": "2026-07-19T05:59:51.548317+00:00"
+        }
+      },
+      "intel:avg_deal_amount": 881874.875,
+      "intel:deal:adv-mem-deal-1": {
+        "amount": 800000,
+        "last_updated": "2026-07-19T05:26:08.559137+00:00",
+        "name": "Cloud Platform",
+        "stage": "PROPOSAL"
+      },
+      "intel:deal:adv-mem-deal-1:last_interaction": "2026-07-19T05:26:08.577733+00:00",
+      "intel:deal:l2-test-deal-001": {
+        "amount": 1200000,
+        "last_updated": "2026-07-19T05:21:10.556704+00:00",
+        "name": "AI Platform Deal",
+        "stage": "PROPOSAL"
+      },
+      "intel:deal:l2-test-deal-001:last_interaction": "2026-07-19T05:21:10.576726+00:00",
+      "intel:deal:l4-test-deal-1": {
+        "amount": 2500000,
+        "last_updated": "2026-07-19T05:29:08.924978+00:00",
+        "name": "AI Platform Deal",
+        "stage": "NEGOTIATION"
+      },
+      "intel:deal:l4-test-deal-1:last_interaction": "2026-07-19T05:29:08.946330+00:00",
+      "intel:deal:t-deal-1": {
+        "amount": 1500000,
+        "last_updated": "2026-07-19T05:37:15.318710+00:00",
+        "name": "AI Platform",
+        "stage": "NEGOTIATION"
+      },
+      "intel:deal:t-deal-1:last_interaction": "2026-07-19T05:37:15.342495+00:00",
+      "intel:deal:t-learn-deal": {
+        "amount": 500000,
+        "last_updated": "2026-07-19T05:45:22.342503+00:00",
+        "name": "Learn Deal",
+        "stage": "NEGOTIATION"
+      },
+      "intel:deal:t-learn-deal:last_interaction": "2026-07-19T05:45:22.363483+00:00",
+      "intel:deal:t-sec-2": {
+        "amount": 0,
+        "last_updated": "2026-07-19T05:41:55.292639+00:00",
+        "name": "Deal",
+        "stage": ""
+      },
+      "intel:deal:t-sec-2:last_interaction": "2026-07-19T05:41:55.312395+00:00",
+      "intel:deal:test-deal-001": {
+        "amount": 4999,
+        "last_updated": "2026-07-19T13:14:10.699445+00:00",
+        "name": "Acme Corp - Enterprise Plan",
+        "stage": "PROPOSAL"
+      },
+      "intel:deal:test-deal-001:last_interaction": "2026-07-19T13:14:10.710521+00:00",
+      "intel:deal_count": 8,
+      "intel:events_handled": 16,
+      "intel:last_event": {
+        "_created": 1785561756.7704346,
+        "_ttl": 1785565356.7704341,
+        "_value": {
+          "event_type": "deal.stage.updated",
+          "task_id": "test_1",
+          "timestamp": "2026-08-01T05:22:36.770322+00:00"
+        }
+      },
+      "ops:events_handled": 15,
+      "ops:followup_escalation:l2-test-lead-001": {
+        "escalation_level": 1,
+        "lead_name": "Priya Sharma",
+        "next_check": "2026-07-20T05:21:10.658320+00:00",
+        "task": "Demo follow-up"
+      },
+      "ops:followup_escalation:test-lead-001": {
+        "escalation_level": 1,
+        "lead_name": "Rahul Sharma",
+        "next_check": "2026-07-20T05:00:21.431023+00:00",
+        "task": "Call for proposal discussion"
+      },
+      "ops:followups_handled": 5,
+      "ops:last_event": {
+        "_created": 1785561756.8327181,
+        "_ttl": 1785565356.8327177,
+        "_value": {
+          "event_type": "followup.due",
+          "task_id": "test_1",
+          "timestamp": "2026-08-01T05:22:36.832611+00:00"
+        }
+      },
+      "ops:last_followup:adv-mem-lead-1": {
+        "lead_name": "Ananya Gupta",
+        "status": "reminder_sent",
+        "task": "Demo call",
+        "timestamp": "2026-07-19T05:26:08.659424+00:00",
+        "urgency": "🟢 Due in 1 day(s)"
+      },
+      "ops:last_followup:l2-test-lead-001": {
+        "lead_name": "Priya Sharma",
+        "status": "reminder_sent",
+        "task": "Demo follow-up",
+        "timestamp": "2026-07-19T05:21:10.658053+00:00",
+        "urgency": "🟡 Due within 24 hours"
+      },
+      "ops:last_followup:l4-test-lead-1": {
+        "lead_name": "Rohit Verma",
+        "status": "reminder_sent",
+        "task": "Contract negotiation",
+        "timestamp": "2026-07-19T05:29:09.122391+00:00",
+        "urgency": "🟢 Due in 1 day(s)"
+      },
+      "ops:last_followup:t-lead-1": {
+        "lead_name": "Priya Sharma",
+        "status": "reminder_sent",
+        "task": "Demo call",
+        "timestamp": "2026-07-19T05:37:15.524805+00:00",
+        "urgency": "🟢 Due in 1 day(s)"
+      },
+      "ops:last_followup:test-lead-001": {
+        "lead_name": "Rahul Sharma",
+        "status": "reminder_sent",
+        "task": "Call for proposal discussion",
+        "timestamp": "2026-07-19T05:00:21.430904+00:00",
+        "urgency": "🟡 Due within 24 hours"
+      },
+      "planner:events_handled": 3,
+      "planner:last_event": {
+        "_created": 1785561756.8512971,
+        "_ttl": 1785565356.8512964,
+        "_value": {
+          "event_type": "plan.create",
+          "task_id": "test_1",
+          "timestamp": "2026-08-01T05:22:36.851172+00:00"
+        }
+      },
+      "plans:plan-0ba857b4": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T06:09:09.191817+00:00",
+        "estimated_completion": "2026-07-19T06:09:09.191807+00:00",
+        "goal": "close 500k",
+        "label": "Custom Plan",
+        "plan_id": "plan-0ba857b4",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-0fd313dd": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T05:37:15.544373+00:00",
+        "estimated_completion": "2026-07-19T05:37:15.544364+00:00",
+        "goal": "test plan for coverage",
+        "label": "Custom Plan",
+        "plan_id": "plan-0fd313dd",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-2a27efd0": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T05:34:42.080965+00:00",
+        "estimated_completion": "2026-07-19T06:59:42.080961+00:00",
+        "goal": "run a q3 outreach campaign for saas leads",
+        "label": "Sales Outreach Campaign",
+        "plan_id": "plan-2a27efd0",
+        "status": "in_progress",
+        "subtasks": [
+          {
+            "action": "identify_targets",
+            "agent": "sales",
+            "depends_on": [],
+            "depends_on_agents": [],
+            "description": "Identify target leads from CRM",
+            "estimated_minutes": 10,
+            "priority": 1,
+            "status": "pending",
+            "step": 1,
+            "task_id": "e8f4902b"
+          },
+          {
+            "action": "generate_outreach",
+            "agent": "sales",
+            "depends_on": [
+              0
+            ],
+            "depends_on_agents": [],
+            "description": "Generate personalized outreach messages",
+            "estimated_minutes": 15,
+            "priority": 1,
+            "status": "pending",
+            "step": 2,
+            "task_id": "41d2162e"
+          },
+          {
+            "action": "send_campaign",
+            "agent": "sales",
+            "depends_on": [
+              1
+            ],
+            "depends_on_agents": [],
+            "description": "Send outreach via email/whatsapp",
+            "estimated_minutes": 30,
+            "priority": 5,
+            "status": "pending",
+            "step": 3,
+            "task_id": "0ea2411c"
+          },
+          {
+            "action": "track_responses",
+            "agent": "ops",
+            "depends_on": [
+              2
+            ],
+            "depends_on_agents": [],
+            "description": "Track and log response rates",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 4,
+            "task_id": "54e81b25"
+          },
+          {
+            "action": "followup_reminders",
+            "agent": "ops",
+            "depends_on": [
+              3
+            ],
+            "depends_on_agents": [],
+            "description": "Schedule followup reminders",
+            "estimated_minutes": 5,
+            "priority": 10,
+            "status": "pending",
+            "step": 5,
+            "task_id": "20d4019c"
+          },
+          {
+            "action": "analyze_results",
+            "agent": "intel",
+            "depends_on": [
+              4
+            ],
+            "depends_on_agents": [],
+            "description": "Analyze campaign performance",
+            "estimated_minutes": 15,
+            "priority": 10,
+            "status": "pending",
+            "step": 6,
+            "task_id": "786efdfe"
+          }
+        ],
+        "total_subtasks": 6,
+        "type": "sales_outreach"
+      },
+      "plans:plan-2e077841": {
+        "completed_subtasks": 0,
+        "created_at": "2026-08-01T05:22:36.851875+00:00",
+        "estimated_completion": "2026-08-01T05:22:36.851866+00:00",
+        "goal": "",
+        "label": "Custom Plan",
+        "plan_id": "plan-2e077841",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-6f7f8bbd": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T05:41:55.331949+00:00",
+        "estimated_completion": "2026-07-19T05:41:55.331941+00:00",
+        "goal": "test",
+        "label": "Custom Plan",
+        "plan_id": "plan-6f7f8bbd",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-74db7d48": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T06:09:09.216768+00:00",
+        "estimated_completion": "2026-07-19T07:19:09.216728+00:00",
+        "goal": "nurture 20",
+        "label": "Lead Management Workflow",
+        "plan_id": "plan-74db7d48",
+        "status": "in_progress",
+        "subtasks": [
+          {
+            "action": "capture_leads",
+            "agent": "sales",
+            "depends_on": [],
+            "depends_on_agents": [],
+            "description": "Capture and log all new leads",
+            "estimated_minutes": 10,
+            "priority": 1,
+            "status": "pending",
+            "step": 1,
+            "task_id": "063528c6"
+          },
+          {
+            "action": "qualify_leads",
+            "agent": "sales",
+            "depends_on": [
+              0
+            ],
+            "depends_on_agents": [],
+            "description": "BANT qualification for each lead",
+            "estimated_minutes": 20,
+            "priority": 1,
+            "status": "pending",
+            "step": 2,
+            "task_id": "6f7ce7e5"
+          },
+          {
+            "action": "assign_priority",
+            "agent": "intel",
+            "depends_on": [
+              1
+            ],
+            "depends_on_agents": [],
+            "description": "Score and assign priority to leads",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 3,
+            "task_id": "88f5722e"
+          },
+          {
+            "action": "initial_outreach",
+            "agent": "sales",
+            "depends_on": [
+              2
+            ],
+            "depends_on_agents": [],
+            "description": "Send initial outreach to qualified leads",
+            "estimated_minutes": 20,
+            "priority": 5,
+            "status": "pending",
+            "step": 4,
+            "task_id": "6cff2b78"
+          },
+          {
+            "action": "schedule_followups",
+            "agent": "ops",
+            "depends_on": [
+              3
+            ],
+            "depends_on_agents": [],
+            "description": "Schedule followup tasks for each lead",
+            "estimated_minutes": 10,
+            "priority": 10,
+            "status": "pending",
+            "step": 5,
+            "task_id": "4c6bcad0"
+          }
+        ],
+        "total_subtasks": 5,
+        "type": "lead_management"
+      },
+      "plans:plan-7aee12f7": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T06:09:09.180681+00:00",
+        "estimated_completion": "2026-07-19T06:09:09.180677+00:00",
+        "goal": "outbound saas",
+        "label": "Custom Plan",
+        "plan_id": "plan-7aee12f7",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-82f911a5": {
+        "completed_subtasks": 0,
+        "created_at": "2026-08-01T05:21:07.145670+00:00",
+        "estimated_completion": "2026-08-01T05:21:07.145648+00:00",
+        "goal": "",
+        "label": "Custom Plan",
+        "plan_id": "plan-82f911a5",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-853602ba": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T06:06:42.306673+00:00",
+        "estimated_completion": "2026-07-19T06:06:42.306668+00:00",
+        "goal": "outbound saas",
+        "label": "Custom Plan",
+        "plan_id": "plan-853602ba",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-8c737f00": {
+        "completed_subtasks": 0,
+        "created_at": "2026-08-01T05:19:20.271224+00:00",
+        "estimated_completion": "2026-08-01T05:19:20.271215+00:00",
+        "goal": "",
+        "label": "Custom Plan",
+        "plan_id": "plan-8c737f00",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-a9aca3db": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T06:09:09.230734+00:00",
+        "estimated_completion": "2026-07-19T06:09:09.230725+00:00",
+        "goal": "custom",
+        "label": "Custom Plan",
+        "plan_id": "plan-a9aca3db",
+        "status": "in_progress",
+        "subtasks": [],
+        "total_subtasks": 0,
+        "type": "custom"
+      },
+      "plans:plan-aa6a6dd2": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T05:33:01.551903+00:00",
+        "estimated_completion": "2026-07-19T06:58:01.551898+00:00",
+        "goal": "run a q3 outreach campaign for saas leads",
+        "label": "Sales Outreach Campaign",
+        "plan_id": "plan-aa6a6dd2",
+        "status": "in_progress",
+        "subtasks": [
+          {
+            "action": "identify_targets",
+            "agent": "sales",
+            "depends_on": [],
+            "depends_on_agents": [],
+            "description": "Identify target leads from CRM",
+            "estimated_minutes": 10,
+            "priority": 1,
+            "status": "pending",
+            "step": 1,
+            "task_id": "a2e16373"
+          },
+          {
+            "action": "generate_outreach",
+            "agent": "sales",
+            "depends_on": [
+              0
+            ],
+            "depends_on_agents": [],
+            "description": "Generate personalized outreach messages",
+            "estimated_minutes": 15,
+            "priority": 1,
+            "status": "pending",
+            "step": 2,
+            "task_id": "a740b553"
+          },
+          {
+            "action": "send_campaign",
+            "agent": "sales",
+            "depends_on": [
+              1
+            ],
+            "depends_on_agents": [],
+            "description": "Send outreach via email/whatsapp",
+            "estimated_minutes": 30,
+            "priority": 5,
+            "status": "pending",
+            "step": 3,
+            "task_id": "e2476bb7"
+          },
+          {
+            "action": "track_responses",
+            "agent": "ops",
+            "depends_on": [
+              2
+            ],
+            "depends_on_agents": [],
+            "description": "Track and log response rates",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 4,
+            "task_id": "ca32990b"
+          },
+          {
+            "action": "followup_reminders",
+            "agent": "ops",
+            "depends_on": [
+              3
+            ],
+            "depends_on_agents": [],
+            "description": "Schedule followup reminders",
+            "estimated_minutes": 5,
+            "priority": 10,
+            "status": "pending",
+            "step": 5,
+            "task_id": "ae03a505"
+          },
+          {
+            "action": "analyze_results",
+            "agent": "intel",
+            "depends_on": [
+              4
+            ],
+            "depends_on_agents": [],
+            "description": "Analyze campaign performance",
+            "estimated_minutes": 15,
+            "priority": 10,
+            "status": "pending",
+            "step": 6,
+            "task_id": "60fe12c2"
+          }
+        ],
+        "total_subtasks": 6,
+        "type": "sales_outreach"
+      },
+      "plans:plan-bb449efc": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T06:09:09.201736+00:00",
+        "estimated_completion": "2026-07-19T07:04:09.201695+00:00",
+        "goal": "research",
+        "label": "Market Intelligence Report",
+        "plan_id": "plan-bb449efc",
+        "status": "in_progress",
+        "subtasks": [
+          {
+            "action": "competitor_scan",
+            "agent": "intel",
+            "depends_on": [],
+            "depends_on_agents": [],
+            "description": "Scan competitor activity and pricing",
+            "estimated_minutes": 20,
+            "priority": 1,
+            "status": "pending",
+            "step": 1,
+            "task_id": "addae830"
+          },
+          {
+            "action": "deal_patterns",
+            "agent": "intel",
+            "depends_on": [
+              0
+            ],
+            "depends_on_agents": [],
+            "description": "Identify patterns in won/lost deals",
+            "estimated_minutes": 15,
+            "priority": 1,
+            "status": "pending",
+            "step": 2,
+            "task_id": "a8f8264c"
+          },
+          {
+            "action": "opportunity_analysis",
+            "agent": "intel",
+            "depends_on": [
+              1
+            ],
+            "depends_on_agents": [],
+            "description": "Analyze top opportunities by value/stage",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 3,
+            "task_id": "84703f79"
+          },
+          {
+            "action": "summary_report",
+            "agent": "sales",
+            "depends_on": [
+              2
+            ],
+            "depends_on_agents": [],
+            "description": "Compile findings into actionable report",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 4,
+            "task_id": "0d005baf"
+          }
+        ],
+        "total_subtasks": 4,
+        "type": "market_intel"
+      },
+      "plans:plan-bdb51285": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T05:32:53.224493+00:00",
+        "estimated_completion": "2026-07-19T06:57:53.224489+00:00",
+        "goal": "test outreach campaign",
+        "label": "Sales Outreach Campaign",
+        "plan_id": "plan-bdb51285",
+        "status": "in_progress",
+        "subtasks": [
+          {
+            "action": "identify_targets",
+            "agent": "sales",
+            "depends_on": [],
+            "depends_on_agents": [],
+            "description": "Identify target leads from CRM",
+            "estimated_minutes": 10,
+            "priority": 1,
+            "status": "pending",
+            "step": 1,
+            "task_id": "6a141219"
+          },
+          {
+            "action": "generate_outreach",
+            "agent": "sales",
+            "depends_on": [
+              0
+            ],
+            "depends_on_agents": [],
+            "description": "Generate personalized outreach messages",
+            "estimated_minutes": 15,
+            "priority": 1,
+            "status": "pending",
+            "step": 2,
+            "task_id": "fdb8e538"
+          },
+          {
+            "action": "send_campaign",
+            "agent": "sales",
+            "depends_on": [
+              1
+            ],
+            "depends_on_agents": [],
+            "description": "Send outreach via email/whatsapp",
+            "estimated_minutes": 30,
+            "priority": 5,
+            "status": "pending",
+            "step": 3,
+            "task_id": "56ff464d"
+          },
+          {
+            "action": "track_responses",
+            "agent": "ops",
+            "depends_on": [
+              2
+            ],
+            "depends_on_agents": [],
+            "description": "Track and log response rates",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 4,
+            "task_id": "95802687"
+          },
+          {
+            "action": "followup_reminders",
+            "agent": "ops",
+            "depends_on": [
+              3
+            ],
+            "depends_on_agents": [],
+            "description": "Schedule followup reminders",
+            "estimated_minutes": 5,
+            "priority": 10,
+            "status": "pending",
+            "step": 5,
+            "task_id": "482c78cd"
+          },
+          {
+            "action": "analyze_results",
+            "agent": "intel",
+            "depends_on": [
+              4
+            ],
+            "depends_on_agents": [],
+            "description": "Analyze campaign performance",
+            "estimated_minutes": 15,
+            "priority": 10,
+            "status": "pending",
+            "step": 6,
+            "task_id": "f731c5a6"
+          }
+        ],
+        "total_subtasks": 6,
+        "type": "sales_outreach"
+      },
+      "plans:plan-e513ba3f": {
+        "completed_subtasks": 0,
+        "created_at": "2026-07-19T05:33:01.555741+00:00",
+        "estimated_completion": "2026-07-19T06:43:01.555734+00:00",
+        "goal": "accelerate enterprise deals to close",
+        "label": "Deal Acceleration Plan",
+        "plan_id": "plan-e513ba3f",
+        "status": "in_progress",
+        "subtasks": [
+          {
+            "action": "review_pipeline",
+            "agent": "intel",
+            "depends_on": [],
+            "depends_on_agents": [],
+            "description": "Review all active deals and identify bottlenecks",
+            "estimated_minutes": 15,
+            "priority": 1,
+            "status": "pending",
+            "step": 1,
+            "task_id": "c3f05768"
+          },
+          {
+            "action": "priority_outreach",
+            "agent": "sales",
+            "depends_on": [
+              0
+            ],
+            "depends_on_agents": [],
+            "description": "Prioritized outreach to high-value deals",
+            "estimated_minutes": 20,
+            "priority": 1,
+            "status": "pending",
+            "step": 2,
+            "task_id": "d3b905e4"
+          },
+          {
+            "action": "schedule_demos",
+            "agent": "ops",
+            "depends_on": [
+              1
+            ],
+            "depends_on_agents": [],
+            "description": "Schedule demos and meetings for warm leads",
+            "estimated_minutes": 15,
+            "priority": 5,
+            "status": "pending",
+            "step": 3,
+            "task_id": "c3386b1b"
+          },
+          {
+            "action": "risk_assessment",
+            "agent": "intel",
+            "depends_on": [
+              2
+            ],
+            "depends_on_agents": [],
+            "description": "Assess risks for stalled deals",
+            "estimated_minutes": 10,
+            "priority": 5,
+            "status": "pending",
+            "step": 4,
+            "task_id": "fe54f6fa"
+          },
+          {
+            "action": "followup_plan",
+            "agent": "ops",
+            "depends_on": [
+              3
+            ],
+            "depends_on_agents": [],
+            "description": "Create followup plan for each deal stage",
+            "estimated_minutes": 10,
+            "priority": 10,
+            "status": "pending",
+            "step": 5,
+            "task_id": "8dd9c8dc"
+          }
+        ],
+        "total_subtasks": 5,
+        "type": "deal_acceleration"
+      },
+      "sales:events_handled": 32,
+      "sales:last_event": {
+        "_created": 1785773298.5612864,
+        "_ttl": 1785776898.561286,
+        "_value": {
+          "event_type": "lead.created",
+          "task_id": "test_1",
+          "timestamp": "2026-08-03T16:08:18.561119+00:00"
+        }
+      },
+      "sales:lead:adv-mem-lead-1": {
+        "company": "CloudNineTech",
+        "email": "ananya@example.com",
+        "name": "Ananya Gupta",
+        "status": "new",
+        "task_id": "795d0e61"
+      },
+      "sales:lead:full-pipeline-test": {
+        "company": "PipelineCorp",
+        "email": "pipeline@test.com",
+        "name": "Full Pipeline Test",
+        "status": "new",
+        "task_id": "task-1784437252-25995"
+      },
+      "sales:lead:l2-test-lead-001": {
+        "company": "TechCorp India",
+        "email": "priya@example.com",
+        "name": "Priya Sharma",
+        "status": "new",
+        "task_id": "a340d2c7"
+      },
+      "sales:lead:l4-test-lead-1": {
+        "company": "TechCorp India",
+        "email": "rohit@techcorp.in",
+        "name": "Rohit Verma",
+        "status": "new",
+        "task_id": "00653b00"
+      },
+      "sales:lead:t-e2-1": {
+        "company": "C",
+        "email": "",
+        "name": "Test",
+        "status": "new",
+        "task_id": "941ee34e"
+      },
+      "sales:lead:t-l9-1": {
+        "company": "TestCo",
+        "email": "",
+        "name": "L9 Test",
+        "status": "new",
+        "task_id": "43623257"
+      },
+      "sales:lead:t-l9-3": {
+        "company": "TestCo",
+        "email": "",
+        "name": "Recovered Test",
+        "status": "new",
+        "task_id": "360de253"
+      },
+      "sales:lead:t-lead-1": {
+        "company": "TechCorp",
+        "email": "priya@test.com",
+        "name": "Priya Sharma",
+        "status": "new",
+        "task_id": "99ee085b"
+      },
+      "sales:lead:t-learn-0": {
+        "company": "LearnCorp",
+        "email": "",
+        "name": "Learn Test 0",
+        "status": "new",
+        "task_id": "82dd3cc8"
+      },
+      "sales:lead:t-learn-1": {
+        "company": "LearnCorp",
+        "email": "",
+        "name": "Learn Test 1",
+        "status": "new",
+        "task_id": "3437755e"
+      },
+      "sales:lead:t-learn-2": {
+        "company": "LearnCorp",
+        "email": "",
+        "name": "Learn Test 2",
+        "status": "new",
+        "task_id": "814cb6bf"
+      },
+      "sales:lead:t-sec-1": {
+        "company": "",
+        "email": "",
+        "name": "Test",
+        "status": "new",
+        "task_id": "5e6eeee6"
+      },
+      "sales:lead:test-direct-002": {
+        "company": "DirectCorp",
+        "email": "direct@test.com",
+        "name": "Direct Test",
+        "status": "new",
+        "task_id": "direct-task-001"
+      },
+      "sales:lead:test-lead-001": {
+        "company": "Acme Industries",
+        "email": "john@acme.com",
+        "name": "Acme Corp",
+        "status": "new",
+        "task_id": "test-task-001"
+      },
+      "sales:lead:test-rahul": {
+        "company": "Acme Corp",
+        "email": "rahul@acme.com",
+        "name": "Rahul Sharma",
+        "status": "new",
+        "task_id": "test-task-001"
+      },
+      "task:retry_count": 16,
+      "test_key": {
+        "data": "value"
+      }
+    }
+  }
+}

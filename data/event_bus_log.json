@@ -1,0 +1,439 @@
+[
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:20:44.459595+00:00",
+    "summary": {
+      "event_id": "lead.created-1784438444",
+      "task_id": "cc7764db",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "lead.created.failed",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:20:44.491974+00:00",
+    "summary": {
+      "event_id": "lead.created-1784438444",
+      "task_id": "cc7764db",
+      "agent": "sales",
+      "error": "Traceback (most recent call last):\n  File \"/opt/data/quickkitai_mvp/agents/sales_agent.py\", line 24, in <module>\n    from agents.base_agent import BaseAgent\nModuleNotFoundError: No module named 'agents'"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:20:44.493127+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784438444",
+      "task_id": "49204f9f",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "deal.stage.updated.failed",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:20:44.520092+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784438444",
+      "task_id": "49204f9f",
+      "agent": "intel",
+      "error": "Traceback (most recent call last):\n  File \"/opt/data/quickkitai_mvp/agents/intel_agent.py\", line 23, in <module>\n    from agents.base_agent import BaseAgent\nModuleNotFoundError: No module named 'agents'"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:21:10.420545+00:00",
+    "summary": {
+      "event_id": "lead.created-1784438470",
+      "task_id": "a340d2c7",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:21:10.512738+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784438470",
+      "task_id": "c25beae6",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "followup.due",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:21:10.591724+00:00",
+    "summary": {
+      "event_id": "followup.due-1784438470",
+      "task_id": "7aa6a026",
+      "assigned_agent": "ops"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:26:08.421668+00:00",
+    "summary": {
+      "event_id": "lead.created-1784438768",
+      "task_id": "795d0e61",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:26:08.512016+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784438768",
+      "task_id": "bf9454b5",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "followup.due",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:26:08.593108+00:00",
+    "summary": {
+      "event_id": "followup.due-1784438768",
+      "task_id": "68fa404e",
+      "assigned_agent": "ops"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:29:08.574032+00:00",
+    "summary": {
+      "event_id": "lead.created-1784438948",
+      "task_id": "00653b00",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:29:08.787631+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784438948",
+      "task_id": "a39e6f9a",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "followup.due",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:29:08.968233+00:00",
+    "summary": {
+      "event_id": "followup.due-1784438948",
+      "task_id": "9708d057",
+      "assigned_agent": "ops"
+    }
+  },
+  {
+    "event": "test.event",
+    "source": "system",
+    "timestamp": "2026-07-19T05:37:14.972657+00:00",
+    "summary": {
+      "msg": "hello"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:37:14.974823+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439434",
+      "task_id": "99ee085b",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:37:15.181517+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784439435",
+      "task_id": "4775dab3",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "followup.due",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:37:15.363945+00:00",
+    "summary": {
+      "event_id": "followup.due-1784439435",
+      "task_id": "4ed8f56c",
+      "assigned_agent": "ops"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:41:54.961454+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439714",
+      "task_id": "5e6eeee6",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:41:55.163180+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784439715",
+      "task_id": "cdbbdb42",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:44:02.347901+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439842",
+      "task_id": "43623257",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:44:02.552236+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439842",
+      "task_id": "360de253",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:45:21.617570+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439921",
+      "task_id": "82dd3cc8",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:45:21.825278+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439921",
+      "task_id": "3437755e",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:45:22.022142+00:00",
+    "summary": {
+      "event_id": "lead.created-1784439922",
+      "task_id": "814cb6bf",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "deal.stage.updated",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:45:22.209885+00:00",
+    "summary": {
+      "event_id": "deal.stage.updated-1784439922",
+      "task_id": "286e7bcd",
+      "assigned_agent": "intel"
+    }
+  },
+  {
+    "event": "test.e2",
+    "source": "tester",
+    "timestamp": "2026-07-19T05:58:36.094530+00:00",
+    "summary": {
+      "m": "hello"
+    }
+  },
+  {
+    "event": "test.e2",
+    "source": "tester",
+    "timestamp": "2026-07-19T05:59:19.131144+00:00",
+    "summary": {
+      "m": "hello"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:59:19.137435+00:00",
+    "summary": {
+      "event_id": "lead.created-1784440759",
+      "task_id": "4b259113",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "test.e2",
+    "source": "tester",
+    "timestamp": "2026-07-19T05:59:51.544454+00:00",
+    "summary": {
+      "m": "hello"
+    }
+  },
+  {
+    "event": "lead.created",
+    "source": "coordinator",
+    "timestamp": "2026-07-19T05:59:51.550291+00:00",
+    "summary": {
+      "event_id": "lead.created-1784440791",
+      "task_id": "941ee34e",
+      "assigned_agent": "sales"
+    }
+  },
+  {
+    "event": "nonexistent.topic",
+    "source": "system",
+    "timestamp": "2026-07-23T16:59:00.659291+00:00",
+    "summary": {
+      "ok": true
+    }
+  },
+  {
+    "event": "test.bad_handler",
+    "source": "tests",
+    "timestamp": "2026-07-23T16:59:00.663130+00:00",
+    "summary": {
+      "x": 1
+    }
+  },
+  {
+    "event": "test.good_handler",
+    "source": "tests",
+    "timestamp": "2026-07-23T16:59:00.670389+00:00",
+    "summary": {
+      "k": "v"
+    }
+  },
+  {
+    "event": "inspect.data",
+    "source": "src",
+    "timestamp": "2026-07-23T16:59:00.681514+00:00",
+    "summary": {
+      "a": 1,
+      "b": 2
+    }
+  },
+  {
+    "event": "nonexistent.topic",
+    "source": "system",
+    "timestamp": "2026-07-23T16:59:16.308168+00:00",
+    "summary": {
+      "ok": true
+    }
+  },
+  {
+    "event": "test.bad_handler",
+    "source": "tests",
+    "timestamp": "2026-07-23T16:59:16.309747+00:00",
+    "summary": {
+      "x": 1
+    }
+  },
+  {
+    "event": "test.good_handler",
+    "source": "tests",
+    "timestamp": "2026-07-23T16:59:16.313703+00:00",
+    "summary": {
+      "k": "v"
+    }
+  },
+  {
+    "event": "inspect.data",
+    "source": "src",
+    "timestamp": "2026-07-23T16:59:16.318108+00:00",
+    "summary": {
+      "a": 1,
+      "b": 2
+    }
+  },
+  {
+    "event": "test.good_handler",
+    "source": "tests",
+    "timestamp": "2026-07-23T16:59:53.674437+00:00",
+    "summary": {
+      "k": "v"
+    }
+  },
+  {
+    "event": "b",
+    "source": "system",
+    "timestamp": "2026-07-23T17:00:20.151153+00:00",
+    "summary": {}
+  },
+  {
+    "event": "a",
+    "source": "system",
+    "timestamp": "2026-07-23T17:00:58.949855+00:00",
+    "summary": {
+      "a": 1
+    }
+  },
+  {
+    "event": "test.good_handler",
+    "source": "tests",
+    "timestamp": "2026-07-23T17:01:31.269886+00:00",
+    "summary": {
+      "k": "v"
+    }
+  },
+  {
+    "event": "event",
+    "source": "system",
+    "timestamp": "2026-07-23T17:04:19.665048+00:00",
+    "summary": {
+      "a": 1
+    }
+  },
+  {
+    "event": "test.none",
+    "source": "test",
+    "timestamp": "2026-07-23T17:04:59.374254+00:00",
+    "summary": {}
+  },
+  {
+    "event": "nonexistent.topic",
+    "source": "system",
+    "timestamp": "2026-07-23T17:04:59.375241+00:00",
+    "summary": {
+      "ok": true
+    }
+  },
+  {
+    "event": "test.crash",
+    "source": "tests",
+    "timestamp": "2026-07-23T17:04:59.376061+00:00",
+    "summary": {
+      "x": 1
+    }
+  },
+  {
+    "event": "test.success",
+    "source": "tests",
+    "timestamp": "2026-07-23T17:04:59.379001+00:00",
+    "summary": {
+      "k": "v"
+    }
+  },
+  {
+    "event": "inspect.data",
+    "source": "src",
+    "timestamp": "2026-07-23T17:04:59.382495+00:00",
+    "summary": {
+      "a": 1,
+      "b": 2
+    }
+  }
+]
