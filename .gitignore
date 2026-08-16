@@ -1,3 +1,12 @@
+# Secrets / Vault — NEVER commit
+vault/
+*.enc
+credentials.json
+credentials.safe
+.env
+auth.json
+*.bak.*
+
 # Python
 __pycache__/
 *.pyc
